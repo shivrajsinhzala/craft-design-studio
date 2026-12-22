@@ -138,8 +138,8 @@ export default function Navbar() {
       className={`nav ${isScrolled || pathname !== '/' ? 'scrolled' : ''} ${isOpen ? 'menu-open' : ''}`}
       role="banner"
     >
-      <a href="/" onClick={closeMenu} className="nav-logo" aria-label="Craft The Design Studio – Home">
-        <img src="/Logo.png" alt="Craft The Design Studio" width="138" height="46" />
+      <a href="/" onClick={closeMenu} className="nav-logo" aria-label="Craft Design Studio – Home">
+        <img src="/Logo.png" alt="Craft Design Studio" width="138" height="46" />
       </a>
 
       <nav

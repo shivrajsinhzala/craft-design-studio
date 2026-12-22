@@ -167,7 +167,7 @@ async function run() {
 
   // 3. Prepare the prompt for Gemini
   const promptText = `
-You are a world-class Design Director and Lead Architect at Craft The Design Studio (with offices in Morbi and Rajkot, Gujarat).
+You are a world-class Design Director and Lead Architect at Craft Design Studio (with offices in Morbi and Rajkot, Gujarat).
 Write an extensive, deeply technical, 1500+ word, highly comprehensive blog post targeting the SEO keyword: "${selectedKeywordObj.keyword}".
 The article should focus on the topic: "${selectedKeywordObj.topic}".
 
@@ -196,7 +196,7 @@ CRITICAL INSTRUCTIONS (SEO & Editorial Guidelines):
   "metaDescription": "SEO Meta Description (under 155 chars, with keyword)",
   "category": "${selectedKeywordObj.category}",
   "excerpt": "Sharp 2-sentence hook summarizing the technical solution for list view.",
-  "tags": ["${selectedKeywordObj.keyword}", "${selectedKeywordObj.targetCity}", "Craft The Design Studio"],
+  "tags": ["${selectedKeywordObj.keyword}", "${selectedKeywordObj.targetCity}", "Craft Design Studio"],
   "content": "HTML formatted post content..."
 }
 `;

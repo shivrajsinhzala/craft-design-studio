@@ -10,7 +10,7 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
   const [copied, setCopied] = useState(false);
 
   const shareUrl = `https://craftdesignstudio.in/blog/${blog?.slug || ''}/`;
-  const shareTitle = blog?.title || 'Craft The Design Studio';
+  const shareTitle = blog?.title || 'Craft Design Studio';
 
   const handleCopyLink = async () => {
     try {

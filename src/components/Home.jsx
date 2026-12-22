@@ -1240,7 +1240,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <a href="https://instagram.com/craft_design_studio1" target="_blank" rel="noopener noreferrer" className="ig-link" aria-label="Follow Craft The Design Studio on Instagram">
+                <a href="https://instagram.com/craft_design_studio1" target="_blank" rel="noopener noreferrer" className="ig-link" aria-label="Follow Craft Design Studio on Instagram">
                   <Instagram aria-hidden="true" />
                   <span>@craft_design_studio1</span>
                 </a>

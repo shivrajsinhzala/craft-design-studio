@@ -32,7 +32,7 @@ const relatedBlogs = blogsData
   .map(item => item.blog);
 const pageTitle = blog.metaTitle
   ? blog.metaTitle
-  : (blog.title.includes('Craft') ? blog.title : `${blog.title} | Craft The Design Studio`);
+  : (blog.title.includes('Craft') ? blog.title : `${blog.title} | Craft Design Studio`);
 const pageDescription = (blog.metaDescription || blog.excerpt || '').trim().slice(0, 155);
 
 const isoDate = (() => {
@@ -57,7 +57,7 @@ const articleSchema = {
   "inLanguage": "en-IN",
   "publisher": {
     "@type": "Organization",
-    "name": "Craft The Design Studio",
+    "name": "Craft Design Studio",
     "logo": {
       "@type": "ImageObject",
       "url": "https://craftdesignstudio.in/Logo.png"

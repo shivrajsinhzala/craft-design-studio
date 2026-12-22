@@ -19,7 +19,7 @@ export default function Footer({ simple = false }) {
         <div className="container">
           <div className="footer-btm">
             <p>
-              &copy; {new Date().getFullYear()} Craft The Design Studio. {t.footer.rights}
+              &copy; {new Date().getFullYear()} Craft Design Studio. {t.footer.rights}
               <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>{t.footer.developedBy}</a>
             </p>
             <p>{t.common.morbiRajkotIndia}</p>
@@ -34,7 +34,7 @@ export default function Footer({ simple = false }) {
       <div className="container">
         <div className="footer-main">
           <div className="footer-brand">
-            <img src="/Logo.png" alt="Craft The Design Studio" className="footer-logo" loading="lazy" width="156" height="50" />
+            <img src="/Logo.png" alt="Craft Design Studio" className="footer-logo" loading="lazy" width="156" height="50" />
             <p className="footer-tagline">{t.footer.tagline}</p>
             <p className="footer-sub">{t.footer.sub}</p>
             <a
@@ -42,7 +42,7 @@ export default function Footer({ simple = false }) {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-ig"
-              aria-label="Follow Craft The Design Studio on Instagram"
+              aria-label="Follow Craft Design Studio on Instagram"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export default function Footer({ simple = false }) {
         </div>
         <div className="footer-btm">
           <p>
-            &copy; {new Date().getFullYear()} Craft The Design Studio. {t.footer.rights}
+            &copy; {new Date().getFullYear()} Craft Design Studio. {t.footer.rights}
             <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>{t.footer.developedBy}</a>
           </p>
           <p>{t.common.morbiRajkotIndia}</p>
