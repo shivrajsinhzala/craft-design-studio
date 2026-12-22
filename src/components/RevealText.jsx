@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 export default function RevealText({ text, className, delay = 0 }) {
-  const words = text.split(' ');
+  const words = String(text || '').split(' ');
 
   const containerVariants = {
     hidden: {},
@@ -23,14 +23,15 @@ export default function RevealText({ text, className, delay = 0 }) {
       y: '0%',
       rotate: 0,
       transition: {
-        duration: 1.2,
-        ease: [0.16, 1, 0.3, 1], // premium custom cubic-bezier (easeOutExpo)
+        duration: 1.0,
+        ease: [0.16, 1, 0.3, 1],
       },
     },
   };
 
   return (
     <motion.span
+      key={text}
       className={className}
       variants={containerVariants}
       initial="hidden"
@@ -39,14 +40,16 @@ export default function RevealText({ text, className, delay = 0 }) {
       style={{ display: 'inline-flex', flexWrap: 'wrap', overflow: 'visible' }}
     >
       {words.map((word, idx) => (
-        <React.Fragment key={idx}>
+        <React.Fragment key={`${idx}-${word}`}>
           <span
             style={{
               display: 'inline-block',
               overflow: 'hidden',
               marginRight: '0.25em',
-              paddingBottom: '0.25em',
-              marginBottom: '-0.25em',
+              paddingTop: '0.12em',
+              marginTop: '-0.12em',
+              paddingBottom: '0.28em',
+              marginBottom: '-0.28em',
             }}
           >
             <motion.span

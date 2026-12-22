@@ -1,7 +1,9 @@
 import React from 'react';
-// using window.location instead of react-router-dom
+import { useLanguage } from '../i18n/useLanguage.js';
 
 export default function Footer({ simple = false }) {
+  const { t } = useLanguage();
+
   const handleServiceClick = (e) => {
     e.preventDefault();
     if (window.location.pathname === '/') {
@@ -17,10 +19,10 @@ export default function Footer({ simple = false }) {
         <div className="container">
           <div className="footer-btm">
             <p>
-              &copy; {new Date().getFullYear()} Craft The Design Studio. All rights reserved.
-              <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>Developed by shivrajsinh.in</a>
+              &copy; {new Date().getFullYear()} Craft The Design Studio. {t.footer.rights}
+              <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>{t.footer.developedBy}</a>
             </p>
-            <p>Morbi &amp; Rajkot, Gujarat, India</p>
+            <p>{t.common.morbiRajkotIndia}</p>
           </div>
         </div>
       </footer>
@@ -33,8 +35,8 @@ export default function Footer({ simple = false }) {
         <div className="footer-main">
           <div className="footer-brand">
             <img src="/Logo.png" alt="Craft The Design Studio" className="footer-logo" loading="lazy" width="156" height="50" />
-            <p className="footer-tagline">your vision | our craft</p>
-            <p className="footer-sub">Designing Interiors, Defining Elegance.</p>
+            <p className="footer-tagline">{t.footer.tagline}</p>
+            <p className="footer-sub">{t.footer.sub}</p>
             <a
               href="https://instagram.com/craft_design_studio1"
               target="_blank"
@@ -62,15 +64,13 @@ export default function Footer({ simple = false }) {
           </div>
           <div className="footer-cols">
             <nav className="footer-col" aria-label="Services navigation">
-              <h5>Services</h5>
-              <a href="#services" onClick={handleServiceClick}>Interior Design</a>
-              <a href="#services" onClick={handleServiceClick}>3D Interior Visualization</a>
-              <a href="#services" onClick={handleServiceClick}>Architectural Visualization</a>
-              <a href="#services" onClick={handleServiceClick}>3D Floor Plans</a>
-              <a href="#services" onClick={handleServiceClick}>Animation Walkthroughs</a>
+              <h5>{t.footer.servicesTitle}</h5>
+              {t.footer.serviceLinks.map((label, i) => (
+                <a key={i} href="#services" onClick={handleServiceClick}>{label}</a>
+              ))}
             </nav>
             <nav className="footer-col" aria-label="Projects navigation">
-              <h5>Projects</h5>
+              <h5>{t.footer.projectsTitle}</h5>
               <a href="/project/flora-11/">Flora 11</a>
               <a href="/project/golden-heights/">Golden Heights</a>
               <a href="/project/silver-heights/">Silver Heights</a>
@@ -79,31 +79,31 @@ export default function Footer({ simple = false }) {
               <a href="/project/twin-tower/">Twin Tower</a>
             </nav>
             <nav className="footer-col" aria-label="Studio navigation">
-              <h5>Studio</h5>
-              <a href="/" onClick={(e) => { e.preventDefault(); window.lenis?.scrollTo(0); window.location.href='/'; }}>Home</a>
-              <a href="/interior-designer-rajkot/">Interior Design Rajkot</a>
-              <a href="/about/">About</a>
-              <a href="/blog/">Blog &amp; Insights</a>
-              <a href="/contact/">Contact</a>
+              <h5>{t.footer.studioTitle}</h5>
+              <a href="/" onClick={(e) => { e.preventDefault(); window.lenis?.scrollTo(0); window.location.href='/'; }}>{t.common.home}</a>
+              <a href="/interior-designer-rajkot/">{t.footer.rajkotLink}</a>
+              <a href="/about/">{t.nav.about}</a>
+              <a href="/blog/">{t.footer.blogLink}</a>
+              <a href="/contact/">{t.nav.contact}</a>
             </nav>
             <div className="footer-col">
-              <h5>Locations &amp; Hours</h5>
+              <h5>{t.footer.locationsTitle}</h5>
               <address>
-                <p>1st Floor, SHREEJI ARCADE, Sanala Rd,<br />opposite VI Store, Sardar Nagar,<br />Morbi, Gujarat 363641</p>
+                <p>{t.common.morbiAddressShort1}<br />{t.common.morbiAddressShort2}<br />{t.common.morbiAddressShort3}</p>
                 <br />
-                <p>Kataria Chowkdi, Near Housing,<br />Rajkot, Gujarat</p>
+                <p>{t.common.rajkotAddressLine1}<br />{t.common.rajkotAddressLine2}</p>
                 <br />
-                <p style={{ opacity: 0.85 }}>Mon–Sun: 10 AM – 9 PM</p>
+                <p style={{ opacity: 0.85 }}>{t.common.hoursShort}</p>
               </address>
             </div>
           </div>
         </div>
         <div className="footer-btm">
           <p>
-            &copy; {new Date().getFullYear()} Craft – The Design Studio. All rights reserved.
-            <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>Developed by shivrajsinh.in</a>
+            &copy; {new Date().getFullYear()} Craft The Design Studio. {t.footer.rights}
+            <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>{t.footer.developedBy}</a>
           </p>
-          <p>Morbi &amp; Rajkot, Gujarat, India</p>
+          <p>{t.common.morbiRajkotIndia}</p>
         </div>
       </div>
     </footer>

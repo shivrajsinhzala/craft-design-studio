@@ -5,10 +5,12 @@ import * as Lucide from 'lucide-react';
 import { blogsData } from '../data/blogsData.js';
 import PageTransition from '../components/PageTransition.jsx';
 import Footer from '../components/Footer.jsx';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 const CATEGORIES = ['All', 'Interior Design', '3D Rendering', 'Workspace'];
 
 export default function BlogList() {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
 
   // Filtered blogs
@@ -39,19 +41,19 @@ export default function BlogList() {
         <main className="container" style={{ paddingBottom: '120px' }}>
           {/* HEADER SECTION */}
           <header style={{ marginBottom: '60px' }}>
-            <p className="label">Design Journal</p>
+            <p className="label">{t.blog.journalLabel}</p>
             <h1 className="section-title" style={{ fontSize: 'clamp(2.8rem, 6vw, 4.8rem)', fontWeight: 300, lineHeight: 1.1 }}>
-              Articles &amp; <span className="yellow-t">Insights</span>
+              {t.blog.titlePrefix} <span className="yellow-t">{t.blog.titleHighlight}</span>
             </h1>
             <p className="body-t" style={{ marginTop: '16px', maxWidth: '600px', fontSize: '1.02rem', lineHeight: '1.8' }}>
-              Bespoke visual guides, industry concepts, and spatial philosophies from Morbi &amp; Rajkot's premium design and visualization studio.
+              {t.blog.sub}
             </p>
           </header>
 
           {/* FEATURED POST SPOTLIGHT (Only shown on 'All' category filter) */}
           {activeCategory === 'All' && featuredBlog && (
             <section style={{ marginBottom: '80px' }}>
-              <h2 className="label" style={{ marginBottom: '24px' }}>Featured Story</h2>
+              <h2 className="label" style={{ marginBottom: '24px' }}>{t.blog.featuredStory}</h2>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -101,12 +103,12 @@ export default function BlogList() {
                     {featuredBlog.excerpt}
                   </p>
                   <div className="feat-meta">
-                    <span>By {featuredBlog.author}</span>
+                    <span>{t.common.by} {featuredBlog.author}</span>
                     <span>·</span>
                     <span>{featuredBlog.date}</span>
                   </div>
                   <a href={`/blog/${featuredBlog.slug}/`} className="btn-dark" style={{ alignSelf: 'flex-start' }}>
-                    <span>Read Feature</span>
+                    <span>{t.common.readFeature}</span>
                     <Lucide.ArrowRight className="icon-xs" />
                   </a>
                 </div>
@@ -122,7 +124,7 @@ export default function BlogList() {
                 onClick={() => setActiveCategory(cat)}
                 className={`category-btn ${activeCategory === cat ? 'active' : ''}`}
               >
-                {cat}
+                {t.blog.categories[cat] || cat}
               </button>
             ))}
           </div>
@@ -232,7 +234,7 @@ export default function BlogList() {
                           borderWidth: '1px'
                         }}
                       >
-                        <span>Read Article</span>
+                        <span>{t.common.readArticle}</span>
                         <Lucide.ArrowUpRight className="icon-xs" />
                       </a>
                     </div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 // using window.location instead of react-router-dom
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -13,29 +14,22 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const navRef = useRef(null);
   const [pathname, setPathname] = useState('/');
-  const [lang, setLang] = useState('en');
+  const { lang, t, setLanguage } = useLanguage();
   useEffect(() => {
     setPathname(window.location.pathname);
-    try {
-      const saved = localStorage.getItem('cds_lang');
-      if (saved && ['en', 'gu', 'hi'].includes(saved)) setLang(saved);
-    } catch (e) {}
   }, []);
 
   const handleLanguageChange = (nextLang) => {
-    setLang(nextLang);
-    if (typeof window !== 'undefined' && window.setSiteLanguage) {
-      window.setSiteLanguage(nextLang);
-    }
+    setLanguage(nextLang);
   };
 
   const navLinks = [
-    { name: 'About', target: '/about/', isExternal: true },
-    { name: 'Services', target: '#services' },
-    { name: 'Projects', target: '#projects' },
-    { name: 'Process', target: '#process' },
-    { name: 'Blog', target: '/blog/', isExternal: true },
-    { name: 'Contact', target: '/contact/', isExternal: true, isCta: true },
+    { key: 'about', name: t.nav.about, target: '/about/', isExternal: true },
+    { key: 'services', name: t.nav.services, target: '#services' },
+    { key: 'projects', name: t.nav.projects, target: '#projects' },
+    { key: 'process', name: t.nav.process, target: '#process' },
+    { key: 'blog', name: t.nav.blog, target: '/blog/', isExternal: true },
+    { key: 'contact', name: t.nav.contact, target: '/contact/', isExternal: true, isCta: true },
   ];
 
   // Scrolled state and show/hide on scroll
@@ -159,7 +153,7 @@ export default function Navbar() {
             const isActive = pathname === link.target;
             return (
               <a
-                key={link.name}
+                key={link.key}
                 href={link.target}
                 onClick={(e) => handleNavClick(e, link.target, true)}
                 className={`nav-lnk ${isActive ? 'active' : ''}`}
@@ -171,7 +165,7 @@ export default function Navbar() {
           const isActive = activeSection === link.target;
           return (
             <a
-              key={link.name}
+              key={link.key}
               href={link.target}
               onClick={(e) => handleNavClick(e, link.target, false)}
               className={`nav-lnk ${link.isCta ? 'nav-cta' : ''} ${isActive ? 'active' : ''}`}

@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Instagram, Send } from 'lucide-react';
 import RevealText from './RevealText.jsx';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formStatus, setFormStatus] = useState('idle');
 
   const handleSubmit = async (e) => {
@@ -48,13 +50,13 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
             className="label"
           >
-            Get in Touch
+            {t.contact.heroLabel}
           </motion.div>
           
           <h1 className="section-title" style={{ maxWidth: '900px', marginTop: '1rem', marginBottom: '2rem' }}>
-            <RevealText text="Let's discuss" delay={0.1} />
-            <RevealText text="your next" delay={0.2} />
-            <RevealText text="vision." className="yellow-t" delay={0.3} />
+            <RevealText text={t.contact.heroLine1} delay={0.1} />
+            <RevealText text={t.contact.heroLine2} delay={0.2} />
+            <RevealText text={t.contact.heroLine3} className="yellow-t" delay={0.3} />
           </h1>
         </div>
       </section>
@@ -72,7 +74,7 @@ export default function Contact() {
               className="section-title" 
               style={{ fontSize: '2rem', marginBottom: '1rem' }}
             >
-              Our Studios
+              {t.contact.studiosTitle}
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -81,7 +83,7 @@ export default function Contact() {
               className="body-t" 
               style={{ marginBottom: '3rem', opacity: 0.85, fontSize: '1.05rem' }}
             >
-              Whether you're looking for a complete interior transformation or high-end 3D visual assets, our doors are always open. Drop by for a cup of coffee and a creative chat.
+              {t.contact.studiosSub}
             </motion.p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -96,14 +98,14 @@ export default function Contact() {
                   <MapPin style={{ width: 24, height: 24 }} />
                 </div>
                 <div>
-                  <h4 style={{ fontFamily: 'var(--ff-display)', fontSize: '24px', marginBottom: '8px', color: 'var(--dark)' }}>Morbi Studio</h4>
+                  <h4 style={{ fontFamily: 'var(--ff-display)', fontSize: '24px', marginBottom: '8px', color: 'var(--dark)' }}>{t.common.morbiStudio}</h4>
                   <p style={{ fontSize: '15px', opacity: 0.7, lineHeight: 1.6, color: 'var(--dark)' }}>
-                    Craft The Design Studio, 1st Floor, SHREEJI ARCADE,<br/>
-                    Sanala Rd, opposite VI Store, Sardar Nagar,<br/>
-                    Morbi, Gujarat 363641
+                    {t.common.morbiAddressLine1}<br/>
+                    {t.common.morbiAddressLine2}<br/>
+                    {t.common.morbiAddressLine3}
                   </p>
                   <p style={{ fontSize: '13px', opacity: 0.85, marginTop: '8px', color: 'var(--dark)', fontFamily: 'var(--ff-mono)' }}>
-                    Hours: Mon–Sun, 10 AM – 9 PM
+                    {t.common.hoursLabel}
                   </p>
                 </div>
               </motion.address>
@@ -119,10 +121,10 @@ export default function Contact() {
                   <MapPin style={{ width: 24, height: 24 }} />
                 </div>
                 <div>
-                  <h4 style={{ fontFamily: 'var(--ff-display)', fontSize: '24px', marginBottom: '8px', color: 'var(--dark)' }}>Rajkot Studio</h4>
+                  <h4 style={{ fontFamily: 'var(--ff-display)', fontSize: '24px', marginBottom: '8px', color: 'var(--dark)' }}>{t.common.rajkotStudio}</h4>
                   <p style={{ fontSize: '15px', opacity: 0.7, lineHeight: 1.6, color: 'var(--dark)' }}>
-                    Kataria Chowkdi, Near Housing,<br/>
-                    Rajkot, Gujarat
+                    {t.common.rajkotAddressLine1}<br/>
+                    {t.common.rajkotAddressLine2}
                   </p>
                 </div>
               </motion.address>
@@ -135,16 +137,16 @@ export default function Contact() {
               transition={{ duration: 0.8, delay: 0.2 }}
               style={{ marginTop: '4rem', paddingTop: '3rem', borderTop: '1px solid var(--border-2)' }}
             >
-              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '28px', marginBottom: '1.5rem', color: 'var(--dark)' }}>Direct Contacts</h3>
+              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '28px', marginBottom: '1.5rem', color: 'var(--dark)' }}>{t.contact.directContacts}</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '16px', fontWeight: '500' }}>Vishvarajsinh Zala</span>
+                  <span style={{ fontSize: '16px', fontWeight: '500' }}>{t.common.founder1Name}</span>
                   <a href="tel:+918758395671" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', color: 'var(--dark)', opacity: 0.8, textDecoration: 'none' }} className="hover-yellow">
                     <Phone style={{ width: 16, height: 16 }} /> +91 87583 95671
                   </a>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '16px', fontWeight: '500' }}>Yash Gharvaliya</span>
+                  <span style={{ fontSize: '16px', fontWeight: '500' }}>{t.common.founder2Name}</span>
                   <a href="tel:+918320695380" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px', color: 'var(--dark)', opacity: 0.8, textDecoration: 'none' }} className="hover-yellow">
                     <Phone style={{ width: 16, height: 16 }} /> +91 83206 95380
                   </a>
@@ -176,42 +178,40 @@ export default function Contact() {
             <form onSubmit={handleSubmit} style={{ position: 'relative', zIndex: 2 }}>
               <div className="contact-form-row">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label htmlFor="fname" className="label" style={{ marginBottom: 0 }}>Name</label>
-                  <input type="text" id="fname" name="name" placeholder="Your full name" required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
+                  <label htmlFor="fname" className="label" style={{ marginBottom: 0 }}>{t.form.name}</label>
+                  <input type="text" id="fname" name="name" placeholder={t.form.namePlaceholder} required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <label htmlFor="femail" className="label" style={{ marginBottom: 0 }}>Email</label>
-                  <input type="email" id="femail" name="email" placeholder="your@email.com" required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
+                  <label htmlFor="femail" className="label" style={{ marginBottom: 0 }}>{t.form.email}</label>
+                  <input type="email" id="femail" name="email" placeholder={t.form.emailPlaceholder} required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
                 </div>
               </div>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
-                <label htmlFor="fphone" className="label" style={{ marginBottom: 0 }}>Phone</label>
-                <input type="tel" id="fphone" name="phone" placeholder="+91 00000 00000" style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
+                <label htmlFor="fphone" className="label" style={{ marginBottom: 0 }}>{t.form.phone}</label>
+                <input type="tel" id="fphone" name="phone" placeholder={t.form.phonePlaceholder} style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }} />
               </div>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
-                <label htmlFor="fservice" className="label" style={{ marginBottom: 0 }}>Service</label>
+                <label htmlFor="fservice" className="label" style={{ marginBottom: 0 }}>{t.form.service}</label>
                 <select id="fservice" name="service" style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', color: 'var(--dark)' }}>
-                  <option value="">Select a service...</option>
-                  <option value="Interior Design">Interior Design</option>
-                  <option value="3D Interior Visualization">3D Interior Visualization</option>
-                  <option value="Architectural Visualization">Architectural Visualization</option>
-                  <option value="3D Floor Plans">3D Floor Plans</option>
-                  <option value="Animation Walkthroughs">Animation Walkthroughs</option>
+                  <option value="">{t.form.servicePlaceholder}</option>
+                  {t.form.serviceOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
+                  ))}
                 </select>
               </div>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '40px' }}>
-                <label htmlFor="fmsg" className="label" style={{ marginBottom: 0 }}>Project Brief</label>
-                <textarea id="fmsg" name="message" rows="4" placeholder="Tell us about your project, timeline, and requirements..." required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', resize: 'vertical', color: 'var(--dark)' }}></textarea>
+                <label htmlFor="fmsg" className="label" style={{ marginBottom: 0 }}>{t.form.brief}</label>
+                <textarea id="fmsg" name="message" rows="4" placeholder={t.form.briefPlaceholder} required style={{ padding: '16px 0', border: 'none', borderBottom: '1px solid var(--border-2)', background: 'transparent', fontFamily: 'var(--ff-body)', fontSize: '16px', outline: 'none', resize: 'vertical', color: 'var(--dark)' }}></textarea>
               </div>
               
               <button type="submit" className="btn-dark" disabled={formStatus === 'sending'} style={{ width: '100%', justifyContent: 'space-between', padding: '20px 24px', fontSize: '13px' }}>
                 <span>
-                  {formStatus === 'idle' && 'Send Message'}
-                  {formStatus === 'sending' && 'Sending...'}
-                  {formStatus === 'success' && 'Message Sent!'}
+                  {formStatus === 'idle' && t.form.send}
+                  {formStatus === 'sending' && t.form.sending}
+                  {formStatus === 'success' && t.form.sent}
                 </span>
                 {formStatus === 'idle' && <Send style={{ width: 16, height: 16 }} />}
               </button>

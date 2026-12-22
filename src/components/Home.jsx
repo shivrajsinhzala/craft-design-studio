@@ -15,45 +15,7 @@ import { blogsData } from '../data/blogsData.js';
 import PageTransition from '../components/PageTransition.jsx';
 import RevealText from '../components/RevealText.jsx';
 import Footer from '../components/Footer.jsx';
-
-const HOME_FAQS = [
-  {
-    q: "Who is the best interior designer in Morbi for residential and commercial spaces?",
-    a: "Craft The Design Studio is an interior design studio in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization."
-  },
-  {
-    q: "How long does a 3BHK interior take?",
-    a: "A 3BHK interior usually takes 60–90 days, or about 75 days on average, after the design is approved. Civil changes or custom furniture can add 3–4 weeks. We agree on a work schedule before starting on site."
-  },
-  {
-    q: "Do you charge for the first visit and 3D design?",
-    a: "The first consultation and site visit in Morbi are free. 3D design usually costs depending on the number of rooms, and is adjusted in the final bill if we carry out the work."
-  },
-  {
-    q: "Can you renovate an old house?",
-    a: "Yes. We can redo a single room or the whole home. We inspect the site first for dampness, wiring and plumbing problems, then share the scope and estimate."
-  },
-  {
-    q: "What interior design and 3D architectural visualization services do you offer in Morbi?",
-    a: "We provide end-to-end interior and architectural visualization services including: turnkey residential interior design, modern commercial office layouts, ceramic tile and sanitaryware showroom display centers, photorealistic 3D interior renders, 3D architectural elevations, cut-section 3D floor plans, and ultra-HD 3D animation walkthroughs."
-  },
-  {
-    q: "Do you undertake turnkey interior design and execution projects in Morbi?",
-    a: "Yes, we provide full turnkey interior execution in Morbi and Rajkot. Our turnkey process covers complete civil coordination, modular furniture fabrication, electrical layouts, false ceiling design, Italian marble and sintered stone installation, custom joinery, lighting calibration, and final styling—providing a single-window handover with zero vendor friction."
-  },
-  {
-    q: "How do you design commercial tile and sanitaryware experience centers in Morbi?",
-    a: "Morbi is India's ceramic hub. We specialize in designing high-impact ceramic showrooms, slab display galleries (including 3200x1600mm sintered porcelain), and sanitaryware experience centers. We integrate specialized color-rendering index (CRI 95+) architectural lighting, modular mock-up displays, and executive B2B client discussion zones."
-  },
-  {
-    q: "What is the typical cost and timeline of an interior design project in Morbi?",
-    a: "Costs vary based on space scale, finishes, and scope (3D concept design vs. full turnkey execution). A typical 3BHK or 4BHK residential project ranges from ₹1,200 to ₹3,500+ per sq ft depending on material choices (Italian marble, veneer, acrylic, smart automation). 3D visualization is completed within 7–14 days, while turnkey projects are delivered within 60–120 days."
-  },
-  {
-    q: "Where is Craft The Design Studio located and how can I book a design consultation in Morbi?",
-    a: "Our Morbi studio is located at 1st Floor, SHREEJI ARCADE, Sanala Rd, opposite VI Store, Sardar Nagar, Morbi, Gujarat 363641 (open Mon–Sun, 10 AM – 9 PM). You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation."
-  }
-];
+import { useLanguage } from '../i18n/useLanguage.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,8 +61,16 @@ const serviceImages = [
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
   const containerRef = useRef(null);
+  const serviceIcons = [
+    <HomeIcon aria-hidden="true" />,
+    <Monitor aria-hidden="true" />,
+    <Building2 aria-hidden="true" />,
+    <Layout aria-hidden="true" />,
+    <Film aria-hidden="true" />,
+  ];
 
   const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
 
@@ -449,7 +419,7 @@ export default function Home() {
 
         {/* Skip link */}
         <a href="#main-content-section" className="skip-link" onClick={(e) => scrollToSection(e, '#main-content-section')}>
-          Skip to main content
+          {t.common.skipToContent}
         </a>
 
         {/* HERO */}
@@ -457,15 +427,15 @@ export default function Home() {
           <div className="hero-left">
             <p className="hero-eyebrow">
               <span className="eyebrow-inner" style={{ transform: 'none', opacity: 1 }}>
-                Designing Interiors · Defining Elegance
+                {t.home.eyebrow}
               </span>
             </p>
             <h1 className="hero-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <RevealText text="Interior Designer" delay={0.1} />{' '}
-              <RevealText text="in Morbi" className="yellow-t" delay={0.3} />
+              <RevealText text={t.home.heroLine1} delay={0.1} />{' '}
+              <RevealText text={t.home.heroLine2} className="yellow-t" delay={0.3} />
             </h1>
             <p style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)', fontWeight: 400, color: 'var(--muted)', marginTop: '14px', marginBottom: '12px', letterSpacing: '0.02em', lineHeight: 1.5, fontFamily: 'var(--ff-body)', maxWidth: '540px' }}>
-              Turnkey Residential Interiors, Ceramic Showrooms &amp; 3D Architectural Visualization in Morbi &amp; Rajkot
+              {t.home.heroSubtitle}
             </p>
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -474,11 +444,11 @@ export default function Home() {
               className="hero-actions"
             >
               <a href="#projects" onClick={(e) => scrollToSection(e, '#projects')} className="btn-dark" id="heroBtn1">
-                <span>View Our Work</span>
+                <span>{t.home.ctaWork}</span>
                 <ArrowRight className="icon-xs" aria-hidden="true" />
               </a>
               <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')} className="btn-ghost" id="heroBtn2">
-                Start a Project
+                {t.home.ctaStart}
               </a>
             </motion.div>
             <motion.p 
@@ -488,7 +458,7 @@ export default function Home() {
               className="hero-location"
             >
               <MapPin className="icon-xs" aria-hidden="true" />
-              <span>Morbi &amp; Rajkot, Gujarat</span>
+              <span>{t.common.morbiRajkot}</span>
             </motion.p>
           </div>
           <div className="hero-right">
@@ -569,23 +539,23 @@ export default function Home() {
               aria-hidden="true"
             >
               <Award className="icon-xs" aria-hidden="true" />
-              <span>Premium Quality Visualization</span>
+              <span>{t.home.floatTag}</span>
             </motion.div>
           </div>
           <div className="hero-bottom" aria-label="Studio statistics">
             <div className="hero-stat">
               <h3><span className="count-n" data-target="50">50</span><em>+</em></h3>
-              <p>Projects Delivered</p>
+              <p>{t.home.stats.projects}</p>
             </div>
             <div className="hero-sep" aria-hidden="true"></div>
             <div className="hero-stat">
               <h3><span className="count-n" data-target="100">100</span><em>%</em></h3>
-              <p>Client Satisfaction</p>
+              <p>{t.home.stats.satisfaction}</p>
             </div>
             <div className="hero-sep" aria-hidden="true"></div>
             <div className="hero-stat">
               <h3>2</h3>
-              <p>Studio Locations</p>
+              <p>{t.home.stats.locations}</p>
             </div>
           </div>
         </section>
@@ -594,20 +564,18 @@ export default function Home() {
         <div id="main-content-section" className="marquee-strip" aria-hidden="true">
           <div className="marquee-wrap">
             <div className="marquee-track">
-              <span>Designing Interiors</span><span className="mdot">·</span>
-              <span>Defining Elegance</span><span className="mdot">·</span>
-              <span>3D Visualization</span><span className="mdot">·</span>
-              <span>Architectural Excellence</span><span className="mdot">·</span>
-              <span>Interior Design</span><span className="mdot">·</span>
-              <span>Animation Walkthroughs</span><span className="mdot">·</span>
+              {t.home.marquee.map((item, idx) => (
+                <React.Fragment key={idx}>
+                  <span>{item}</span><span className="mdot">·</span>
+                </React.Fragment>
+              ))}
             </div>
             <div className="marquee-track" aria-hidden="true">
-              <span>Designing Interiors</span><span className="mdot">·</span>
-              <span>Defining Elegance</span><span className="mdot">·</span>
-              <span>3D Visualization</span><span className="mdot">·</span>
-              <span>Architectural Excellence</span><span className="mdot">·</span>
-              <span>Interior Design</span><span className="mdot">·</span>
-              <span>Animation Walkthroughs</span><span className="mdot">·</span>
+              {t.home.marquee.map((item, idx) => (
+                <React.Fragment key={idx}>
+                  <span>{item}</span><span className="mdot">·</span>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>
@@ -648,15 +616,15 @@ export default function Home() {
                   />
                 </motion.div>
                 <div className="ab-accent-box" aria-hidden="true">
-                  <span className="ab-year">Est.</span>
+                  <span className="ab-year">{t.home.est}</span>
                   <span className="ab-yr-num">2023</span>
                 </div>
               </div>
               <div className="about-copy">
-                <p className="label">About the Studio</p>
+                <p className="label">{t.home.aboutLabel}</p>
                 <h2 className="section-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <RevealText text="We Are" delay={0.1} />
-                  <RevealText text="Craft." className="yellow-t" delay={0.2} />
+                  <RevealText text={t.home.aboutLine1} delay={0.1} />
+                  <RevealText text={t.home.aboutLine2} className="yellow-t" delay={0.2} />
                 </h2>
                 <motion.blockquote 
                   initial={{ opacity: 0, x: -20 }}
@@ -665,7 +633,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.2 }}
                   className="about-quote"
                 >
-                  "Designing Interiors, Defining Elegance."
+                  {t.home.aboutQuote}
                 </motion.blockquote>
                 <motion.p 
                   initial={{ opacity: 0, y: 15 }}
@@ -674,7 +642,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.3 }}
                   className="body-t"
                 >
-                  Craft The Design Studio is an interior design studio on Sanala Road, Morbi, founded in 2023 by Vishvarajsinh Zala and Yash Gharvaliya.
+                  {t.home.aboutP1}
                 </motion.p>
                 <motion.p 
                   initial={{ opacity: 0, y: 15 }}
@@ -683,7 +651,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.4 }}
                   className="body-t"
                 >
-                  We design homes, offices and ceramic tile showrooms in Morbi and Rajkot. Our services include space planning, interior design, 3D visualization, walkthroughs and turnkey execution, so you can see your space before work begins and deal with one team until handover.
+                  {t.home.aboutP2}
                 </motion.p>
                 <div className="founders">
                   <motion.div 
@@ -697,8 +665,8 @@ export default function Home() {
                       <img src="/vhzala.webp" alt="Vishvarajsinh Zala — Co-Founder of Craft Design Studio" loading="lazy" width="72" height="72" />
                     </div>
                     <div className="f-info">
-                      <h3>Vishvarajsinh Zala</h3>
-                      <span>Co-Founder &amp; Design Director</span>
+                      <h3>{t.common.founder1Name}</h3>
+                      <span>{t.common.founder1Role}</span>
                       <a href="tel:+918758395671" className="f-phone" aria-label="Call Vishvarajsinh Zala at +91 87583 95671">
                         <Phone className="icon-xs" aria-hidden="true" />+91 87583 95671
                       </a>
@@ -715,8 +683,8 @@ export default function Home() {
                       <img src="/yash.webp" alt="Yash Gharvaliya — Co-Founder of Craft Design Studio" loading="lazy" width="72" height="72" />
                     </div>
                     <div className="f-info">
-                      <h3>Yash Gharvaliya</h3>
-                      <span>Co-Founder &amp; Visualization Lead</span>
+                      <h3>{t.common.founder2Name}</h3>
+                      <span>{t.common.founder2Role}</span>
                       <a href="tel:+918320695380" className="f-phone" aria-label="Call Yash Gharvaliya at +91 83206 95380">
                         <Phone className="icon-xs" aria-hidden="true" />+91 83206 95380
                       </a>
@@ -733,56 +701,15 @@ export default function Home() {
           <div className="container">
             <div className="services-head">
               <div>
-                <p className="label">What We Do</p>
+                <p className="label">{t.home.servicesLabel}</p>
                 <h2 className="section-title">
-                  <RevealText text="Interior Design & 3D Visualization in Morbi & Rajkot" delay={0.1} />
+                  <RevealText text={t.home.servicesTitle} delay={0.1} />
                 </h2>
               </div>
-              <p className="svc-sub">Precision craftsmanship across every dimension of space and visual design.</p>
+              <p className="svc-sub">{t.home.servicesSub}</p>
             </div>
             <div className="svc-list" role="list">
-              {[
-                {
-                  idx: 0,
-                  num: '01',
-                  icon: <HomeIcon aria-hidden="true" />,
-                  title: 'Interior Design',
-                  text: 'Aesthetically refined and functional spaces tailored to your lifestyle, business goals, and spatial requirements.',
-                  tags: ['Space planning', 'Furniture layout', 'Material selection', 'Color palette design', 'Lighting concepts', 'Mood boards']
-                },
-                {
-                  idx: 1,
-                  num: '02',
-                  icon: <Monitor aria-hidden="true" />,
-                  title: '3D Interior Visualization',
-                  text: 'High-quality photorealistic interior renders that help clients visualize the final outcome before execution begins.',
-                  tags: ['Living room renders', 'Bedroom renders', 'Kitchen visualization', 'Office interiors', 'Hospitality spaces', 'Luxury apartments']
-                },
-                {
-                  idx: 2,
-                  num: '03',
-                  icon: <Building2 aria-hidden="true" />,
-                  title: 'Architectural Visualization',
-                  text: 'Exterior architectural rendering services for residential, commercial, and mixed-use projects.',
-                  tags: ['Exterior renders', 'Daylight renders', 'Night renders', 'Landscape visualization', 'Architectural detailing']
-                },
-                {
-                  idx: 3,
-                  num: '04',
-                  icon: <Layout aria-hidden="true" />,
-                  title: '3D Floor Plans',
-                  text: 'Interactive and visually engaging floor plan presentations for developers, architects, and real estate marketing.',
-                  tags: ['Photorealistic plans', 'Developer packages', 'Real estate marketing', 'Architectural documentation']
-                },
-                {
-                  idx: 4,
-                  num: '05',
-                  icon: <Film aria-hidden="true" />,
-                  title: 'Animation Walkthroughs',
-                  text: 'Cinematic walkthrough animations that let clients experience their project through motion and storytelling.',
-                  tags: ['Interior walkthroughs', 'Exterior flythroughs', 'Real estate videos', 'Camera animation', 'Cinematic lighting']
-                }
-              ].map((svc, i) => (
+              {t.home.services.map((svc, i) => (
                 <motion.article 
                   key={svc.num} 
                   initial={{ opacity: 0, y: 20 }}
@@ -791,12 +718,12 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: i * 0.08 }}
                   className="svc-row" 
                   role="listitem"
-                  onMouseEnter={() => setHoveredSvcIdx(svc.idx)}
+                  onMouseEnter={() => setHoveredSvcIdx(i)}
                   onMouseLeave={() => setHoveredSvcIdx(null)}
                 >
                   <div className="svc-left">
                     <span className="svc-n" aria-hidden="true">{svc.num}</span>
-                    <div className="svc-icon-wrap" aria-hidden="true">{svc.icon}</div>
+                    <div className="svc-icon-wrap" aria-hidden="true">{serviceIcons[i]}</div>
                   </div>
                   <div className="svc-mid">
                     <h3>{svc.title}</h3>
@@ -860,37 +787,25 @@ export default function Home() {
             <div className="reel-grid">
               {/* Left Column: Narrative & Conversion */}
               <div className="reel-copy">
-                <p className="label">On-Site Turnkey Execution</p>
+                <p className="label">{t.home.reelLabel}</p>
                 <h2 className="section-title">
-                  <RevealText text="From Digital Vision" delay={0.1} />
-                  <RevealText text="To Tactile Elegance." className="yellow-t" delay={0.2} />
+                  <RevealText text={t.home.reelLine1} delay={0.1} />
+                  <RevealText text={t.home.reelLine2} className="yellow-t" delay={0.2} />
                 </h2>
                 <p className="body-t" style={{ marginTop: '22px' }}>
-                  Great interior architecture doesn’t end with a 3D render. We orchestrate every dimension of on-site execution in Morbi &amp; Rajkot—from civil coordination and custom arched joinery to calibrated 3000K warm lighting and seamless large-format porcelain flooring delivered with zero vendor friction.
+                  {t.home.reelBody}
                 </p>
                 
                 <div className="reel-features">
-                  <div className="reel-feat-item">
-                    <div className="feat-dot"></div>
-                    <div>
-                      <h4>Bespoke Arched Wave Niches</h4>
-                      <p>Custom parametric wall niches with warm indirect 3000K LED cove backlighting.</p>
+                  {t.home.reelFeatures.map((feat, idx) => (
+                    <div className="reel-feat-item" key={idx}>
+                      <div className="feat-dot"></div>
+                      <div>
+                        <h4>{feat.title}</h4>
+                        <p>{feat.text}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="reel-feat-item">
-                    <div className="feat-dot"></div>
-                    <div>
-                      <h4>High-Gloss Porcelain Slabs</h4>
-                      <p>Precision floor tiling with mirror reflection and microscopic grout lines.</p>
-                    </div>
-                  </div>
-                  <div className="reel-feat-item">
-                    <div className="feat-dot"></div>
-                    <div>
-                      <h4>Single-Window Turnkey Handover</h4>
-                      <p>Complete civil, electrical, false ceiling, and bespoke furniture execution.</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 <div className="reel-actions">
@@ -900,11 +815,11 @@ export default function Home() {
                     rel="noopener noreferrer"
                     className="btn-dark"
                   >
-                    <span>Consult on WhatsApp</span>
+                    <span>{t.home.reelWhatsapp}</span>
                     <ArrowRight className="icon-xs" aria-hidden="true" />
                   </a>
                   <a href="#projects" onClick={(e) => scrollToSection(e, '#projects')} className="btn-ghost">
-                    View 3D Renders
+                    {t.home.reelRenders}
                   </a>
                 </div>
               </div>
@@ -953,12 +868,12 @@ export default function Home() {
                         {isMuted ? (
                           <>
                             <VolumeX size={16} />
-                            <span className="mute-hint">Tap for Sound</span>
+                            <span className="mute-hint">{t.home.tapForSound}</span>
                           </>
                         ) : (
                           <>
                             <Volume2 size={16} />
-                            <span className="mute-hint">Sound On</span>
+                            <span className="mute-hint">{t.home.soundOn}</span>
                           </>
                         )}
                       </button>
@@ -976,14 +891,14 @@ export default function Home() {
             <div className="featured-hd-wrapper">
               <div className="featured-hd">
                 <div>
-                  <p className="label">Our Portfolio</p>
+                  <p className="label">{t.home.portfolioLabel}</p>
                   <h2 className="section-title">
-                    <RevealText text="Featured" delay={0.1} />
-                    <RevealText text="Projects" className="yellow-t" delay={0.2} />
+                    <RevealText text={t.home.featuredLine1} delay={0.1} />
+                    <RevealText text={t.home.featuredLine2} className="yellow-t" delay={0.2} />
                   </h2>
                 </div>
                 <p className="scroll-cue">
-                  <MoveRight className="icon-sm" aria-hidden="true" />&nbsp;Scroll to explore
+                  <MoveRight className="icon-sm" aria-hidden="true" />&nbsp;{t.home.scrollCue}
                 </p>
               </div>
             </div>
@@ -1008,7 +923,7 @@ export default function Home() {
                       </span>
                       <div className="proj-text">
                         <h3>{proj.title}</h3>
-                        <p>{proj.tag}</p>
+                        <p>{t.project.tags[proj.tag] || proj.tag}</p>
                       </div>
                       <div className="proj-arrow-wrap" aria-hidden="true">
                         <ArrowUpRight aria-hidden="true" />
@@ -1027,39 +942,13 @@ export default function Home() {
         <section className="process section" id="process" aria-label="Our Design Process">
           <div className="container">
             <div className="process-hd">
-              <p className="label">How We Work</p>
+              <p className="label">{t.home.processLabel}</p>
               <h2 className="section-title">
-                <RevealText text="Our Process" delay={0.1} />
+                <RevealText text={t.home.processTitle} delay={0.1} />
               </h2>
             </div>
             <div className="process-list" role="list">
-              {[
-                {
-                  num: '01',
-                  title: 'Discovery & Brief',
-                  text: 'We begin with an in-depth conversation to understand your vision, spatial requirements, style preferences, and budget. Every great project starts with listening.'
-                },
-                {
-                  num: '02',
-                  title: 'Concept Development',
-                  text: 'Our team crafts mood boards, space plans, and initial concept directions — exploring multiple ideas before refining the one that feels uniquely yours.'
-                },
-                {
-                  num: '03',
-                  title: 'Design & Visualization',
-                  text: 'We build detailed 3D models and photorealistic renders, giving you a true-to-life preview of the final result before execution begins.'
-                },
-                {
-                  num: '04',
-                  title: 'Review & Refinement',
-                  text: 'Your feedback shapes the final design. We iterate carefully until every material, light source, and proportion is exactly right.'
-                },
-                {
-                  num: '05',
-                  title: 'Final Delivery',
-                  text: 'We deliver the complete package — renders, walkthroughs, floor plans, and all documentation — ready for execution and presentation.'
-                }
-              ].map((step, i) => (
+              {t.home.processSteps.map((step, i) => (
                 <motion.div 
                   key={step.num} 
                   initial={{ opacity: 0, x: -30 }}
@@ -1088,13 +977,13 @@ export default function Home() {
           <div className="container">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '50px' }} className="insights-head">
               <div>
-                <p className="label">Our Journal</p>
+                <p className="label">{t.home.insightsLabel}</p>
                 <h2 className="section-title">
-                  <RevealText text="Latest Insights" delay={0.1} />
+                  <RevealText text={t.home.insightsTitle} delay={0.1} />
                 </h2>
               </div>
               <a href="/blog/" className="btn-dark" style={{ padding: '12px 24px', fontSize: '10px' }}>
-                <span>Read All Insights</span>
+                <span>{t.home.insightsAll}</span>
                 <ArrowRight className="icon-xs" />
               </a>
             </div>
@@ -1159,7 +1048,7 @@ export default function Home() {
                       {blog.excerpt}
                     </p>
                     <a href={`/blog/${blog.slug}/`} className="btn-ghost" style={{ marginTop: 'auto', padding: '8px 16px', fontSize: '10px', justifyContent: 'center', borderWidth: '1px' }}>
-                      <span>Read Insight</span>
+                      <span>{t.common.readInsight}</span>
                       <ArrowUpRight className="icon-xs" style={{ width: '12px', height: '12px' }} />
                     </a>
                   </div>
@@ -1173,17 +1062,17 @@ export default function Home() {
         <section className="section section-cream" id="faq" aria-label="Frequently Asked Questions about Interior Design in Morbi">
           <div className="container" style={{ maxWidth: '960px' }}>
             <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-              <p className="label">Common Inquiries</p>
+              <p className="label">{t.home.faqLabel}</p>
               <h2 className="section-title" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)', marginBottom: '16px' }}>
-                Interior Design &amp; 3D Visualization <span className="yellow-t">FAQs</span>
+                {t.home.faqTitlePrefix} <span className="yellow-t">{t.home.faqTitleHighlight}</span>
               </h2>
               <p className="body-t" style={{ maxWidth: '640px', margin: '0 auto', fontSize: '1rem', color: 'var(--muted)' }}>
-                Everything you need to know about our residential turnkey process, commercial showroom design, and 3D architectural visualization in Morbi &amp; Rajkot.
+                {t.home.faqSub}
               </p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {HOME_FAQS.map((faq, idx) => {
+              {t.home.faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div 
@@ -1254,12 +1143,12 @@ export default function Home() {
         <section className="section" style={{ background: 'var(--bg)', paddingBottom: '0' }}>
           <div className="container ig-header">
             <div>
-              <p className="label">Social</p>
-              <h2 className="section-title ig-title">Follow <span className="yellow-t">@craft_design_studio1</span></h2>
+              <p className="label">{t.home.socialLabel}</p>
+              <h2 className="section-title ig-title">{t.home.followPrefix} <span className="yellow-t">@craft_design_studio1</span></h2>
             </div>
             <a href="https://www.instagram.com/craft_design_studio1" target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ marginBottom: '12px' }}>
               <Instagram style={{ width: 16, height: 16, marginRight: 8 }} />
-              <span>Follow Us</span>
+              <span>{t.home.followUs}</span>
             </a>
           </div>
           <div className="ig-grid">
@@ -1306,13 +1195,13 @@ export default function Home() {
           <div className="container">
             <div className="contact-grid">
               <div className="contact-left">
-                <p className="label">Get In Touch</p>
+                <p className="label">{t.home.contactLabel}</p>
                 <h2 className="section-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <RevealText text="Let's Build" delay={0.1} />
-                  <RevealText text="Something" delay={0.2} />
-                  <RevealText text="Beautiful." className="yellow-t" delay={0.3} />
+                  <RevealText text={t.home.contactLine1} delay={0.1} />
+                  <RevealText text={t.home.contactLine2} delay={0.2} />
+                  <RevealText text={t.home.contactLine3} className="yellow-t" delay={0.3} />
                 </h2>
-                <p className="body-t">Have a project in mind? Tell us your vision and we'll craft something extraordinary together.</p>
+                <p className="body-t">{t.home.contactSub}</p>
 
                 <div className="c-locations">
                   <address className="c-loc">
@@ -1320,9 +1209,9 @@ export default function Home() {
                       <MapPin aria-hidden="true" />
                     </div>
                     <div>
-                      <h3>Morbi Studio</h3>
-                      <p>Craft The Design Studio, 1st Floor, SHREEJI ARCADE,<br />Sanala Rd, opposite VI Store, Sardar Nagar,<br />Morbi, Gujarat 363641</p>
-                      <p style={{ marginTop: '6px', fontSize: '0.85rem', opacity: 0.8 }}>Mon–Sun: 10 AM – 9 PM</p>
+                      <h3>{t.common.morbiStudio}</h3>
+                      <p>{t.common.morbiAddressLine1}<br />{t.common.morbiAddressLine2}<br />{t.common.morbiAddressLine3}</p>
+                      <p style={{ marginTop: '6px', fontSize: '0.85rem', opacity: 0.8 }}>{t.common.hoursShort}</p>
                     </div>
                   </address>
                   <address className="c-loc">
@@ -1330,21 +1219,21 @@ export default function Home() {
                       <MapPin aria-hidden="true" />
                     </div>
                     <div>
-                      <h3>Rajkot Studio</h3>
-                      <p>Kataria Chowkdi, Near Housing,<br />Rajkot, Gujarat</p>
+                      <h3>{t.common.rajkotStudio}</h3>
+                      <p>{t.common.rajkotAddressLine1}<br />{t.common.rajkotAddressLine2}</p>
                     </div>
                   </address>
                 </div>
 
                 <div className="c-persons">
                   <div className="c-person">
-                    <span>Vishvarajsinh Zala</span>
+                    <span>{t.common.founder1Name}</span>
                     <a href="tel:+918758395671" aria-label="Call Vishvarajsinh Zala">
                       <Phone className="icon-xs" aria-hidden="true" />+91 87583 95671
                     </a>
                   </div>
                   <div className="c-person">
-                    <span>Yash Gharvaliya</span>
+                    <span>{t.common.founder2Name}</span>
                     <a href="tel:+918320695380" aria-label="Call Yash Gharvaliya">
                       <Phone className="icon-xs" aria-hidden="true" />+91 83206 95380
                     </a>
@@ -1361,12 +1250,12 @@ export default function Home() {
                 <form className="c-form" id="contactForm" onSubmit={handleFormSubmit} aria-label="Contact form">
                   <div className="form-row">
                     <div className="form-g">
-                      <label htmlFor="fname">Name</label>
+                      <label htmlFor="fname">{t.form.name}</label>
                       <input
                         type="text"
                         id="fname"
                         name="name"
-                        placeholder="Your full name"
+                        placeholder={t.form.namePlaceholder}
                         required
                         value={formState.name}
                         onChange={handleInputChange}
@@ -1374,12 +1263,12 @@ export default function Home() {
                       />
                     </div>
                     <div className="form-g">
-                      <label htmlFor="femail">Email</label>
+                      <label htmlFor="femail">{t.form.email}</label>
                       <input
                         type="email"
                         id="femail"
                         name="email"
-                        placeholder="your@email.com"
+                        placeholder={t.form.emailPlaceholder}
                         required
                         value={formState.email}
                         onChange={handleInputChange}
@@ -1388,40 +1277,38 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="form-g">
-                    <label htmlFor="fphone">Phone</label>
+                    <label htmlFor="fphone">{t.form.phone}</label>
                     <input
                       type="tel"
                       id="fphone"
                       name="phone"
-                      placeholder="+91 00000 00000"
+                      placeholder={t.form.phonePlaceholder}
                       value={formState.phone}
                       onChange={handleInputChange}
                       autoComplete="tel"
                     />
                   </div>
                   <div className="form-g">
-                    <label htmlFor="fservice">Service</label>
+                    <label htmlFor="fservice">{t.form.service}</label>
                     <select
                       id="fservice"
                       name="service"
                       value={formState.service}
                       onChange={handleInputChange}
                     >
-                      <option value="">Select a service...</option>
-                      <option value="Interior Design">Interior Design</option>
-                      <option value="3D Interior Visualization">3D Interior Visualization</option>
-                      <option value="Architectural Visualization">Architectural Visualization</option>
-                      <option value="3D Floor Plans">3D Floor Plans</option>
-                      <option value="Animation Walkthroughs">Animation Walkthroughs</option>
+                      <option value="">{t.form.servicePlaceholder}</option>
+                      {t.form.serviceOptions.map((opt) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
                     </select>
                   </div>
                   <div className="form-g">
-                    <label htmlFor="fmsg">Project Brief</label>
+                    <label htmlFor="fmsg">{t.form.brief}</label>
                     <textarea
                       id="fmsg"
                       name="message"
                       rows="5"
-                      placeholder="Tell us about your project, timeline, and requirements..."
+                      placeholder={t.form.briefPlaceholder}
                       required
                       value={formState.message}
                       onChange={handleInputChange}
@@ -1429,9 +1316,9 @@ export default function Home() {
                   </div>
                   <button type="submit" className="btn-dark btn-form" id="submitBtn" disabled={formStatus !== 'idle'}>
                     <span>
-                      {formStatus === 'idle' && 'Send Message'}
-                      {formStatus === 'sending' && 'Sending…'}
-                      {formStatus === 'success' && '✓ Sent!'}
+                      {formStatus === 'idle' && t.form.send}
+                      {formStatus === 'sending' && t.form.sending}
+                      {formStatus === 'success' && t.form.sentShort}
                     </span>
                     {formStatus === 'idle' && <Send className="icon-xs" aria-hidden="true" />}
                   </button>
@@ -1441,7 +1328,7 @@ export default function Home() {
                     role="alert"
                     style={{ display: formStatus === 'success' ? 'block' : 'none' }}
                   >
-                    ✓ Message sent! We'll be in touch within 24 hours.
+                    {t.form.successNote}
                   </p>
                 </form>
               </div>

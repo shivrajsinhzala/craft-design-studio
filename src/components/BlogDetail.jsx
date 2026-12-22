@@ -3,8 +3,10 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import * as Lucide from 'lucide-react';
 import PageTransition from '../components/PageTransition.jsx';
 import Footer from '../components/Footer.jsx';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const shareUrl = `https://craftdesignstudio.in/blog/${blog?.slug || ''}/`;
@@ -48,12 +50,12 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
   if (!blog) {
     return (
       <div className="container" style={{ padding: '200px var(--pad-h)', textAlign: 'center' }}>
-        <h2 className="section-title">Article Not Found</h2>
+        <h2 className="section-title">{t.blog.notFoundTitle}</h2>
         <p className="body-t" style={{ marginTop: '20px' }}>
-          The article you are looking for does not exist.
+          {t.blog.notFoundText}
         </p>
         <a href="/blog/" className="btn-dark" style={{ marginTop: '20px' }}>
-          Back to Insights
+          {t.blog.backToInsights}
         </a>
       </div>
     );
@@ -116,7 +118,7 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="proj-hero-meta"
             >
-              By {blog.author}
+              {t.common.by} {blog.author}
             </motion.p>
           </div>
         </div>
@@ -129,15 +131,20 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
           className="proj-breadcrumb" 
           aria-label="Breadcrumb"
         >
-          <a href="/">Home</a>
+          <a href="/">{t.common.home}</a>
           <Lucide.ChevronRight aria-hidden="true" />
-          <a href="/blog/">Insights</a>
+          <a href="/blog/">{t.common.insights}</a>
           <Lucide.ChevronRight aria-hidden="true" />
           <span aria-current="page" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '180px' }}>{blog.title}</span>
         </motion.nav>
 
         {/* ARTICLE BODY */}
         <section className="container" style={{ padding: '60px var(--pad-h) 80px var(--pad-h)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          {t.blog.englishArticleNote && (
+            <p style={{ maxWidth: '740px', width: '100%', marginBottom: '24px', padding: '12px 16px', background: 'var(--bg-cream)', border: '1px solid var(--border)', borderRadius: '4px', fontSize: '0.88rem', color: 'var(--muted)' }}>
+              {t.blog.englishArticleNote}
+            </p>
+          )}
           <article 
             className="blog-content-body"
             style={{ 
@@ -153,7 +160,7 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
 
           {/* SHARE ARTICLE BAR */}
           <div className="blog-share-bar" style={{ maxWidth: '740px', width: '100%' }} aria-label="Share this article">
-            <span className="blog-share-label">Share this article</span>
+            <span className="blog-share-label">{t.blog.shareLabel}</span>
             <div className="blog-share-actions">
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(`${shareTitle} — ${shareUrl}`)}`}
@@ -184,11 +191,11 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
               </a>
               <button type="button" onClick={handleCopyLink} className="blog-share-btn">
                 {copied ? <Lucide.Check size={13} aria-hidden="true" /> : <Lucide.Link2 size={13} aria-hidden="true" />}
-                <span>{copied ? 'Copied!' : 'Copy Link'}</span>
+                <span>{copied ? t.blog.copied : t.blog.copyLink}</span>
               </button>
               <button type="button" onClick={handleNativeShare} className="blog-share-btn" aria-label="Share via device">
                 <Lucide.Send size={13} aria-hidden="true" />
-                <span>Share</span>
+                <span>{t.blog.share}</span>
               </button>
             </div>
           </div>
@@ -210,30 +217,30 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
                 <a href={`/blog/${prevBlog.slug}/`} className="proj-nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textAlign: 'left' }}>
                   <Lucide.ArrowLeft aria-hidden="true" style={{ flexShrink: 0 }} />
                   <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '9px', opacity: 0.5, letterSpacing: '0.05em' }}>Previous Article</span>
+                    <span style={{ fontSize: '9px', opacity: 0.5, letterSpacing: '0.05em' }}>{t.blog.prevArticle}</span>
                     <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--dark)', marginTop: '4px', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden', textTransform: 'none', letterSpacing: 'normal' }}>{prevBlog.title}</span>
                   </span>
                 </a>
               ) : (
-                <span style={{ opacity: 0.3, fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>First Article</span>
+                <span style={{ opacity: 0.3, fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>{t.blog.firstArticle}</span>
               )}
             </div>
             <div className="proj-nav-center">
               <a href="/blog/" className="proj-nav-all">
-                All Articles
+                {t.common.allArticles}
               </a>
             </div>
             <div className="proj-nav-next">
               {nextBlog ? (
                 <a href={`/blog/${nextBlog.slug}/`} className="proj-nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', textAlign: 'right', justifyContent: 'flex-end' }}>
                   <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                    <span style={{ fontSize: '9px', opacity: 0.5, letterSpacing: '0.05em' }}>Next Article</span>
+                    <span style={{ fontSize: '9px', opacity: 0.5, letterSpacing: '0.05em' }}>{t.blog.nextArticle}</span>
                     <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--dark)', marginTop: '4px', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical', overflow: 'hidden', textTransform: 'none', letterSpacing: 'normal' }}>{nextBlog.title}</span>
                   </span>
                   <Lucide.ArrowRight aria-hidden="true" style={{ flexShrink: 0 }} />
                 </a>
               ) : (
-                <span style={{ opacity: 0.3, fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Latest Article</span>
+                <span style={{ opacity: 0.3, fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>{t.blog.latestArticle}</span>
               )}
             </div>
           </motion.nav>
@@ -245,11 +252,11 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
             <div className="container" style={{ padding: 0 }}>
               <div className="related-blogs-header">
                 <div>
-                  <span className="label" style={{ marginBottom: '12px' }}>Read More</span>
-                  <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 400, color: 'var(--dark)' }}>Related Insights</h2>
+                  <span className="label" style={{ marginBottom: '12px' }}>{t.blog.readMore}</span>
+                  <h2 style={{ fontFamily: 'var(--ff-display)', fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 400, color: 'var(--dark)' }}>{t.blog.relatedInsights}</h2>
                 </div>
                 <a href="/blog/" className="btn-dark" style={{ padding: '12px 24px', fontSize: '10px' }}>
-                  <span>View All Articles</span>
+                  <span>{t.blog.viewAllArticles}</span>
                   <Lucide.ArrowRight className="icon-xs" style={{ width: '13px', height: '13px' }} />
                 </a>
               </div>
@@ -314,7 +321,7 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
                         {rBlog.excerpt}
                       </p>
                       <a href={`/blog/${rBlog.slug}/`} className="btn-ghost" style={{ marginTop: 'auto', padding: '10px 20px', fontSize: '10px', justifyContent: 'center', borderWidth: '1px' }}>
-                        <span>Read Insight</span>
+                        <span>{t.common.readInsight}</span>
                         <Lucide.ArrowUpRight className="icon-xs" style={{ width: '12px', height: '12px' }} />
                       </a>
                     </div>

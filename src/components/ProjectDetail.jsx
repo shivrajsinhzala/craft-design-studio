@@ -4,8 +4,10 @@ import * as Lucide from 'lucide-react';
 import Lightbox from '../components/Lightbox.jsx';
 import Footer from '../components/Footer.jsx';
 import PageTransition from '../components/PageTransition.jsx';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 export default function ProjectDetail({ project, prevProject, nextProject }) {
+  const { t } = useLanguage();
   const containerRef = useRef(null);
 
   // Lightbox State
@@ -14,12 +16,12 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
   if (!project) {
     return (
       <div className="container" style={{ padding: '200px 80px', textAlign: 'center' }}>
-        <h2 className="section-title">Project Not Found</h2>
+        <h2 className="section-title">{t.project.notFoundTitle}</h2>
         <p className="body-t" style={{ marginTop: '20px' }}>
-          The project you are looking for does not exist.
+          {t.project.notFoundText}
         </p>
         <a href="/" className="btn-dark" style={{ marginTop: '20px' }}>
-          Back to Homepage
+          {t.project.backHome}
         </a>
       </div>
     );
@@ -47,7 +49,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
             document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
           }}
         >
-          Skip to gallery
+          {t.common.skipToGallery}
         </a>
 
         {/* PROJECT HERO */}
@@ -70,7 +72,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="proj-hero-tag"
             >
-              {project.tag}
+              {t.project.tags[project.tag] || project.tag}
             </motion.p>
             <motion.h1 
               initial={{ y: 30, opacity: 0 }}
@@ -86,7 +88,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="proj-hero-meta"
             >
-              {project.meta}
+              {t.project.metas[project.meta] || project.meta}
             </motion.p>
           </div>
         </div>
@@ -99,7 +101,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
           className="proj-breadcrumb" 
           aria-label="Breadcrumb"
         >
-          <a href="/">Home</a>
+          <a href="/">{t.common.home}</a>
           <Lucide.ChevronRight aria-hidden="true" />
           <a
             href="/#projects"
@@ -108,7 +110,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
               window.location.href = '/#projects';
             }}
           >
-            Projects
+            {t.common.projects}
           </a>
           <Lucide.ChevronRight aria-hidden="true" />
           <span aria-current="page">{project.title}</span>
@@ -162,7 +164,7 @@ export default function ProjectDetail({ project, prevProject, nextProject }) {
                 }}
                 className="proj-nav-all"
               >
-                All Projects
+                {t.common.allProjects}
               </a>
             </div>
             <div className="proj-nav-next">

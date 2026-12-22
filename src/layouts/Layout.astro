@@ -34,8 +34,8 @@ const canonicalUrl = new URL(pathname, Astro.site || 'https://craftdesignstudio.
 		<!-- Preconnect for speed -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<!-- Fonts — swap for fast LCP -->
-		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+		<!-- Fonts — swap for fast LCP (includes Noto Sans Gujarati & Devanagari for native i18n) -->
+		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@300;400;500;600&family=Noto+Sans+Gujarati:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
 
 		<!-- Canonical URL -->
 		<link rel="canonical" href={canonicalUrl.href} />
@@ -282,46 +282,39 @@ const canonicalUrl = new URL(pathname, Astro.site || 'https://craftdesignstudio.
 			}
 			document.addEventListener('astro:page-load', handlePageInit);
 		</script>
-		<div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
 		<script is:inline>
-			window.googleTranslateElementInit = function () {
-				if (window.google && window.google.translate) {
-					new window.google.translate.TranslateElement(
-						{ pageLanguage: 'en', includedLanguages: 'en,gu,hi', autoDisplay: false },
-						'google_translate_element'
-					);
-				}
-			};
-			window.setSiteLanguage = function (lang) {
-				var cookieVal = lang === 'en' ? '/en/en' : '/en/' + lang;
-				document.cookie = 'googtrans=' + cookieVal + ';path=/';
-				if (location.hostname && location.hostname !== 'localhost') {
-					document.cookie = 'googtrans=' + cookieVal + ';path=/;domain=.' + location.hostname;
-				}
-				try { localStorage.setItem('cds_lang', lang); } catch (e) {}
-				var combo = document.querySelector('.goog-te-combo');
-				if (combo) {
-					combo.value = lang;
-					combo.dispatchEvent(new Event('change'));
-				} else if (lang !== 'en') {
-					var s = document.createElement('script');
-					s.src = 'https://translate.googleapis.com/translate_a/element.js?cb=googleTranslateElementInit';
-					s.async = true;
-					document.body.appendChild(s);
-					setTimeout(function () { window.location.reload(); }, 600);
-				} else {
-					window.location.reload();
-				}
-			};
 			(function () {
-				var saved = '';
-				try { saved = localStorage.getItem('cds_lang') || ''; } catch (e) {}
-				if (saved && saved !== 'en') {
-					var s = document.createElement('script');
-					s.src = 'https://translate.googleapis.com/translate_a/element.js?cb=googleTranslateElementInit';
-					s.async = true;
-					document.body.appendChild(s);
+				// Clear any legacy Google Translate cookies so returning visitors never get stale machine translations
+				document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+				if (location.hostname && location.hostname !== 'localhost') {
+					document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + location.hostname;
+					var parts = location.hostname.split('.');
+					if (parts.length > 2) {
+						document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + parts.slice(-2).join('.');
+					}
 				}
+
+				var WA_TIPS = {
+					en: 'Chat with Us',
+					gu: 'WhatsApp પર વાત કરો',
+					hi: 'WhatsApp पर बात करें'
+				};
+
+				function syncLangAttrs() {
+					var lang = 'en';
+					try {
+						var saved = localStorage.getItem('cds_lang');
+						if (saved === 'en' || saved === 'gu' || saved === 'hi') lang = saved;
+					} catch (e) {}
+					document.documentElement.lang = lang;
+					document.documentElement.dataset.lang = lang;
+					var tip = document.querySelector('.whatsapp-float .tooltip-text');
+					if (tip && WA_TIPS[lang]) tip.textContent = WA_TIPS[lang];
+				}
+
+				syncLangAttrs();
+				document.addEventListener('astro:after-swap', syncLangAttrs);
+				document.addEventListener('astro:page-load', syncLangAttrs);
 			})();
 		</script>
 	</body>

@@ -2,8 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import RevealText from './RevealText.jsx';
+import { useLanguage } from '../i18n/useLanguage.js';
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <main className="page-main">
       {/* Hero Section */}
@@ -15,14 +17,14 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="label"
           >
-            Our Story &amp; Vision
+            {t.about.heroLabel}
           </motion.div>
           
           <h1 className="section-title" style={{ maxWidth: '1000px', marginTop: '1rem', marginBottom: '2rem' }}>
-            <RevealText text="We believe that" delay={0.1} />
-            <RevealText text="great design" className="yellow-t" delay={0.2} />
-            <RevealText text="begins with a deeper" delay={0.3} />
-            <RevealText text="understanding of space." delay={0.4} />
+            <RevealText text={t.about.heroLine1} delay={0.1} />
+            <RevealText text={t.about.heroLine2} className="yellow-t" delay={0.2} />
+            <RevealText text={t.about.heroLine3} delay={0.3} />
+            <RevealText text={t.about.heroLine4} delay={0.4} />
           </h1>
         </div>
       </section>
@@ -33,7 +35,7 @@ export default function About() {
           
           <div className="about-text-content">
             <h2 className="section-title" style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', marginBottom: '2rem' }}>
-              The Foundation
+              {t.about.foundationTitle}
             </h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -43,7 +45,7 @@ export default function About() {
               className="body-t" 
               style={{ fontSize: '1.1rem', marginBottom: '1.5rem', opacity: 0.9 }}
             >
-              Craft The Design Studio was founded with a singular vision: to bridge the gap between imagination and reality. Based in the heart of Gujarat (Morbi and Rajkot), our studio has rapidly grown into a powerhouse of creativity, specializing in high-end interior design and photorealistic 3D architectural visualization.
+              {t.about.foundationP1}
             </motion.p>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -53,7 +55,7 @@ export default function About() {
               className="body-t" 
               style={{ fontSize: '1.1rem', marginBottom: '2rem', opacity: 0.9 }}
             >
-              With over 50+ successful projects delivered and 100% client satisfaction, our approach is rooted in meticulous attention to detail. Whether it's a sprawling commercial experience center or a cozy bespoke residential villa, we approach each space as a unique canvas.
+              {t.about.foundationP2}
             </motion.p>
           </div>
 
@@ -117,9 +119,9 @@ export default function About() {
       {/* Founders Section */}
       <section className="founders-section section" style={{ background: 'var(--bg-cream)', marginTop: '60px' }}>
         <div className="container">
-          <div className="label">The Team</div>
+          <div className="label">{t.about.teamLabel}</div>
           <h2 className="section-title" style={{ marginBottom: '4rem' }}>
-            <RevealText text="Our Founders" delay={0.1} />
+            <RevealText text={t.about.foundersTitle} delay={0.1} />
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '40px' }}>
@@ -138,9 +140,9 @@ export default function About() {
               <div style={{ width: '120px', height: '120px', borderRadius: '50%', overflow: 'hidden', marginBottom: '24px', border: '2px solid var(--yellow)', flexShrink: 0 }}>
                 <img src="/vhzala.webp" alt="Vishvarajsinh Zala" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
-              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '32px', fontWeight: '400', color: 'var(--dark)' }}>Vishvarajsinh Zala</h3>
-              <p style={{ fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--yellow)', marginTop: '8px', marginBottom: '24px' }}>Co-Founder &amp; Design Director</p>
-              <p className="body-t" style={{ fontSize: '1.05rem' }}>Leading the creative vision, Vishvarajsinh brings years of expertise in spatial planning and interior aesthetics, ensuring every project balances form with flawless functionality.</p>
+              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '32px', fontWeight: '400', color: 'var(--dark)' }}>{t.common.founder1Name}</h3>
+              <p style={{ fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--yellow)', marginTop: '8px', marginBottom: '24px' }}>{t.common.founder1Role}</p>
+              <p className="body-t" style={{ fontSize: '1.05rem' }}>{t.about.founder1Bio}</p>
             </motion.div>
 
             {/* Founder 2 */}
@@ -157,9 +159,9 @@ export default function About() {
               <div style={{ width: '120px', height: '120px', borderRadius: '50%', overflow: 'hidden', marginBottom: '24px', border: '2px solid var(--yellow)', flexShrink: 0 }}>
                 <img src="/yash.webp" alt="Yash Gharvaliya" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
-              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '32px', fontWeight: '400', color: 'var(--dark)' }}>Yash Gharvaliya</h3>
-              <p style={{ fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--yellow)', marginTop: '8px', marginBottom: '24px' }}>Co-Founder &amp; Visualization Lead</p>
-              <p className="body-t" style={{ fontSize: '1.05rem' }}>Mastering the art of photorealism, Yash transforms abstract blueprints into stunning 3D realities, helping clients walk through their dream spaces before a single brick is laid.</p>
+              <h3 style={{ fontFamily: 'var(--ff-display)', fontSize: '32px', fontWeight: '400', color: 'var(--dark)' }}>{t.common.founder2Name}</h3>
+              <p style={{ fontFamily: 'var(--ff-mono)', fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--yellow)', marginTop: '8px', marginBottom: '24px' }}>{t.common.founder2Role}</p>
+              <p className="body-t" style={{ fontSize: '1.05rem' }}>{t.about.founder2Bio}</p>
             </motion.div>
 
           </div>
@@ -170,8 +172,8 @@ export default function About() {
       <section className="section" style={{ background: 'var(--dark)', color: 'var(--bg)', textAlign: 'center' }}>
         <div className="container">
           <h2 className="section-title" style={{ color: 'var(--bg)' }}>
-            <RevealText text="Let's Build" delay={0.1} />
-            <RevealText text="Something Beautiful" className="yellow-t" delay={0.2} />
+            <RevealText text={t.about.ctaLine1} delay={0.1} />
+            <RevealText text={t.about.ctaLine2} className="yellow-t" delay={0.2} />
           </h2>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -181,7 +183,7 @@ export default function About() {
             className="body-t" 
             style={{ maxWidth: '600px', margin: '1.5rem auto 3rem', color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem' }}
           >
-            Ready to transform your vision into reality? Our team is standing by to bring your dream space to life.
+            {t.about.ctaSub}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -189,8 +191,8 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.7 }}
           >
-            <a href="/contact" className="btn-dark" style={{ background: 'var(--yellow)', color: 'var(--dark)' }}>
-              <span>Contact Us</span>
+            <a href="/contact/" className="btn-dark" style={{ background: 'var(--yellow)', color: 'var(--dark)' }}>
+              <span>{t.about.ctaBtn}</span>
               <ArrowRight className="icon-xs" />
             </a>
           </motion.div>
