@@ -1,5 +1,5 @@
 // src/i18n/translations.js
-// Native, domain-accurate EN / GU / HI translations for Craft The Design Studio
+// Native, domain-accurate EN / GU / HI translations for Craft Design Studio
 
 export const SUPPORTED_LANGS = ['en', 'gu', 'hi'];
 
@@ -30,7 +30,7 @@ export const translations = {
       hoursLabel: 'Hours: Mon–Sun, 10 AM – 9 PM',
       hoursShort: 'Mon–Sun: 10 AM – 9 PM',
       hoursLong: 'Monday – Sunday: 10:00 AM – 09:00 PM',
-      morbiAddressLine1: 'Craft The Design Studio, 1st Floor, SHREEJI ARCADE,',
+      morbiAddressLine1: 'Craft Design Studio, 1st Floor, SHREEJI ARCADE,',
       morbiAddressLine2: 'Sanala Rd, opposite VI Store, Sardar Nagar,',
       morbiAddressLine3: 'Morbi, Gujarat 363641',
       morbiAddressShort1: '1st Floor, SHREEJI ARCADE, Sanala Rd,',
@@ -117,7 +117,7 @@ export const translations = {
       aboutLine1: 'We Are',
       aboutLine2: 'Craft.',
       aboutQuote: '"Designing Interiors, Defining Elegance."',
-      aboutP1: 'Craft The Design Studio is an interior design studio on Sanala Road, Morbi, founded in 2023 by Vishvarajsinh Zala and Yash Gharvaliya.',
+      aboutP1: 'Craft Design Studio is an interior design studio on Sanala Road, Morbi, founded in 2023 by Vishvarajsinh Zala and Yash Gharvaliya.',
       aboutP2: 'We design homes, offices and ceramic tile showrooms in Morbi and Rajkot. Our services include space planning, interior design, 3D visualization, walkthroughs and turnkey execution, so you can see your space before work begins and deal with one team until handover.',
       est: 'Est.',
       servicesLabel: 'What We Do',
@@ -220,7 +220,7 @@ export const translations = {
       faqs: [
         {
           q: 'Who is the best interior designer in Morbi for residential and commercial spaces?',
-          a: 'Craft The Design Studio is an interior design studio in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization.',
+          a: 'Craft Design Studio is an interior design studio in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization.',
         },
         {
           q: 'How long does a 3BHK interior take?',
@@ -251,7 +251,7 @@ export const translations = {
           a: 'Costs vary based on space scale, finishes, and scope (3D concept design vs. full turnkey execution). A typical 3BHK or 4BHK residential project ranges from ₹1,200 to ₹3,500+ per sq ft depending on material choices (Italian marble, veneer, acrylic, smart automation). 3D visualization is completed within 7–14 days, while turnkey projects are delivered within 60–120 days.',
         },
         {
-          q: 'Where is Craft The Design Studio located and how can I book a design consultation in Morbi?',
+          q: 'Where is Craft Design Studio located and how can I book a design consultation in Morbi?',
           a: 'Our Morbi studio is located at 1st Floor, SHREEJI ARCADE, Sanala Rd, opposite VI Store, Sardar Nagar, Morbi, Gujarat 363641 (open Mon–Sun, 10 AM – 9 PM). You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation.',
         },
       ],
@@ -271,7 +271,7 @@ export const translations = {
       heroLine3: 'begins with a deeper',
       heroLine4: 'understanding of space.',
       foundationTitle: 'The Foundation',
-      foundationP1: 'Craft The Design Studio was founded with a singular vision: to bridge the gap between imagination and reality. Based in the heart of Gujarat (Morbi and Rajkot), our studio has rapidly grown into a powerhouse of creativity, specializing in high-end interior design and photorealistic 3D architectural visualization.',
+      foundationP1: 'Craft Design Studio was founded with a singular vision: to bridge the gap between imagination and reality. Based in the heart of Gujarat (Morbi and Rajkot), our studio has rapidly grown into a powerhouse of creativity, specializing in high-end interior design and photorealistic 3D architectural visualization.',
       foundationP2: "With over 50+ successful projects delivered and 100% client satisfaction, our approach is rooted in meticulous attention to detail. Whether it's a sprawling commercial experience center or a cozy bespoke residential villa, we approach each space as a unique canvas.",
       teamLabel: 'The Team',
       foundersTitle: 'Our Founders',
@@ -340,7 +340,7 @@ export const translations = {
       locationEyebrow: 'Kataria Chowkdi, Rajkot, Gujarat',
       heroPrefix: 'Interior Designer in',
       heroCity: 'Rajkot',
-      heroBody: 'Craft The Design Studio designs homes, penthouses, corporate offices, and commercial spaces across Rajkot. From photorealistic 3D interior visualization to single-window turnkey execution, we help you preview every finish before site work begins.',
+      heroBody: 'Craft Design Studio designs homes, penthouses, corporate offices, and commercial spaces across Rajkot. From photorealistic 3D interior visualization to single-window turnkey execution, we help you preview every finish before site work begins.',
       ctaConsult: 'Schedule Rajkot Consultation',
       ctaCall: 'Call +91 87583 95671',
       stat1Label: 'Projects Delivered',
@@ -352,7 +352,7 @@ export const translations = {
       advLabel: 'The Rajkot Advantage',
       advTitlePrefix: 'Tailored Luxury Interiors for',
       advTitleHighlight: 'Rajkot Homes & Offices',
-      advP1: 'From high-rise apartments and penthouses along Kalawad Road and 150ft Ring Road to private villas in Nana Mava and corporate workspaces across Rajkot, Craft The Design Studio brings structured space planning, ergonomic joinery, and layered lighting to every project.',
+      advP1: 'From high-rise apartments and penthouses along Kalawad Road and 150ft Ring Road to private villas in Nana Mava and corporate workspaces across Rajkot, Craft Design Studio brings structured space planning, ergonomic joinery, and layered lighting to every project.',
       advP2: 'You preview your complete home or commercial layout in photorealistic 3D renders and walkthroughs before execution starts, then work with one dedicated team from civil coordination through final handover.',
       bullets: [
         'Full single-window turnkey execution from bare shell to move-in ready',
@@ -419,7 +419,7 @@ export const translations = {
       hoursLabel: 'સમય: સોમ–રવિ, સવારે 10 થી રાત્રે 9',
       hoursShort: 'સોમ–રવિ: સવારે 10 – રાત્રે 9',
       hoursLong: 'સોમવાર – રવિવાર: સવારે 10:00 – રાત્રે 09:00',
-      morbiAddressLine1: 'Craft The Design Studio, પહેલો માળ, શ્રીજી આર્કેડ,',
+      morbiAddressLine1: 'Craft Design Studio, પહેલો માળ, શ્રીજી આર્કેડ,',
       morbiAddressLine2: 'સનાળા રોડ, VI સ્ટોરની સામે, સરદાર નગર,',
       morbiAddressLine3: 'મોરબી, ગુજરાત 363641',
       morbiAddressShort1: 'પહેલો માળ, શ્રીજી આર્કેડ, સનાળા રોડ,',
@@ -506,7 +506,7 @@ export const translations = {
       aboutLine1: 'અમે છીએ',
       aboutLine2: 'Craft.',
       aboutQuote: '"તમારી જગ્યાને અનોખી ભવ્યતા અને આરામદાયક ઓળખ આપવી."',
-      aboutP1: 'Craft The Design Studio એ મોરબીના સનાળા રોડ પર આવેલો પ્રીમિયમ ઇન્ટિરિયર ડિઝાઇન સ્ટુડિયો છે, જેની સ્થાપના 2023 માં વિશ્વરાજસિંહ ઝાલા અને યશ ઘરવાળિયા દ્વારા કરવામાં આવી હતી.',
+      aboutP1: 'Craft Design Studio એ મોરબીના સનાળા રોડ પર આવેલો પ્રીમિયમ ઇન્ટિરિયર ડિઝાઇન સ્ટુડિયો છે, જેની સ્થાપના 2023 માં વિશ્વરાજસિંહ ઝાલા અને યશ ઘરવાળિયા દ્વારા કરવામાં આવી હતી.',
       aboutP2: 'અમે મોરબી અને રાજકોટમાં ઘર, ઓફિસ અને સિરામિક ટાઇલ્સના શોરૂમ ડિઝાઇન કરીએ છીએ. અમારી સેવાઓમાં સ્પેસ પ્લાનિંગ, ઇન્ટિરિયર ડિઝાઇન, 3D વિઝ્યુલાઇઝેશન, વોકથ્રુ અને સંપૂર્ણ ટર્નકી એક્ઝિક્યુશનનો સમાવેશ થાય છે—જેથી કામ શરૂ થાય તે પહેલાં જ તમે તમારી જગ્યા જોઈ શકો અને હેન્ડઓવર સુધી એક જ ટીમ સાથે નિશ્ચિંત રહી શકો.',
       est: 'સ્થાપના',
       servicesLabel: 'અમારી સેવાઓ',
@@ -609,7 +609,7 @@ export const translations = {
       faqs: [
         {
           q: 'મોરબીમાં રેસિડેન્શિયલ અને કોમર્શિયલ સ્પેસ માટે શ્રેષ્ઠ ઇન્ટિરિયર ડિઝાઇનર કોણ છે?',
-          a: 'Craft The Design Studio એ મોરબી અને રાજકોટનો વિશ્વસનીય ઇન્ટિરિયર ડિઝાઇન સ્ટુડિયો છે, જે લક્ઝરી ફ્લેટ્સ, બંગલા અને કોમર્શિયલ એક્સપિરિયન્સ સેન્ટર્સમાં નિષ્ણાત છે. વિશ્વરાજસિંહ ઝાલા (ડિઝાઇન ડિરેક્ટર) અને યશ ઘરવાળિયા (વિઝ્યુલાઇઝેશન લીડ) ના નેતૃત્વમાં સનાળા રોડ પર શ્રીજી આર્કેડ ખાતેનો અમારો સ્ટુડિયો 3D વિઝ્યુલાઇઝેશન સાથે સંપૂર્ણ ટર્નકી સોલ્યુશન્સ આપે છે.',
+          a: 'Craft Design Studio એ મોરબી અને રાજકોટનો વિશ્વસનીય ઇન્ટિરિયર ડિઝાઇન સ્ટુડિયો છે, જે લક્ઝરી ફ્લેટ્સ, બંગલા અને કોમર્શિયલ એક્સપિરિયન્સ સેન્ટર્સમાં નિષ્ણાત છે. વિશ્વરાજસિંહ ઝાલા (ડિઝાઇન ડિરેક્ટર) અને યશ ઘરવાળિયા (વિઝ્યુલાઇઝેશન લીડ) ના નેતૃત્વમાં સનાળા રોડ પર શ્રીજી આર્કેડ ખાતેનો અમારો સ્ટુડિયો 3D વિઝ્યુલાઇઝેશન સાથે સંપૂર્ણ ટર્નકી સોલ્યુશન્સ આપે છે.',
         },
         {
           q: '3BHK ઘરનું ઇન્ટિરિયર પૂર્ણ થતાં કેટલો સમય લાગે છે?',
@@ -640,7 +640,7 @@ export const translations = {
           a: 'ખર્ચ જગ્યાના વિસ્તાર, મટિરિયલ અને કામના પ્રકાર (માત્ર 3D ડિઝાઇન કે સંપૂર્ણ ટર્નકી) પર આધાર રાખે છે. સામાન્ય રીતે 3BHK કે 4BHK ઘર માટે મટિરિયલની પસંદગી મુજબ પ્રતિ ચો.ફૂટ ₹1,200 થી ₹3,500+ નો ખર્ચ થાય છે. 3D વિઝ્યુલાઇઝેશન 7–14 દિવસમાં અને ટર્નકી પ્રોજેક્ટ 60–120 દિવસમાં પૂર્ણ થાય છે.',
         },
         {
-          q: 'Craft The Design Studio ક્યાં આવેલું છે અને કન્સલ્ટેશન કેવી રીતે બુક કરવું?',
+          q: 'Craft Design Studio ક્યાં આવેલું છે અને કન્સલ્ટેશન કેવી રીતે બુક કરવું?',
           a: 'અમારો મોરબી સ્ટુડિયો પહેલો માળ, શ્રીજી આર્કેડ, સનાળા રોડ, VI સ્ટોરની સામે, સરદાર નગર, મોરબી, ગુજરાત 363641 ખાતે આવેલો છે (સમય: સોમ–રવિ, સવારે 10 થી રાત્રે 9). તમે અમને +91 87583 95671 અથવા +91 83206 95380 પર સીધો ફોન કરી શકો છો અથવા અમારા કોન્ટેક્ટ ફોર્મ દ્વારા મુલાકાત બુક કરી શકો છો.',
         },
       ],
@@ -660,7 +660,7 @@ export const translations = {
       heroLine3: 'જગ્યાની ઊંડી',
       heroLine4: 'સમજણથી થાય છે.',
       foundationTitle: 'અમારો પાયો',
-      foundationP1: 'Craft The Design Studio ની સ્થાપના એક સ્પષ્ટ ઉદ્દેશ્ય સાથે થઈ છે: કલ્પના અને વાસ્તવિકતા વચ્ચેનો સેતુ બનવો. ગુજરાતના મોરબી અને રાજકોટમાં કાર્યરત અમારો સ્ટુડિયો પ્રીમિયમ ઇન્ટિરિયર ડિઝાઇન અને ફોટોરિયલિસ્ટિક 3D આર્કિટેક્ચરલ વિઝ્યુલાઇઝેશન માટે જાણીતો છે.',
+      foundationP1: 'Craft Design Studio ની સ્થાપના એક સ્પષ્ટ ઉદ્દેશ્ય સાથે થઈ છે: કલ્પના અને વાસ્તવિકતા વચ્ચેનો સેતુ બનવો. ગુજરાતના મોરબી અને રાજકોટમાં કાર્યરત અમારો સ્ટુડિયો પ્રીમિયમ ઇન્ટિરિયર ડિઝાઇન અને ફોટોરિયલિસ્ટિક 3D આર્કિટેક્ચરલ વિઝ્યુલાઇઝેશન માટે જાણીતો છે.',
       foundationP2: '50+ સફળ પ્રોજેક્ટ્સ અને 100% ગ્રાહક સંતોષ સાથે, અમારો અભિગમ દરેક નાની વિગત પર ચોકસાઈપૂર્વક ધ્યાન આપવાનો છે. ભલે તે વિશાળ કોમર્શિયલ એક્સપિરિયન્સ સેન્ટર હોય કે તમારું સપનાનું ઘર, અમે દરેક જગ્યાને અનોખા કેનવાસ તરીકે ડિઝાઇન કરીએ છીએ.',
       teamLabel: 'અમારી ટીમ',
       foundersTitle: 'અમારા સ્થાપકો',
@@ -729,7 +729,7 @@ export const translations = {
       locationEyebrow: 'કટારિયા ચોકડી, રાજકોટ, ગુજરાત',
       heroPrefix: 'ઇન્ટિરિયર ડિઝાઇનર —',
       heroCity: 'રાજકોટ',
-      heroBody: 'Craft The Design Studio રાજકોટમાં ઘર, પેન્ટહાઉસ, કોર્પોરેટ ઓફિસ અને કોમર્શિયલ સ્પેસ ડિઝાઇન કરે છે. ફોટોરિયલિસ્ટિક 3D વિઝ્યુલાઇઝેશનથી લઈને સિંગલ-વિન્ડો ટર્નકી એક્ઝિક્યુશન સુધી, સાઇટ પર કામ શરૂ થાય તે પહેલાં જ તમે દરેક ફિનિશ જોઈ શકો છો.',
+      heroBody: 'Craft Design Studio રાજકોટમાં ઘર, પેન્ટહાઉસ, કોર્પોરેટ ઓફિસ અને કોમર્શિયલ સ્પેસ ડિઝાઇન કરે છે. ફોટોરિયલિસ્ટિક 3D વિઝ્યુલાઇઝેશનથી લઈને સિંગલ-વિન્ડો ટર્નકી એક્ઝિક્યુશન સુધી, સાઇટ પર કામ શરૂ થાય તે પહેલાં જ તમે દરેક ફિનિશ જોઈ શકો છો.',
       ctaConsult: 'રાજકોટ કન્સલ્ટેશન બુક કરો',
       ctaCall: 'ફોન કરો: +91 87583 95671',
       stat1Label: 'પૂર્ણ થયેલા પ્રોજેક્ટ્સ',
@@ -741,7 +741,7 @@ export const translations = {
       advLabel: 'રાજકોટ માટે ખાસ',
       advTitlePrefix: 'રાજકોટના ઘર અને ઓફિસ માટે',
       advTitleHighlight: 'લક્ઝરી ઇન્ટિરિયર ડિઝાઇન',
-      advP1: 'કાલાવડ રોડ અને 150 ફૂટ રિંગ રોડ પરના હાઈ-રાઇઝ ફ્લેટ્સ અને પેન્ટહાઉસથી લઈને નાના મવાના બંગલા અને રાજકોટની કોર્પોરેટ ઓફિસો સુધી, Craft The Design Studio દરેક પ્રોજેક્ટમાં વ્યવસ્થિત સ્પેસ પ્લાનિંગ, કસ્ટમ ફર્નિચર અને લેયર્ડ લાઇટિંગ લાવે છે.',
+      advP1: 'કાલાવડ રોડ અને 150 ફૂટ રિંગ રોડ પરના હાઈ-રાઇઝ ફ્લેટ્સ અને પેન્ટહાઉસથી લઈને નાના મવાના બંગલા અને રાજકોટની કોર્પોરેટ ઓફિસો સુધી, Craft Design Studio દરેક પ્રોજેક્ટમાં વ્યવસ્થિત સ્પેસ પ્લાનિંગ, કસ્ટમ ફર્નિચર અને લેયર્ડ લાઇટિંગ લાવે છે.',
       advP2: 'કામ શરૂ થાય તે પહેલાં જ તમે ફોટોરિયલિસ્ટિક 3D રેન્ડર્સ અને વોકથ્રુમાં તમારી આખી જગ્યા જોઈ શકો છો, અને સિવિલ કામથી લઈને ફાઇનલ હેન્ડઓવર સુધી એક જ સમર્પિત ટીમ સાથે કામ કરી શકો છો.',
       bullets: [
         'ખાલી બાંધકામથી લઈને રહેવા માટે તૈયાર ઘર સુધી સંપૂર્ણ સિંગલ-વિન્ડો ટર્નકી એક્ઝિક્યુશન',
@@ -808,7 +808,7 @@ export const translations = {
       hoursLabel: 'समय: सोम–रवि, सुबह 10 से रात 9 बजे तक',
       hoursShort: 'सोम–रवि: सुबह 10 – रात 9',
       hoursLong: 'सोमवार – रविवार: सुबह 10:00 – रात 09:00',
-      morbiAddressLine1: 'Craft The Design Studio, पहली मंज़िल, श्रीजी आर्केड,',
+      morbiAddressLine1: 'Craft Design Studio, पहली मंज़िल, श्रीजी आर्केड,',
       morbiAddressLine2: 'सनाळा रोड, VI स्टोर के सामने, सरदार नगर,',
       morbiAddressLine3: 'मोरबी, गुजरात 363641',
       morbiAddressShort1: 'पहली मंज़िल, श्रीजी आर्केड, सनाळा रोड,',
@@ -895,7 +895,7 @@ export const translations = {
       aboutLine1: 'हम हैं',
       aboutLine2: 'Craft.',
       aboutQuote: '"हर स्थान को भव्यता और सहज सुंदरता की नई परिभाषा देना।"',
-      aboutP1: 'Craft The Design Studio सनाळा रोड, मोरबी में स्थित एक प्रीमियम इंटीरियर डिज़ाइन स्टूडियो है, जिसकी स्थापना 2023 में विश्वराजसिंह झाला और यश घरवालिया द्वारा की गई थी।',
+      aboutP1: 'Craft Design Studio सनाळा रोड, मोरबी में स्थित एक प्रीमियम इंटीरियर डिज़ाइन स्टूडियो है, जिसकी स्थापना 2023 में विश्वराजसिंह झाला और यश घरवालिया द्वारा की गई थी।',
       aboutP2: 'हम मोरबी और राजकोट में घर, ऑफिस और सिरेमिक टाइल शोरूम डिज़ाइन करते हैं। हमारी सेवाओं में स्पेस प्लानिंग, इंटीरियर डिज़ाइन, 3D विज़ुअलाइज़ेशन, वॉकथ्रू और संपूर्ण टर्नकी एग्ज़ीक्यूशन शामिल है—ताकि काम शुरू होने से पहले ही आप अपना स्पेस देख सकें और हैंडओवर तक एक ही टीम के साथ निश्चिंत रहें।',
       est: 'स्थापना',
       servicesLabel: 'हमारी सेवाएँ',
@@ -998,7 +998,7 @@ export const translations = {
       faqs: [
         {
           q: 'मोरबी में रेज़िडेंशियल और कमर्शियल स्पेस के लिए सबसे अच्छा इंटीरियर डिज़ाइनर कौन है?',
-          a: 'Craft The Design Studio मोरबी और राजकोट का एक प्रमुख इंटीरियर डिज़ाइन स्टूडियो है, जो लक्ज़री अपार्टमेंट्स, विला और कमर्शियल एक्सपीरियंस सेंटर्स में विशेषज्ञता रखता है। विश्वराजसिंह झाला (डिज़ाइन डायरेक्टर) और यश घरवालिया (विज़ुअलाइज़ेशन लीड) के नेतृत्व में सनाळा रोड पर श्रीजी आर्केड स्थित हमारा स्टूडियो फ़ोटोरियलिस्टिक 3D विज़ुअलाइज़ेशन के साथ संपूर्ण टर्नकी समाधान देता है।',
+          a: 'Craft Design Studio मोरबी और राजकोट का एक प्रमुख इंटीरियर डिज़ाइन स्टूडियो है, जो लक्ज़री अपार्टमेंट्स, विला और कमर्शियल एक्सपीरियंस सेंटर्स में विशेषज्ञता रखता है। विश्वराजसिंह झाला (डिज़ाइन डायरेक्टर) और यश घरवालिया (विज़ुअलाइज़ेशन लीड) के नेतृत्व में सनाळा रोड पर श्रीजी आर्केड स्थित हमारा स्टूडियो फ़ोटोरियलिस्टिक 3D विज़ुअलाइज़ेशन के साथ संपूर्ण टर्नकी समाधान देता है।',
         },
         {
           q: '3BHK घर का इंटीरियर पूरा होने में कितना समय लगता है?',
@@ -1029,7 +1029,7 @@ export const translations = {
           a: 'खर्च जगह के आकार, मटेरियल और काम के दायरे (केवल 3D डिज़ाइन या पूरा टर्नकी) पर निर्भर करता है। एक सामान्य 3BHK या 4BHK घर का खर्च मटेरियल चयन के अनुसार ₹1,200 से ₹3,500+ प्रति वर्ग फुट तक होता है। 3D विज़ुअलाइज़ेशन 7–14 दिनों में और टर्नकी प्रोजेक्ट 60–120 दिनों में पूरा होता है।',
         },
         {
-          q: 'Craft The Design Studio कहाँ स्थित है और कंसल्टेशन कैसे बुक करें?',
+          q: 'Craft Design Studio कहाँ स्थित है और कंसल्टेशन कैसे बुक करें?',
           a: 'हमारा मोरबी स्टूडियो पहली मंज़िल, श्रीजी आर्केड, सनाळा रोड, VI स्टोर के सामने, सरदार नगर, मोरबी, गुजरात 363641 पर स्थित है (समय: सोम–रवि, सुबह 10 से रात 9 बजे तक)। आप हमें +91 87583 95671 या +91 83206 95380 पर सीधे कॉल कर सकते हैं या हमारे कॉन्टैक्ट फ़ॉर्म से अपॉइंटमेंट बुक कर सकते हैं।',
         },
       ],
@@ -1049,7 +1049,7 @@ export const translations = {
       heroLine3: 'स्थान की गहरी',
       heroLine4: 'समझ से शुरू होता है।',
       foundationTitle: 'हमारी नींव',
-      foundationP1: 'Craft The Design Studio की स्थापना एक स्पष्ट उद्देश्य के साथ की गई: कल्पना और वास्तविकता के बीच की दूरी को पाटना। गुजरात के मोरबी और राजकोट में स्थित हमारा स्टूडियो प्रीमियम इंटीरियर डिज़ाइन और फ़ोटोरियलिस्टिक 3D आर्किटेक्चरल विज़ुअलाइज़ेशन के लिए जाना जाता है।',
+      foundationP1: 'Craft Design Studio की स्थापना एक स्पष्ट उद्देश्य के साथ की गई: कल्पना और वास्तविकता के बीच की दूरी को पाटना। गुजरात के मोरबी और राजकोट में स्थित हमारा स्टूडियो प्रीमियम इंटीरियर डिज़ाइन और फ़ोटोरियलिस्टिक 3D आर्किटेक्चरल विज़ुअलाइज़ेशन के लिए जाना जाता है।',
       foundationP2: '50+ सफल प्रोजेक्ट्स और 100% ग्राहक संतुष्टि के साथ, हमारा दृष्टिकोण हर बारीकी पर सटीक ध्यान देने पर आधारित है। चाहे विशाल कमर्शियल एक्सपीरियंस सेंटर हो या आपका सपनों का घर, हम हर स्थान को एक अनूठे कैनवास की तरह डिज़ाइन करते हैं।',
       teamLabel: 'हमारी टीम',
       foundersTitle: 'हमारे संस्थापक',
@@ -1118,7 +1118,7 @@ export const translations = {
       locationEyebrow: 'कटारिया चौकड़ी, राजकोट, गुजरात',
       heroPrefix: 'इंटीरियर डिज़ाइनर —',
       heroCity: 'राजकोट',
-      heroBody: 'Craft The Design Studio राजकोट में घर, पेंटहाउस, कॉर्पोरेट ऑफिस और कमर्शियल स्पेस डिज़ाइन करता है। फ़ोटोरियलिस्टिक 3D विज़ुअलाइज़ेशन से लेकर सिंगल-विंडो टर्नकी एग्ज़ीक्यूशन तक, साइट पर काम शुरू होने से पहले ही आप हर फ़िनिश देख सकते हैं।',
+      heroBody: 'Craft Design Studio राजकोट में घर, पेंटहाउस, कॉर्पोरेट ऑफिस और कमर्शियल स्पेस डिज़ाइन करता है। फ़ोटोरियलिस्टिक 3D विज़ुअलाइज़ेशन से लेकर सिंगल-विंडो टर्नकी एग्ज़ीक्यूशन तक, साइट पर काम शुरू होने से पहले ही आप हर फ़िनिश देख सकते हैं।',
       ctaConsult: 'राजकोट कंसल्टेशन बुक करें',
       ctaCall: 'कॉल करें: +91 87583 95671',
       stat1Label: 'पूर्ण प्रोजेक्ट्स',
@@ -1130,7 +1130,7 @@ export const translations = {
       advLabel: 'राजकोट के लिए खास',
       advTitlePrefix: 'राजकोट के घरों और ऑफिस के लिए',
       advTitleHighlight: 'लक्ज़री इंटीरियर डिज़ाइन',
-      advP1: 'कालावड रोड और 150ft रिंग रोड के हाई-राइज़ अपार्टमेंट्स और पेंटहाउस से लेकर नाना मवा के विला और राजकोट के कॉर्पोरेट ऑफिस तक, Craft The Design Studio हर प्रोजेक्ट में व्यवस्थित स्पेस प्लानिंग, कस्टम फ़र्नीचर और लेयर्ड लाइटिंग लाता है।',
+      advP1: 'कालावड रोड और 150ft रिंग रोड के हाई-राइज़ अपार्टमेंट्स और पेंटहाउस से लेकर नाना मवा के विला और राजकोट के कॉर्पोरेट ऑफिस तक, Craft Design Studio हर प्रोजेक्ट में व्यवस्थित स्पेस प्लानिंग, कस्टम फ़र्नीचर और लेयर्ड लाइटिंग लाता है।',
       advP2: 'काम शुरू होने से पहले ही आप फ़ोटोरियलिस्टिक 3D रेंडर्स और वॉकथ्रू में अपना पूरा स्पेस देख सकते हैं, और सिविल काम से लेकर फ़ाइनल हैंडओवर तक एक ही समर्पित टीम के साथ काम कर सकते हैं।',
       bullets: [
         'खाली ढांचे से लेकर रहने के लिए तैयार घर तक संपूर्ण सिंगल-विंडो टर्नकी एग्ज़ीक्यूशन',

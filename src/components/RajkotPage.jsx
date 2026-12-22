@@ -95,7 +95,7 @@ export default function RajkotPage({ featuredProjects = [], rajkotBlogs = [] }) 
           <div style={{ borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border)' }}>
             <img
               src="/Twin Tower/L1.webp"
-              alt="Interior design project in Rajkot by Craft The Design Studio"
+              alt="Interior design project in Rajkot by Craft Design Studio"
               style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
             />
           </div>
@@ -148,7 +148,7 @@ export default function RajkotPage({ featuredProjects = [], rajkotBlogs = [] }) 
                 <a href={`/project/${project.id}/`} style={{ display: 'block', width: '100%', height: '100%' }}>
                   <img
                     src={project.banner}
-                    alt={`${project.title} - Interior Design by Craft The Design Studio`}
+                    alt={`${project.title} - Interior Design by Craft Design Studio`}
                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.8s ease' }}
                     className="zoom-hover-img"
                   />
@@ -216,7 +216,7 @@ export default function RajkotPage({ featuredProjects = [], rajkotBlogs = [] }) 
               {r.visitBody}
             </p>
             <address style={{ fontStyle: 'normal', color: 'rgba(255,255,255,0.9)', lineHeight: 1.7, marginBottom: '28px' }}>
-              <strong>Craft The Design Studio</strong><br />
+              <strong>Craft Design Studio</strong><br />
               {t.common.rajkotAddressLine1}<br />
               {t.common.rajkotAddressLine2Pin}
             </address>
