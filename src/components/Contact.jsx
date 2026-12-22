@@ -98,9 +98,12 @@ export default function Contact() {
                 <div>
                   <h4 style={{ fontFamily: 'var(--ff-display)', fontSize: '24px', marginBottom: '8px', color: 'var(--dark)' }}>Morbi Studio</h4>
                   <p style={{ fontSize: '15px', opacity: 0.7, lineHeight: 1.6, color: 'var(--dark)' }}>
-                    Craft Design Studio, 1st Floor, Shreeji Arcade,<br/>
-                    Opposite VI Store, Sanala Road,<br/>
-                    Morbi – 363641, Gujarat
+                    Craft The Design Studio, 1st Floor, SHREEJI ARCADE,<br/>
+                    Sanala Rd, opposite VI Store, Sardar Nagar,<br/>
+                    Morbi, Gujarat 363641
+                  </p>
+                  <p style={{ fontSize: '13px', opacity: 0.85, marginTop: '8px', color: 'var(--dark)', fontFamily: 'var(--ff-mono)' }}>
+                    Hours: Mon–Sun, 10 AM – 9 PM
                   </p>
                 </div>
               </motion.address>

@@ -1,3 +1,13 @@
 # Target of the printed Instagram QR code — keep these paths stable
 /instagram   https://www.instagram.com/craft_design_studio1/  302
 /instagram/  https://www.instagram.com/craft_design_studio1/  302
+
+# On-page SEO 301 redirects
+/interior-designer-morbi / 301
+/interior-designer-morbi/ / 301
+/blog/craft-design-studio-morbi-rajkot-turnkey-interiors-3d-visualization / 301
+/blog/craft-design-studio-morbi-rajkot-turnkey-interiors-3d-visualization/ / 301
+/blog/craft-design-studio-morbi-rajkot-engineering-turnkey-luxury-interiors-high-fidelity-3d-visualization / 301
+/blog/craft-design-studio-morbi-rajkot-engineering-turnkey-luxury-interiors-high-fidelity-3d-visualization/ / 301
+/blog/luxury-interior-design-morbi-sintered-slabs-hidden-details-1 /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details/ 301
+/blog/luxury-interior-design-morbi-sintered-slabs-hidden-details-1/ /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details/ 301

@@ -1,10 +1,34 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import * as Lucide from 'lucide-react';
 import PageTransition from '../components/PageTransition.jsx';
 import Footer from '../components/Footer.jsx';
 
 export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
+  const [copied, setCopied] = useState(false);
+
+  const shareUrl = `https://craftdesignstudio.in/blog/${blog?.slug || ''}/`;
+  const shareTitle = blog?.title || 'Craft The Design Studio';
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleNativeShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+      } catch {}
+    } else {
+      handleCopyLink();
+    }
+  };
 
   // Scroll Progress Bar Tracker
   const { scrollYProgress } = useScroll();
@@ -113,7 +137,7 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
         </motion.nav>
 
         {/* ARTICLE BODY */}
-        <section className="container" style={{ padding: '60px var(--pad-h) 80px var(--pad-h)', display: 'flex', justifyContent: 'center' }}>
+        <section className="container" style={{ padding: '60px var(--pad-h) 80px var(--pad-h)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <article 
             className="blog-content-body"
             style={{ 
@@ -126,6 +150,48 @@ export default function BlogDetail({ blog, prevBlog, nextBlog, relatedBlogs }) {
             }}
             dangerouslySetInnerHTML={{ __html: blog.content }}
           />
+
+          {/* SHARE ARTICLE BAR */}
+          <div className="blog-share-bar" style={{ maxWidth: '740px', width: '100%' }} aria-label="Share this article">
+            <span className="blog-share-label">Share this article</span>
+            <div className="blog-share-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${shareTitle} — ${shareUrl}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="blog-share-btn"
+              >
+                <Lucide.MessageCircle size={13} aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="blog-share-btn"
+              >
+                <Lucide.Linkedin size={13} aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="blog-share-btn"
+              >
+                <Lucide.Share2 size={13} aria-hidden="true" />
+                <span>X / Twitter</span>
+              </a>
+              <button type="button" onClick={handleCopyLink} className="blog-share-btn">
+                {copied ? <Lucide.Check size={13} aria-hidden="true" /> : <Lucide.Link2 size={13} aria-hidden="true" />}
+                <span>{copied ? 'Copied!' : 'Copy Link'}</span>
+              </button>
+              <button type="button" onClick={handleNativeShare} className="blog-share-btn" aria-label="Share via device">
+                <Lucide.Send size={13} aria-hidden="true" />
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
         </section>
 
         {/* NAVIGATION */}

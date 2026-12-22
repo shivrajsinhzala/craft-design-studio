@@ -17,7 +17,7 @@ export default function Footer({ simple = false }) {
         <div className="container">
           <div className="footer-btm">
             <p>
-              &copy; {new Date().getFullYear()} Craft – The Design Studio. All rights reserved.
+              &copy; {new Date().getFullYear()} Craft The Design Studio. All rights reserved.
               <a href="https://shivrajsinh.in" target="_blank" rel="noopener noreferrer" style={{ marginLeft: '12px', opacity: 0.65, textDecoration: 'underline' }}>Developed by shivrajsinh.in</a>
             </p>
             <p>Morbi &amp; Rajkot, Gujarat, India</p>
@@ -40,7 +40,7 @@ export default function Footer({ simple = false }) {
               target="_blank"
               rel="noopener noreferrer"
               className="footer-ig"
-              aria-label="Follow Craft Design Studio on Instagram"
+              aria-label="Follow Craft The Design Studio on Instagram"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -81,17 +81,19 @@ export default function Footer({ simple = false }) {
             <nav className="footer-col" aria-label="Studio navigation">
               <h5>Studio</h5>
               <a href="/" onClick={(e) => { e.preventDefault(); window.lenis?.scrollTo(0); window.location.href='/'; }}>Home</a>
-              <a href="/interior-designer-morbi/">Interior Design Morbi</a>
+              <a href="/interior-designer-rajkot/">Interior Design Rajkot</a>
               <a href="/about/">About</a>
               <a href="/blog/">Blog &amp; Insights</a>
               <a href="/contact/">Contact</a>
             </nav>
             <div className="footer-col">
-              <h5>Locations</h5>
+              <h5>Locations &amp; Hours</h5>
               <address>
-                <p>Shreeji Arcade, Sanala Road,<br />Morbi – 363641</p>
+                <p>1st Floor, SHREEJI ARCADE, Sanala Rd,<br />opposite VI Store, Sardar Nagar,<br />Morbi, Gujarat 363641</p>
                 <br />
-                <p>Kataria Chowkdi,<br />Rajkot, Gujarat</p>
+                <p>Kataria Chowkdi, Near Housing,<br />Rajkot, Gujarat</p>
+                <br />
+                <p style={{ opacity: 0.85 }}>Mon–Sun: 10 AM – 9 PM</p>
               </address>
             </div>
           </div>

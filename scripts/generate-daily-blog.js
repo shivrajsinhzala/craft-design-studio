@@ -167,43 +167,36 @@ async function run() {
 
   // 3. Prepare the prompt for Gemini
   const promptText = `
-You are a world-class Design Director and Lead Architect at Craft - The Design Studio (with offices in Morbi and Rajkot, Gujarat).
+You are a world-class Design Director and Lead Architect at Craft The Design Studio (with offices in Morbi and Rajkot, Gujarat).
 Write an extensive, deeply technical, 1500+ word, highly comprehensive blog post targeting the SEO keyword: "${selectedKeywordObj.keyword}".
 The article should focus on the topic: "${selectedKeywordObj.topic}".
 
-Your audience includes luxury homeowners, real estate developers, commercial tile/sanitaryware exporters, and architectural clients in Morbi, Rajkot, and across Gujarat.
+Your audience is homeowners, builders, real estate developers, and commercial business owners in ${selectedKeywordObj.targetCity}, Gujarat, and India.
 
-CRITICAL INSTRUCTIONS (Sentry-style In-Depth Writing Guidelines):
-1. **Length & Depth**: Write a substantial, highly detailed post (minimum 1200 - 1500 words). Expand deeply on geometric calculations, physical tolerances, light physics (IOR, reflection coefficients), material science, structural substrate preparations, and civil coordination.
-2. **The Opening**: The opening paragraph MUST immediately state the core spatial, material, or visualization problem directly. NEVER start with background introduction or generic studio history.
-3. **Structure & Headings**: Use strong, opinionated claims for section headings (e.g. "Why standard 600mm counter depths fail under Indian cooking loads").
-   - Section 1: The Core Spatial & Technical Problem
-   - Section 2: Mathematical, Geometric & Material Physics Solutions
-   - Section 3: Structural Trade-Offs & Alternative Comparisons (e.g. Plywood vs Aluminum, Italian Marble vs Sintered Porcelain)
-   - Section 4: Failed Prototypes & Real Site Lessons (Honest accounting of past trial-and-error)
-   - Section 5: Non-Negotiable Site Tolerances & Budget Thresholds
-   - Section 6: How to Execute with Craft - The Design Studio (Actionable studio contact & consultation workflow)
-4. **Banned Clichés**: NEVER use these words: "we're excited to announce", "cutting-edge", "seamless", "leverage", "empower", "unlock", "robust", "at the end of the day", "without further ado".
-5. **Concrete Metrics**: Include realistic numbers (e.g. "3200x1600mm format", "12mm thickness", "1.5mm epoxy grout gap", "4000K LED kelvin rating", "IOR of 1.56", "₹2,500/sq ft threshold", "2mm tolerance over 3 meters").
-6. **Local Studio Projects Context**: Naturally weave in references to our actual real projects:
-   - *Flora 11* (Living room & bedroom visualization in Morbi)
-   - *Golden Heights* (High-end penthouse & residential rendering in Morbi)
-   - *Silver Heights* (Luxury apartment interior design & rendering in Morbi)
-   - *Office Design* (Modern corporate office & experience center design in Morbi)
-   - *Sthapatya* (Residential exterior elevation & interior design in Morbi)
-   - *Twin Tower* (Contemporary residential & commercial 3D visualization in Rajkot/Morbi)
-7. **HTML Output**: Format the body content strictly in HTML (using <p>, <h3>, <blockquote>, <ul>, <li>, and <strong class="keyword"> tags for key phrases). Start the first paragraph with <p class="drop-cap">.
-8. **Plain Text Titles & Metadata (CRITICAL)**: The "title", "metaTitle", "metaDescription", "excerpt", and "slug" MUST be clean plain-text strings with ZERO HTML tags (no <strong>, <em>, etc.). HTML markup is strictly prohibited in title and metadata fields.
-9. **JSON Format**: Return strict JSON format with this exact schema:
+CRITICAL INSTRUCTIONS (SEO & Editorial Guidelines):
+1. **Single Location Focus**: Write strictly for ONE location (${selectedKeywordObj.targetCity}) — NEVER combine Morbi and Rajkot into the same blog post.
+2. **Gujarat & Indian Audience**: Write specifically for Gujarat and Indian target audiences (use INR ₹ pricing, local climate/water/material realities, Vastu where relevant, and Indian construction norms).
+3. **Short, Scannable Paragraphs**: Never write long walls of text. Keep every paragraph concise (2–4 lines max).
+4. **Question-Based Heading Tags (H2 & H3)**: Use proper semantic heading hierarchy — <h2> for main sections and <h3> for subsections (NEVER jump from H1 to H3, and NEVER use H1 in the body). Phrase key headings as real questions homeowners or builders ask.
+5. **Comparison Table**: Include at least one clean HTML <table> comparing products, materials, services, or methods (e.g., finishes, cost per sq ft, durability, maintenance).
+6. **4–5 FAQs at the End**: Include a dedicated <h2>Frequently Asked Questions</h2> section with 4–5 concise, practical Q&As (using <h3> for each question and <p> for each answer).
+7. **Short URL Slug**: Keep the "slug" short, clean, and keyword-focused (3–6 words max, lowercase with hyphens).
+8. **Banned Clichés**: NEVER use these words: "we're excited to announce", "cutting-edge", "seamless", "leverage", "empower", "unlock", "robust", "at the end of the day", "without further ado".
+9. **Concrete Metrics**: Include realistic numbers (e.g. "3200x1600mm format", "12mm thickness", "1.5mm epoxy grout gap", "4000K LED kelvin rating", "₹2,500/sq ft threshold", "2mm tolerance over 3 meters").
+10. **Local Studio Projects Context**: Naturally weave in references to our actual real projects where relevant:
+    - *Flora 11*, *Golden Heights*, *Silver Heights*, *Office Design*, *Sthapatya*, *Twin Tower*.
+11. **HTML Output**: Format the body content strictly in HTML (using <p>, <h2>, <h3>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <blockquote>, <ul>, <li>, and <strong class="keyword"> tags). Start the first paragraph with <p class="drop-cap">.
+12. **Plain Text Titles & Metadata (CRITICAL)**: The "title", "metaTitle", "metaDescription", "excerpt", and "slug" MUST be clean plain-text strings with ZERO HTML tags. Keep "metaTitle" under 60 characters and "metaDescription" under 155 characters.
+13. **JSON Format**: Return strict JSON format with this exact schema:
 
 {
-  "slug": "unique-url-friendly-lowercase-slug",
+  "slug": "short-keyword-slug",
   "title": "Compelling Title containing the keyword or variant",
   "metaTitle": "SEO Title tag (under 60 chars)",
-  "metaDescription": "SEO Meta Description (under 160 chars, with keyword)",
+  "metaDescription": "SEO Meta Description (under 155 chars, with keyword)",
   "category": "${selectedKeywordObj.category}",
   "excerpt": "Sharp 2-sentence hook summarizing the technical solution for list view.",
-  "tags": ["${selectedKeywordObj.keyword}", "${selectedKeywordObj.targetCity}", "Craft Design Studio"],
+  "tags": ["${selectedKeywordObj.keyword}", "${selectedKeywordObj.targetCity}", "Craft The Design Studio"],
   "content": "HTML formatted post content..."
 }
 `;

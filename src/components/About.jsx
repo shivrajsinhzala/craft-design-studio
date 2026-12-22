@@ -67,7 +67,7 @@ export default function About() {
             >
               <img 
                 src="/Flora 11/F11 LV ELE 01.webp" 
-                alt="Luxury interior design by Craft Design Studio" 
+                alt="Luxury interior design by Craft The Design Studio" 
                 style={{ width: '100%', objectFit: 'cover', aspectRatio: '4/3', transition: 'transform 0.5s' }}
                 loading="eager" 
                 fetchpriority="high"

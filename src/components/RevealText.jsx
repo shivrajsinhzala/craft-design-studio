@@ -39,23 +39,25 @@ export default function RevealText({ text, className, delay = 0 }) {
       style={{ display: 'inline-flex', flexWrap: 'wrap', overflow: 'visible' }}
     >
       {words.map((word, idx) => (
-        <span
-          key={idx}
-          style={{
-            display: 'inline-block',
-            overflow: 'hidden',
-            marginRight: '0.25em',
-            paddingBottom: '0.25em',
-            marginBottom: '-0.25em',
-          }}
-        >
-          <motion.span
-            variants={childVariants}
-            style={{ display: 'inline-block', transformOrigin: 'left bottom' }}
+        <React.Fragment key={idx}>
+          <span
+            style={{
+              display: 'inline-block',
+              overflow: 'hidden',
+              marginRight: '0.25em',
+              paddingBottom: '0.25em',
+              marginBottom: '-0.25em',
+            }}
           >
-            {word}
-          </motion.span>
-        </span>
+            <motion.span
+              variants={childVariants}
+              style={{ display: 'inline-block', transformOrigin: 'left bottom' }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {idx < words.length - 1 ? ' ' : ''}
+        </React.Fragment>
       ))}
     </motion.span>
   );

@@ -19,7 +19,19 @@ import Footer from '../components/Footer.jsx';
 const HOME_FAQS = [
   {
     q: "Who is the best interior designer in Morbi for residential and commercial spaces?",
-    a: "Craft The Design Studio is recognized as one of the best interior design studios in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization."
+    a: "Craft The Design Studio is an interior design studio in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization."
+  },
+  {
+    q: "How long does a 3BHK interior take?",
+    a: "A 3BHK interior usually takes 60–90 days, or about 75 days on average, after the design is approved. Civil changes or custom furniture can add 3–4 weeks. We agree on a work schedule before starting on site."
+  },
+  {
+    q: "Do you charge for the first visit and 3D design?",
+    a: "The first consultation and site visit in Morbi are free. 3D design usually costs depending on the number of rooms, and is adjusted in the final bill if we carry out the work."
+  },
+  {
+    q: "Can you renovate an old house?",
+    a: "Yes. We can redo a single room or the whole home. We inspect the site first for dampness, wiring and plumbing problems, then share the scope and estimate."
   },
   {
     q: "What interior design and 3D architectural visualization services do you offer in Morbi?",
@@ -38,8 +50,8 @@ const HOME_FAQS = [
     a: "Costs vary based on space scale, finishes, and scope (3D concept design vs. full turnkey execution). A typical 3BHK or 4BHK residential project ranges from ₹1,200 to ₹3,500+ per sq ft depending on material choices (Italian marble, veneer, acrylic, smart automation). 3D visualization is completed within 7–14 days, while turnkey projects are delivered within 60–120 days."
   },
   {
-    q: "Where is Craft Design Studio located and how can I book a design consultation in Morbi?",
-    a: "Our Morbi studio is located on the 1st Floor, Shreeji Arcade, Opposite VI Store, Sanala Road, Morbi – 363641. You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation."
+    q: "Where is Craft The Design Studio located and how can I book a design consultation in Morbi?",
+    a: "Our Morbi studio is located at 1st Floor, SHREEJI ARCADE, Sanala Rd, opposite VI Store, Sardar Nagar, Morbi, Gujarat 363641 (open Mon–Sun, 10 AM – 9 PM). You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation."
   }
 ];
 
@@ -445,16 +457,16 @@ export default function Home() {
           <div className="hero-left">
             <p className="hero-eyebrow">
               <span className="eyebrow-inner" style={{ transform: 'none', opacity: 1 }}>
-                Interior Design &amp; Visualization Studio
+                Designing Interiors · Defining Elegance
               </span>
             </p>
             <h1 className="hero-title" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-              <RevealText text="Designing Interiors," delay={0.1} />
-              <RevealText text="Defining Elegance." className="yellow-t" delay={0.3} />
-              <span style={{ fontSize: 'clamp(0.95rem, 1.6vw, 1.25rem)', fontWeight: 400, color: 'var(--muted)', marginTop: '16px', letterSpacing: '0.02em', textTransform: 'none', lineHeight: 1.4, fontFamily: 'var(--ff-body)' }}>
-                Best Interior Designer &amp; 3D Architectural Visualization Studio in Morbi &amp; Rajkot
-              </span>
+              <RevealText text="Interior Designer" delay={0.1} />{' '}
+              <RevealText text="in Morbi" className="yellow-t" delay={0.3} />
             </h1>
+            <p style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)', fontWeight: 400, color: 'var(--muted)', marginTop: '14px', marginBottom: '12px', letterSpacing: '0.02em', lineHeight: 1.5, fontFamily: 'var(--ff-body)', maxWidth: '540px' }}>
+              Turnkey Residential Interiors, Ceramic Showrooms &amp; 3D Architectural Visualization in Morbi &amp; Rajkot
+            </p>
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -562,12 +574,12 @@ export default function Home() {
           </div>
           <div className="hero-bottom" aria-label="Studio statistics">
             <div className="hero-stat">
-              <h3><span className="count-n" data-target="50">0</span><em>+</em></h3>
+              <h3><span className="count-n" data-target="50">50</span><em>+</em></h3>
               <p>Projects Delivered</p>
             </div>
             <div className="hero-sep" aria-hidden="true"></div>
             <div className="hero-stat">
-              <h3><span className="count-n" data-target="100">0</span><em>%</em></h3>
+              <h3><span className="count-n" data-target="100">100</span><em>%</em></h3>
               <p>Client Satisfaction</p>
             </div>
             <div className="hero-sep" aria-hidden="true"></div>
@@ -662,7 +674,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.3 }}
                   className="body-t"
                 >
-                  Craft The Design Studio is a boutique creative studio founded by two passionate designers who believe great design is the intersection of art, technology, and human experience.
+                  Craft The Design Studio is an interior design studio on Sanala Road, Morbi, founded in 2023 by Vishvarajsinh Zala and Yash Gharvaliya.
                 </motion.p>
                 <motion.p 
                   initial={{ opacity: 0, y: 15 }}
@@ -671,7 +683,7 @@ export default function Home() {
                   transition={{ duration: 0.8, delay: 0.4 }}
                   className="body-t"
                 >
-                  We specialize in interior design and high-quality 3D visualization — helping clients see their vision come to life through stunning photorealistic renders, cinematic walkthroughs, and thoughtful spatial design.
+                  We design homes, offices and ceramic tile showrooms in Morbi and Rajkot. Our services include space planning, interior design, 3D visualization, walkthroughs and turnkey execution, so you can see your space before work begins and deal with one team until handover.
                 </motion.p>
                 <div className="founders">
                   <motion.div 
@@ -1309,7 +1321,8 @@ export default function Home() {
                     </div>
                     <div>
                       <h3>Morbi Studio</h3>
-                      <p>Craft Design Studio, 1st Floor, Shreeji Arcade,<br />Opposite VI Store, Sanala Road,<br />Morbi – 363641, Gujarat</p>
+                      <p>Craft The Design Studio, 1st Floor, SHREEJI ARCADE,<br />Sanala Rd, opposite VI Store, Sardar Nagar,<br />Morbi, Gujarat 363641</p>
+                      <p style={{ marginTop: '6px', fontSize: '0.85rem', opacity: 0.8 }}>Mon–Sun: 10 AM – 9 PM</p>
                     </div>
                   </address>
                   <address className="c-loc">
@@ -1338,7 +1351,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <a href="https://instagram.com/craft_design_studio1" target="_blank" rel="noopener noreferrer" className="ig-link" aria-label="Follow Craft Design Studio on Instagram">
+                <a href="https://instagram.com/craft_design_studio1" target="_blank" rel="noopener noreferrer" className="ig-link" aria-label="Follow Craft The Design Studio on Instagram">
                   <Instagram aria-hidden="true" />
                   <span>@craft_design_studio1</span>
                 </a>

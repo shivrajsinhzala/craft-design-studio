@@ -13,9 +13,21 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const navRef = useRef(null);
   const [pathname, setPathname] = useState('/');
+  const [lang, setLang] = useState('en');
   useEffect(() => {
     setPathname(window.location.pathname);
+    try {
+      const saved = localStorage.getItem('cds_lang');
+      if (saved && ['en', 'gu', 'hi'].includes(saved)) setLang(saved);
+    } catch (e) {}
   }, []);
+
+  const handleLanguageChange = (nextLang) => {
+    setLang(nextLang);
+    if (typeof window !== 'undefined' && window.setSiteLanguage) {
+      window.setSiteLanguage(nextLang);
+    }
+  };
 
   const navLinks = [
     { name: 'About', target: '/about/', isExternal: true },
@@ -169,6 +181,24 @@ export default function Navbar() {
           );
         })}
       </nav>
+
+      <div className="nav-lang notranslate" role="group" aria-label="Language switcher">
+        {[
+          { code: 'en', label: 'EN' },
+          { code: 'gu', label: 'ગુજ' },
+          { code: 'hi', label: 'हिं' },
+        ].map((item) => (
+          <button
+            key={item.code}
+            type="button"
+            onClick={() => handleLanguageChange(item.code)}
+            className={`nav-lang-btn ${lang === item.code ? 'active' : ''}`}
+            aria-pressed={lang === item.code}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
 
       <a
         href="https://instagram.com/craft_design_studio1"

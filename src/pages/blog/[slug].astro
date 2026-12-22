@@ -30,11 +30,10 @@ const relatedBlogs = blogsData
   .sort((a, b) => b.score - a.score)
   .slice(0, 2)
   .map(item => item.blog);
-const rawTitle = blog.metaTitle || blog.title;
-const pageTitle = rawTitle.includes('Craft')
-  ? rawTitle
-  : `${rawTitle} | Craft Design Studio`;
-const pageDescription = (blog.metaDescription || blog.excerpt || '').trim().slice(0, 158);
+const pageTitle = blog.metaTitle
+  ? blog.metaTitle
+  : (blog.title.includes('Craft') ? blog.title : `${blog.title} | Craft The Design Studio`);
+const pageDescription = (blog.metaDescription || blog.excerpt || '').trim().slice(0, 155);
 
 const isoDate = (() => {
   const parsed = Date.parse(blog.date);
@@ -55,9 +54,10 @@ const articleSchema = {
     "@type": "Person",
     "name": blog.author || "Vishvarajsinh Zala"
   },
+  "inLanguage": "en-IN",
   "publisher": {
     "@type": "Organization",
-    "name": "Craft Design Studio",
+    "name": "Craft The Design Studio",
     "logo": {
       "@type": "ImageObject",
       "url": "https://craftdesignstudio.in/Logo.png"

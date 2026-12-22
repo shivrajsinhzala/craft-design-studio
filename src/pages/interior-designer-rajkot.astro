@@ -5,40 +5,51 @@ import { ArrowRight, MapPin, Phone, CheckCircle2, Building2, Eye, Layers } from 
 import { projectsData } from '../data/projectsData.js';
 import { blogsData } from '../data/blogsData.js';
 
-const morbiProjects = projectsData.filter(p => p.location.toLowerCase().includes('morbi'));
-const morbiBlogs = blogsData.filter(b => 
-  b.title.toLowerCase().includes('morbi') || 
-  b.slug.toLowerCase().includes('morbi') || 
-  (b.tags && b.tags.some(t => t.toLowerCase().includes('morbi')))
+const rajkotProjects = projectsData.filter(p => p.location.toLowerCase().includes('rajkot'));
+const featuredProjects = rajkotProjects.length >= 3 ? rajkotProjects : projectsData.slice(0, 6);
+
+const rajkotBlogs = blogsData.filter(b =>
+  b.title.toLowerCase().includes('rajkot') ||
+  b.slug.toLowerCase().includes('rajkot') ||
+  (b.tags && b.tags.some(t => t.toLowerCase().includes('rajkot')))
 ).slice(0, 6);
 
 const localSchema = {
   "@context": "https://schema.org",
   "@type": ["InteriorDesigner", "HomeAndConstructionBusiness", "ProfessionalService"],
-  "name": "Craft Design Studio - Interior Designer Morbi",
-  "alternateName": "Craft The Design Studio Morbi",
-  "description": "Premier interior design, 3D architectural visualization, and turnkey interior contracting studio in Morbi, Gujarat. Specializing in luxury residences, bungalows, and ceramic tile experience centers.",
-  "url": "https://craftdesignstudio.in/interior-designer-morbi/",
+  "name": "Craft The Design Studio - Interior Designer in Rajkot",
+  "alternateName": "Craft Design Studio Rajkot",
+  "description": "Turnkey residential interior design, commercial office interiors, and 3D architectural visualization studio in Rajkot, Gujarat.",
+  "url": "https://craftdesignstudio.in/interior-designer-rajkot/",
   "logo": "https://craftdesignstudio.in/Logo.png",
-  "image": "https://craftdesignstudio.in/Silver%20Heights/FL%20LV%20ELE%201.webp",
+  "image": "https://craftdesignstudio.in/Twin%20Tower/L1.webp",
   "telephone": ["+918758395671", "+918320695380"],
   "email": "hello@craftdesignstudio.in",
   "priceRange": "$$",
-  "openingHours": "Mo-Sa 09:00-19:00",
+  "openingHours": "Mo-Su 10:00-21:00",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "1st Floor, Shreeji Arcade, Opposite VI Store, Sanala Road",
-    "addressLocality": "Morbi",
+    "streetAddress": "Kataria Chowkdi, Near Housing",
+    "addressLocality": "Rajkot",
     "addressRegion": "Gujarat",
-    "postalCode": "363641",
+    "postalCode": "360004",
     "addressCountry": "IN"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "22.8133765",
-    "longitude": "70.8297183"
-  },
-  "hasMap": "https://www.google.com/maps?cid=17039764175334688423",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Rajkot",
+      "sameAs": "https://en.wikipedia.org/wiki/Rajkot"
+    }
+  ],
   "founder": [
     {
       "@type": "Person",
@@ -66,17 +77,17 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Interior Designer in Morbi",
-      "item": "https://craftdesignstudio.in/interior-designer-morbi/"
+      "name": "Interior Designer in Rajkot",
+      "item": "https://craftdesignstudio.in/interior-designer-rajkot/"
     }
   ]
 };
 ---
 
-<Layout 
-  title="Best Interior Designer in Morbi | Luxury Turnkey & 3D Visualization | Craft Design Studio"
-  description="Craft The Design Studio is Morbi's leading interior design studio on Sanala Road. Delivering bespoke luxury residences, commercial ceramic showrooms, and photorealistic 3D visualization."
-  image="/Silver Heights/FL LV ELE 1.webp"
+<Layout
+  title="Interior Designer in Rajkot | Craft The Design Studio"
+  description="Home, penthouse, and office interior designer in Rajkot. 3D visualization to turnkey execution across Kalawad Road & 150ft Ring Road. Call +91 87583 95671."
+  image="/Twin Tower/L1.webp"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(localSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
@@ -87,23 +98,23 @@ const breadcrumbSchema = {
       <nav aria-label="Breadcrumb" style="margin-bottom: 24px; font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);">
         <a href="/" style="color: var(--muted); text-decoration: none;">Home</a>
         <span style="margin: 0 8px;">/</span>
-        <span style="color: var(--yellow);">Interior Designer in Morbi</span>
+        <span style="color: var(--yellow);">Interior Designer in Rajkot</span>
       </nav>
 
       <div style="max-width: 900px;">
         <p class="label" style="display: flex; align-items: center; gap: 8px;">
           <MapPin style={{ width: '14px', height: '14px', color: 'var(--yellow)' }} />
-          Sanala Road, Morbi, Gujarat
+          Kataria Chowkdi, Rajkot, Gujarat
         </p>
         <h1 class="section-title" style="font-size: clamp(2.6rem, 5.5vw, 4.6rem); font-weight: 300; line-height: 1.15; margin-bottom: 24px;">
-          Best Interior Designer in <span class="yellow-t">Morbi</span>
+          Interior Designer in <span class="yellow-t">Rajkot</span>
         </h1>
         <p class="body-t" style="font-size: 1.15rem; line-height: 1.8; color: var(--muted); max-width: 760px; margin-bottom: 36px;">
-          Craft The Design Studio elevates contemporary living and commercial architecture across Morbi. We engineer bespoke turnkey residences, iconic ceramic tile experience centers, and photorealistic 3D visual environments with relentless geometric precision.
+          Craft The Design Studio designs homes, penthouses, corporate offices, and commercial spaces across Rajkot. From photorealistic 3D interior visualization to single-window turnkey execution, we help you preview every finish before site work begins.
         </p>
         <div style="display: flex; gap: 16px; flex-wrap: wrap;">
           <a href="/contact/" class="btn-dark" style="padding: 14px 28px; font-size: 11px;">
-            <span>Schedule Morbi Studio Visit</span>
+            <span>Schedule Rajkot Consultation</span>
             <ArrowRight style={{ width: '14px', height: '14px' }} />
           </a>
           <a href="tel:+918758395671" class="btn-ghost" style="padding: 14px 24px; font-size: 11px;">
@@ -119,7 +130,7 @@ const breadcrumbSchema = {
       <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center;">
         <div>
           <div style="font-family: var(--ff-display); font-size: 3rem; color: var(--dark); font-weight: 500;">50+</div>
-          <p style="font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-top: 6px;">Delivered Projects</p>
+          <p style="font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-top: 6px;">Projects Delivered</p>
         </div>
         <div>
           <div style="font-family: var(--ff-display); font-size: 3rem; color: var(--dark); font-weight: 500;">100%</div>
@@ -127,7 +138,7 @@ const breadcrumbSchema = {
         </div>
         <div>
           <div style="font-family: var(--ff-display); font-size: 3rem; color: var(--dark); font-weight: 500;">2 Studios</div>
-          <p style="font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-top: 6px;">Morbi &amp; Rajkot</p>
+          <p style="font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; color: var(--muted); margin-top: 6px;">Rajkot &amp; Morbi</p>
         </div>
         <div>
           <div style="font-family: var(--ff-display); font-size: 3rem; color: var(--dark); font-weight: 500;">Zero</div>
@@ -136,58 +147,58 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <!-- EDITORIAL CONTENT: WHY CRAFT DESIGN STUDIO IN MORBI -->
+    <!-- EDITORIAL CONTENT: WHY CRAFT THE DESIGN STUDIO IN RAJKOT -->
     <section class="container" style="margin-bottom: 120px;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 64px; align-items: center;">
         <div>
-          <p class="label">The Morbi Advantage</p>
+          <p class="label">The Rajkot Advantage</p>
           <h2 class="section-title" style="font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 24px; line-height: 1.2;">
-            Crafting Industrial Craft Into <span class="yellow-t">Bespoke Luxury</span>
+            Tailored Luxury Interiors for <span class="yellow-t">Rajkot Homes &amp; Offices</span>
           </h2>
           <p class="body-t" style="margin-bottom: 20px; line-height: 1.8; font-size: 1.05rem;">
-            As the ceramic capital of India, Morbi demands a design vernacular that understands both heavy industrial engineering and ultra-luxurious residential comfort. At Craft The Design Studio, we combine deep knowledge of large-format sintered porcelain slabs (3200x1600mm), seamless acoustic paneling, and Italian marble detailing.
+            From high-rise apartments and penthouses along Kalawad Road and 150ft Ring Road to private villas in Nana Mava and corporate workspaces across Rajkot, Craft The Design Studio brings structured space planning, ergonomic joinery, and layered lighting to every project.
           </p>
           <p class="body-t" style="margin-bottom: 32px; line-height: 1.8; font-size: 1.05rem;">
-            Whether designing high-end residences in areas like Ravapar Road, Sanala Road, and luxury Morbi bungalows, or conceptualizing flagship ceramic brand experience centers, our workflow provides seamless 3D renders followed by flawless turnkey on-site execution.
+            You preview your complete home or commercial layout in photorealistic 3D renders and walkthroughs before execution starts, then work with one dedicated team from civil coordination through final handover.
           </p>
-          
+
           <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px;">
             <li style="display: flex; align-items: center; gap: 12px; font-family: var(--ff-body); color: var(--dark);">
               <CheckCircle2 style={{ width: '18px', height: '18px', color: 'var(--yellow)', flexShrink: 0 }} />
-              <span>Full single-window turnkey execution from shell to final handover</span>
+              <span>Full single-window turnkey execution from bare shell to move-in ready</span>
             </li>
             <li style="display: flex; align-items: center; gap: 12px; font-family: var(--ff-body); color: var(--dark);">
               <CheckCircle2 style={{ width: '18px', height: '18px', color: 'var(--yellow)', flexShrink: 0 }} />
-              <span>Photorealistic 3D interior renders &amp; 3D architectural elevations</span>
+              <span>Photorealistic 3D interior renders, cut-section floor plans &amp; walkthroughs</span>
             </li>
             <li style="display: flex; align-items: center; gap: 12px; font-family: var(--ff-body); color: var(--dark);">
               <CheckCircle2 style={{ width: '18px', height: '18px', color: 'var(--yellow)', flexShrink: 0 }} />
-              <span>Specialized ceramic tile showroom &amp; sanitaryware experience design</span>
+              <span>Custom modular kitchens, wardrobes, false ceilings &amp; smart lighting</span>
             </li>
             <li style="display: flex; align-items: center; gap: 12px; font-family: var(--ff-body); color: var(--dark);">
               <CheckCircle2 style={{ width: '18px', height: '18px', color: 'var(--yellow)', flexShrink: 0 }} />
-              <span>Transparent cost management with zero surprise budget inflation</span>
+              <span>Clear budgets, fixed milestones, and transparent material specifications</span>
             </li>
           </ul>
         </div>
 
         <div style="border-radius: 4px; overflow: hidden; border: 1px solid var(--border);">
-          <img 
-            src="/Silver Heights/FL LV ELE 2.webp" 
-            alt="Interior design project in Morbi by Craft Design Studio"
+          <img
+            src="/Twin Tower/L1.webp"
+            alt="Interior design project in Rajkot by Craft The Design Studio"
             style="width: 100%; height: auto; display: block; object-fit: cover;"
           />
         </div>
       </div>
     </section>
 
-    <!-- CORE SERVICES IN MORBI -->
+    <!-- CORE SERVICES IN RAJKOT -->
     <section style="background: var(--bg-cream); padding: 100px 0; margin-bottom: 120px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
       <div class="container">
         <div style="text-align: center; margin-bottom: 64px;">
           <p class="label">Comprehensive Spatial Solutions</p>
           <h2 class="section-title" style="font-size: clamp(2.2rem, 4vw, 3.4rem);">
-            Our Interior &amp; Visualization Services in Morbi
+            Our Interior &amp; Visualization Services in Rajkot
           </h2>
         </div>
 
@@ -196,15 +207,15 @@ const breadcrumbSchema = {
             <Building2 style={{ width: '32px', height: '32px', color: 'var(--yellow)', marginBottom: '20px' }} />
             <h3 style="font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 14px; color: var(--dark);">Turnkey Residential Interiors</h3>
             <p class="body-t" style="font-size: 0.95rem; line-height: 1.7; color: var(--muted);">
-              From 3BHK/4BHK apartments to multi-acre luxury bungalows in Morbi, we manage every trade: civil masonry, electrical plumbing, false ceiling, carpentry, modular kitchen fabrication, and designer furniture.
+              Complete 3BHK, 4BHK, penthouse, and bungalow interiors in Rajkot — covering civil work, electricals, false ceilings, bespoke carpentry, modular kitchens, and final styling under one roof.
             </p>
           </div>
 
           <div style="background: var(--bg); padding: 36px; border: 1px solid var(--border); border-radius: 4px;">
             <Layers style={{ width: '32px', height: '32px', color: 'var(--yellow)', marginBottom: '20px' }} />
-            <h3 style="font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 14px; color: var(--dark);">Ceramic Showrooms &amp; Offices</h3>
+            <h3 style="font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 14px; color: var(--dark);">Commercial Offices &amp; Showrooms</h3>
             <p class="body-t" style="font-size: 0.95rem; line-height: 1.7; color: var(--muted);">
-              Engineered display systems for porcelain tiles, big slabs, and sanitaryware. Optimized with CRI 95+ architectural lighting and ergonomic executive cabins to convert international buyers.
+              Ergonomic corporate offices, jewellery showrooms, and retail experience centers in Rajkot designed around spatial zoning, acoustic comfort, and brand-aligned architectural lighting.
             </p>
           </div>
 
@@ -212,20 +223,20 @@ const breadcrumbSchema = {
             <Eye style={{ width: '32px', height: '32px', color: 'var(--yellow)', marginBottom: '20px' }} />
             <h3 style="font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 14px; color: var(--dark);">3D Architectural Visualization</h3>
             <p class="body-t" style="font-size: 0.95rem; line-height: 1.7; color: var(--muted);">
-              High-poly 3D interior renders, cut-section floor plans, and cinematic animation walkthroughs that empower developers and architects to market spaces before construction breaks ground.
+              Photorealistic 3D interior renders, high-rise exterior elevations, 3D floor plans, and cinematic walkthrough animations that help Rajkot builders and homeowners visualize and pre-sell with clarity.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MORBI FEATURED PORTFOLIO -->
+    <!-- FEATURED PORTFOLIO -->
     <section class="container" style="margin-bottom: 120px;">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px;">
         <div>
-          <p class="label">Morbi Project Portfolio</p>
+          <p class="label">Featured Project Portfolio</p>
           <h2 class="section-title" style="font-size: clamp(2.2rem, 4vw, 3.4rem);">
-            Recent Work in <span class="yellow-t">Morbi</span>
+            Recent Work in <span class="yellow-t">Rajkot &amp; Saurashtra</span>
           </h2>
         </div>
         <a href="/#projects" class="btn-ghost" style="padding: 10px 20px; font-size: 11px;">
@@ -235,13 +246,13 @@ const breadcrumbSchema = {
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;">
-        {morbiProjects.map(project => (
+        {featuredProjects.map(project => (
           <article style="background: var(--bg-cream); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column;">
             <div style="position: relative; aspect-ratio: 16/10; overflow: hidden;">
               <a href={`/project/${project.id}/`} style="display: block; width: 100%; height: 100%;">
-                <img 
-                  src={project.banner} 
-                  alt={`${project.title} - Interior Design in Morbi`} 
+                <img
+                  src={project.banner}
+                  alt={`${project.title} - Interior Design by Craft The Design Studio`}
                   style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease;"
                   class="zoom-hover-img"
                 />
@@ -267,21 +278,21 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <!-- MORBI SEO BLOG GUIDES -->
-    {morbiBlogs.length > 0 && (
+    <!-- RAJKOT SEO BLOG GUIDES -->
+    {rajkotBlogs.length > 0 && (
       <section style="background: var(--bg-cream); padding: 80px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 120px;">
         <div class="container">
           <div style="margin-bottom: 40px;">
-            <p class="label">Morbi Design Guides</p>
+            <p class="label">Rajkot Design Guides</p>
             <h2 class="section-title" style="font-size: clamp(2rem, 3.5vw, 2.8rem);">
-              Expert Insights on Morbi Interior Architecture
+              Expert Insights on Rajkot Interior Design
             </h2>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-            {morbiBlogs.map(b => (
-              <a 
-                href={`/blog/${b.slug}/`} 
+            {rajkotBlogs.map(b => (
+              <a
+                href={`/blog/${b.slug}/`}
                 style="display: block; background: var(--bg); padding: 24px; border: 1px solid var(--border); border-radius: 4px; text-decoration: none; transition: border-color 0.3s ease;"
               >
                 <p style="font-family: var(--ff-mono); font-size: 10px; color: var(--yellow); text-transform: uppercase; margin-bottom: 8px;">{b.category}</p>
@@ -298,17 +309,17 @@ const breadcrumbSchema = {
     <section class="container" style="margin-bottom: 120px;">
       <div style="background: var(--dark); color: #fff; padding: clamp(40px, 6vw, 70px); border-radius: 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center;">
         <div>
-          <p class="label" style="color: var(--yellow);">Morbi Headquarters</p>
+          <p class="label" style="color: var(--yellow);">Rajkot Studio</p>
           <h2 class="section-title" style="color: #fff; font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 20px;">
-            Visit Our Design Studio in Morbi
+            Visit Our Design Studio in Rajkot
           </h2>
           <p style="color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 24px;">
-            Discuss your residential villa, apartment, or commercial showroom project with Design Director Vishvarajsinh Zala and our visualization team over a cup of coffee.
+            Discuss your apartment, villa, penthouse, or commercial project with Co-Founders Vishvarajsinh Zala and Yash Gharvaliya.
           </p>
           <address style="font-style: normal; color: rgba(255,255,255,0.9); line-height: 1.7; margin-bottom: 28px;">
             <strong>Craft The Design Studio</strong><br />
-            1st Floor, Shreeji Arcade, Opposite VI Store,<br />
-            Sanala Road, Morbi – 363641, Gujarat
+            Kataria Chowkdi, Near Housing,<br />
+            Rajkot, Gujarat 360004
           </address>
           <div style="display: flex; gap: 16px; flex-wrap: wrap;">
             <a href="tel:+918758395671" class="btn-dark" style="background: var(--yellow); color: var(--dark); border-color: var(--yellow); padding: 12px 24px; font-size: 11px;">
@@ -323,19 +334,15 @@ const breadcrumbSchema = {
         <div style="background: rgba(255,255,255,0.05); padding: 32px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;">
           <h3 style="font-family: var(--ff-display); font-size: 1.6rem; margin-bottom: 16px; color: #fff;">Operating Hours</h3>
           <p style="color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 16px;">
-            Monday &ndash; Saturday: 09:00 AM &ndash; 07:00 PM<br />
-            Sunday: By Prior Appointment Only
+            Monday &ndash; Sunday: 10:00 AM &ndash; 09:00 PM
           </p>
           <p style="font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px;">Email</p>
           <p style="color: #fff; margin-bottom: 20px;">hello@craftdesignstudio.in</p>
-          <a 
-            href="https://www.google.com/maps?cid=17039764175334688423" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="/"
             style="display: inline-flex; align-items: center; gap: 8px; color: var(--yellow); font-family: var(--ff-mono); font-size: 11px; text-transform: uppercase; text-decoration: none;"
           >
-            <MapPin style={{ width: '14px', height: '14px' }} />
-            <span>Open in Google Maps &rarr;</span>
+            <span>Explore Our Morbi Headquarters &rarr;</span>
           </a>
         </div>
       </div>

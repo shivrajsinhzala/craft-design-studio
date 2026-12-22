@@ -11,7 +11,31 @@ const faqSchema = {
       "name": "Who is the best interior designer in Morbi for residential and commercial spaces?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Craft The Design Studio is recognized as one of the best interior design studios in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization."
+        "text": "Craft The Design Studio is an interior design studio in Morbi & Rajkot, specializing in luxury residential apartments, villas, and commercial experience centers. Led by Vishvarajsinh Zala (Design Director) and Yash Gharvaliya (Visualization Lead), our studio at Shreeji Arcade on Sanala Road delivers turnkey interior solutions combining bespoke material finishes with photorealistic 3D visualization."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does a 3BHK interior take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 3BHK interior usually takes 60–90 days, or about 75 days on average, after the design is approved. Civil changes or custom furniture can add 3–4 weeks. We agree on a work schedule before starting on site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you charge for the first visit and 3D design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first consultation and site visit in Morbi are free. 3D design usually costs depending on the number of rooms, and is adjusted in the final bill if we carry out the work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you renovate an old house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We can redo a single room or the whole home. We inspect the site first for dampness, wiring and plumbing problems, then share the scope and estimate."
       }
     },
     {
@@ -48,10 +72,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Where is Craft Design Studio located and how can I book a design consultation in Morbi?",
+      "name": "Where is Craft The Design Studio located and how can I book a design consultation in Morbi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our Morbi studio is located on the 1st Floor, Shreeji Arcade, Opposite VI Store, Sanala Road, Morbi – 363641. You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation."
+        "text": "Our Morbi studio is located at 1st Floor, SHREEJI ARCADE, Sanala Rd, opposite VI Store, Sardar Nagar, Morbi, Gujarat 363641 (open Mon–Sun, 10 AM – 9 PM). You can call us directly at +91 87583 95671 or +91 83206 95380, or submit a request via our contact form for an in-person design consultation."
       }
     }
   ]
@@ -59,8 +83,8 @@ const faqSchema = {
 ---
 
 <Layout 
-	title="Best Interior Designer in Morbi | Craft The Design Studio" 
-	description="Looking for the best interior designer in Morbi? Craft The Design Studio delivers luxury turnkey residential interiors, commercial ceramic showrooms, and 3D architectural visualization in Morbi & Rajkot."
+	title="Interior Designer in Morbi | Craft The Design Studio" 
+	description="Home, office and ceramic showroom interior designer in Morbi. 3D design to turnkey execution. Visit our Sanala Road studio or call +91 87583 95671."
 >
 	<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
 	<Home client:load />
