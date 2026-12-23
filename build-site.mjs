@@ -2,6 +2,7 @@
 // The weekly article bot only adds to that JSON file, so new articles appear here by themselves.
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 
 const SRC = 'redesign/', OUT = 'dist/', B = 'https://craftdesignstudio.in/';
 const posts = JSON.parse(fs.readFileSync('src/data/blogsData.json', 'utf8'));
@@ -16,6 +17,8 @@ for (const f of files) {
   const n = f.slice(0, -5), c = read(f).match(/rel="canonical" href="https:\/\/craftdesignstudio\.in\/([^"]*)"/);
   url[n] = '/' + (c ? c[1] : { index: '', 'gu-index': 'gu/', 'hi-index': 'hi/' }[n]);
 }
+// a changed style or script gets a new address, so nobody sees new pages with old styles
+const ver = Object.fromEntries(['site.css', 'site.js', 'extras.css', 'extras.js', 'room3d.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
 const slugs = new Set(posts.map((p) => p.slug));
 function relink(s, from) {
   return s
@@ -26,7 +29,7 @@ function relink(s, from) {
       return `href="${url[n]}${h}"`;
     })
     .replace(/(["'(`\s,])(img|film)\//g, '$1/$2/')
-    .replace(/(["'(])((?:site|extras|room3d)\.(?:js|css))(["')])/g, '$1/$2$3');
+    .replace(/(["'(])((?:site|extras|room3d)\.(?:js|css))(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
 }
 
 /* ---------- things every page carries ---------- */
