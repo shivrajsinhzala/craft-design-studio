@@ -115,3 +115,31 @@ html:lang(gu) body,html:lang(hi) body{font-size:18.5px}html:lang(gu) .prose,html
 @media(max-width:860px){#sign p{bottom:104px}#way svg{width:128vw;top:43%}#way h2{font-size:17vw;bottom:100px}}
 #way svg.draw{--fill:var(--tone,var(--wall))}
 @media(min-width:861px){.frooms{top:42%}#cue[data-at=film]{bottom:84px}}
+
+/* first room as a picture, before the camera wakes */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pin>.room,.hero>.room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transform:scale(1.07);animation:settle 2.4s cubic-bezier(.16,1,.3,1)}@keyframes settle{from{transform:scale(1.16)}}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.44),rgba(0,0,0,.15) 20%,rgba(0,0,0,.15) 46%,rgba(0,0,0,.27) 72%,rgba(0,0,0,.47) 86%,rgba(0,0,0,.6))}
+#pin>#gl{opacity:0;transition:opacity .45s}
+header:not(.day){background-image:linear-gradient(rgba(16,11,7,.5),rgba(16,11,7,0))}header.sunny{background-image:none!important}
+.intro .w>span{transform:none;animation:rise2 1.1s cubic-bezier(.16,1,.3,1) calc(var(--i)*30ms) both}@keyframes rise2{from{transform:translateY(125%)}}
+.in .ln>span{animation-delay:.08s}.in .ln:nth-child(2)>span{animation-delay:.18s}.say.in .side>*,.hero .meta{animation-delay:.3s}.say.in .side>*+*{animation-delay:.4s}.say.in .crumb{animation-delay:.05s}
+
+/* footer */
+.foot .walk{height:clamp(210px,25vw,400px);margin:clamp(40px,5vw,80px) calc(var(--gx)*-1) 0;overflow:hidden;contain:strict}
+.track{display:flex;width:max-content;height:100%;animation:stroll 80s linear infinite;animation-play-state:paused}@keyframes stroll{to{transform:translateX(-50%)}}
+.foot .walk svg{height:100%;width:auto;flex:none;aspect-ratio:var(--w)/400;overflow:visible;fill:none;stroke:#f6f4f1;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.walk .f,.walk .s{fill:#17120e}.walk .t{stroke-opacity:.35}.walk .y{fill:#eac645}.walk .y path{fill:#eac645;stroke:#17120e}.walk path.y{stroke:#17120e}
+.walk .leaf{transform-origin:42px 0;animation:swing 9s cubic-bezier(.6,0,.2,1) infinite}.walk .leaf .s{fill:#eac645;stroke:#eac645}.walk .leaf circle{fill:#17120e;stroke:none}.walk .lit{fill:#f3e6bd;stroke:none}@keyframes swing{0%,12%{transform:none}40%,66%{transform:scaleX(.16)}92%,to{transform:none}}
+.walk .sw{--x:250px;transform:translate(var(--x),24px);animation:sway 4.6s ease-in-out var(--d,0s) infinite alternate}@keyframes sway{from{transform:translate(var(--x),24px) rotate(-5deg)}to{transform:translate(var(--x),24px) rotate(5deg)}}
+.walk .fan{transform:translate(390px,66px);animation:fan 1.1s linear infinite alternate}@keyframes fan{to{transform:translate(390px,66px) scaleX(-1)}}
+.walk .glow{animation:lamp 6s steps(1) infinite}@keyframes lamp{0%{fill:#eac645}70%{fill:#3f3831}76%{fill:#eac645}79%{fill:#3f3831}84%{fill:#eac645}}
+.walk .leafs{transform-origin:122px 318px;animation:tilt 5s ease-in-out infinite alternate}@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.walk .sky{animation:sunup 12s ease-in-out infinite alternate}@keyframes sunup{from{transform:translateY(46px)}to{transform:translateY(-44px)}}
+.walk .steam{animation:steam 2.6s ease-out infinite}@keyframes steam{from{opacity:0;transform:translateY(12px)}40%{opacity:1}to{opacity:0;transform:translateY(-16px)}}
+.walk .hand{transform:translate(600px,112px);animation:tick 8s linear infinite}.walk .slow{animation-duration:60s}@keyframes tick{from{transform:translate(600px,112px)}to{transform:translate(600px,112px) rotate(360deg)}}
+.walk .cube path{stroke:#eac645;stroke-dasharray:520;animation:plot 7s ease-in-out infinite}@keyframes plot{0%{stroke-dashoffset:520}45%,75%{stroke-dashoffset:0}to{stroke-dashoffset:-520}}
+.walk:not(.go3) *{animation-play-state:paused!important}.walk.go3 .track{animation-play-state:running}
+.foot .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 40px;margin-top:0;padding-top:clamp(24px,2.4vw,38px)}.foot .by{font-size:clamp(22px,2.3vw,36px);line-height:1.2;letter-spacing:-.025em;color:var(--white)}.foot .by a{color:var(--sun);text-underline-offset:.2em}
+@media(max-width:860px){.foot .end{padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}

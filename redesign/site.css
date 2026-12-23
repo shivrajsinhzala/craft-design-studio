@@ -40,7 +40,7 @@ nav a{text-decoration:none;position:relative}nav a::after{content:"";position:ab
 #index span{position:absolute;right:38px;white-space:nowrap;background:var(--white);color:var(--ink);padding:5px 12px;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .4s var(--ease);pointer-events:none}
 #index button:hover span,#index button:focus-visible span{opacity:1;transform:none}
 
-#sign{position:absolute;inset:0;background:var(--wall) url(img/plaster.jpg) center/cover;color:var(--ink);visibility:hidden}
+#sign{position:absolute;inset:0;background:var(--wall) none center/cover;color:var(--ink);visibility:hidden}
 #sign svg{position:absolute;left:50%;top:42%;height:min(56vh,62vw);width:auto;aspect-ratio:630/590;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(3px 7px 5px rgba(30,20,10,.34))}
 #sun{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;background:var(--sun);will-change:transform}
 #sign p{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,64px);text-align:center;font-size:clamp(22px,2.5vw,42px);line-height:1.15;letter-spacing:-.03em;font-weight:300;padding-inline:var(--gx);text-wrap:balance}

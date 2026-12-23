@@ -18,7 +18,7 @@ for (const f of files) {
   url[n] = '/' + (c ? c[1] : { index: '', 'gu-index': 'gu/', 'hi-index': 'hi/' }[n]);
 }
 // a changed style or script gets a new address, so nobody sees new pages with old styles
-const ver = Object.fromEntries(['site.css', 'site.js', 'extras.css', 'extras.js', 'room3d.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
+const ver = Object.fromEntries(['site.js', 'extras.js', 'room3d.js', 'lenis.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
 const slugs = new Set(posts.map((p) => p.slug));
 function relink(s, from) {
   return s
@@ -29,14 +29,14 @@ function relink(s, from) {
       return `href="${url[n]}${h}"`;
     })
     .replace(/(["'(`\s,])(img|film)\//g, '$1/$2/')
-    .replace(/(["'(])((?:site|extras|room3d)\.(?:js|css))(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
+    .replace(/(?<=["'(`\s,])(\/(?:img|film)\/[\w/-]+)\.jpg/g, (m, f) => fs.existsSync(SRC + f.slice(1) + '.webp') ? f + '.webp' : m)
+    .replace(/(["'(])((?:site|extras|room3d|lenis)\.js)(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
 }
 
 /* ---------- things every page carries ---------- */
-const HEAD = `<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+const HEAD = `<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Craft Design Studio Journal" href="${B}rss.xml">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YB2K2ZCCG5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(location.hostname==='craftdesignstudio.in'){gtag('js',new Date());gtag('config','G-YB2K2ZCCG5')}</script>`;
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(location.hostname==='craftdesignstudio.in'){gtag('js',new Date());gtag('config','G-YB2K2ZCCG5');addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-YB2K2ZCCG5';document.head.append(s)},1500))}</script>`;
 const ROBOTS = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">';
 const place = (street, city, code) => ({ '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: 'Gujarat', postalCode: code, addressCountry: 'IN' });
 const STUDIO = {
@@ -86,9 +86,22 @@ const link = (p) => `/blog/${p.slug}/`;
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
-fs.cpSync(SRC, OUT, { recursive: true, filter: (f) => !f.endsWith('.html') && !f.endsWith('.DS_Store') });
-for (const f of ['site.css', 'site.js', 'extras.css', 'extras.js', 'room3d.js']) write(f, relink(read(f), f));
-const finish = (s, robots = ROBOTS) => studioLd(s).replace('</head>', () => robots + '\n' + HEAD + '\n</head>');
+fs.cpSync(SRC, OUT, { recursive: true, filter: (f) => !/\.(html|css)$|\.DS_Store$/.test(f) });
+for (const f of ['site.js', 'extras.js', 'room3d.js']) write(f, relink(read(f), f));
+/* styles and the main font travel inside the page, so the first paint waits for nothing else */
+const face = (name, file, range, w = '300 800') => `@font-face{font-family:'${name}';font-style:normal;font-weight:${w};font-display:swap;src:url(/font/${file}.woff2) format('woff2');unicode-range:${range}}`;
+const FONT = face('Host Grotesk', 'host', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD')
+  + face('Host Grotesk', 'host-ext', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
+const LOCAL = { gu: ['Anek Gujarati', 'anek-gu', 'U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839'], hi: ['Anek Devanagari', 'anek-hi', 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF'] };
+const CSS = { 'site.css': relink(read('site.css'), 'site.css'), 'extras.css': relink(read('extras.css'), 'extras.css') };
+function finish(s, robots = ROBOTS) {
+  const l = LOCAL[s.match(/<html lang="(\w+)/)[1]];
+  s = studioLd(s).replace(/<link rel="stylesheet" href="((?:site|extras)\.css)">/g, (m, f) => `<style>${CSS[f]}</style>`)
+    // phones get a smaller copy of the first picture
+    .replace(/<img ([^>]*?)src="\/img\/([\w-]+)\.webp"([^>]*fetchpriority="high"[^>]*)>/, (m, a, n, b) => `<img ${a}src="/img/${n}.webp" srcset="/img/${n}-m.webp ${n.startsWith('journal') ? 840 : n === 'twin' ? 1500 : 1000}w, /img/${n}.webp ${b.match(/width="(\d+)"/)[1]}w" sizes="(max-width:860px) 50vw, 100vw"${b}>`)
+    .replace('<title>', () => `<link rel="preload" as="font" type="font/woff2" href="/font/host.woff2" crossorigin>\n<title>`);
+  return s.replace('</head>', () => `<style>${FONT}${l ? face(...l, '100 800') : ''}</style>\n${robots}\n${HEAD}\n</head>`);
+}
 
 for (const f of files) {
   const n = f.slice(0, -5);
@@ -143,7 +156,7 @@ for (const p of posts) {
   const recent = new Set(posts.slice(0, 40)), rel = [...same.slice(0, 1), ...same.slice(1).filter((q) => recent.has(q)).slice(-2)];
   const [svc, name] = topic(p) === '3d' ? [url['service-3d-interiors'], '3D interior visualization'] : [url['service-interior-design'], 'interior design'];
   const i = p.title.indexOf(': '), head = i < 0 ? esc(p.title) : `${esc(p.title.slice(0, i))}<small>${esc(p.title.slice(i + 2))}</small>`;
-  const main = `<section class="hero art"><img src="/img/journal-${im}.jpg" alt="" width="${w}" height="${h}" fetchpriority="high">
+  const main = `<section class="hero art"><img src="/img/journal-${im}.webp" alt="" width="${w}" height="${h}" fetchpriority="high">
 <div class="say g in"><div><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><a href="/blog/">Journal</a></nav><h1><span class="ln"><span>${head}</span></span></h1></div></div></section>
 <article class="g sec read"><aside><dl class="meta"><div><dt>Written by</dt><dd>${esc(p.author)}</dd></div><div><dt>Published</dt><dd><time datetime="${iso(p)}">${nice(p)}</time></dd></div><div><dt>Reading</dt><dd>${esc(p.readTime.replace(' min read', ' minutes'))}</dd></div></dl>
 <nav class="toc" aria-label="In this article">${toc.map(([k, t]) => `<a href="#${k}">${t}</a>`).join('')}</nav></aside>
