@@ -6,7 +6,7 @@ const T=THREE,$=s=>sec.querySelector(s),calm=matchMedia('(prefers-reduced-motion
 const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t)),mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>cl((p-a)/(b-a)),sm=t=>t*t*(3-2*t),back=t=>1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
 const pin=$('.pin3'),cv=$('canvas');
 let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){sec.hidden=true;return}
-R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.debug.checkShaderErrors=false;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.5,80),room=new T.Group();S.add(room);
 const C=h=>new T.Color(h).convertSRGBToLinear();
 
@@ -174,7 +174,7 @@ const contact=new T.MeshBasicMaterial({map:tex(128,128,null,1,(g)=>{const d=g.cr
 for(const [w,d,x,z,y] of [[2.6,2.8,0,bz,.02],[.9,.7,-1.42,Z+.3,.003],[.9,.7,1.42,Z+.3,.003],[1,3.9,wx+.12,.15,.004],[2.2,.75,-.14,dz-.2,.003],[.75,.75,1.5,1.36,.003],[.8,.8,1.03,dz-.3,.004],[.5,.5,-1.33,1.97,.005]]){const m=new T.Mesh(new T.PlaneGeometry(w,d),contact);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);m.renderOrder=1;room.add(m)}
 
 /* ---- light ---- */
-const hemi=new T.HemisphereLight('#ffffff','#b8a894',.75),key=new T.DirectionalLight('#fff4e4',1.55);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4.2,right:4.2,top:4.5,bottom:-3.8,near:2,far:22});key.shadow.bias=-.0004;key.shadow.normalBias=.025;S.add(hemi,key,key.target);
+const hemi=new T.HemisphereLight('#ffffff','#b8a894',.75),key=new T.DirectionalLight('#fff4e4',1.55);key.castShadow=true;key.shadow.mapSize.setScalar(small()?1024:2048);Object.assign(key.shadow.camera,{left:-4.2,right:4.2,top:4.5,bottom:-3.8,near:2,far:22});key.shadow.bias=-.0004;key.shadow.normalBias=.025;S.add(hemi,key,key.target);
 const warm=[[-1.42,.98,Z+.52,1.3,2.2],[1.42,.98,Z+.52,1.3,2.2],[0,2.3,-1.5,1.9,3.6],[-1.45,1.4,.3,1.3,2.6],[.1,2.1,.9,1.5,4.4],[1.6,1.55,1.75,1,2.4]].map(([x,y,z,i,d])=>{const l=new T.PointLight('#ffb870',0,d,1.6);l.position.set(x,y,z);l.userData.i=i;room.add(l);return l});
 const sh=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.2}));sh.rotation.x=-Math.PI/2;sh.position.y=-.17;sh.receiveShadow=true;S.add(sh);
 
@@ -195,7 +195,7 @@ sec.querySelectorAll('[data-mat]').forEach(b=>b.onclick=()=>{goal.set(M[b.datase
 /* ---- scroll, drag, camera ---- */
 let w=0,h=0,p=-1,dirty=true,yaw=0,vy=0,drag=null,moved=0,pitch=0,stage=-1,live=false,mx=0,tx=0,turn=null,lastT=0;
 const up=[1,1,0,0],want=[1,1,0,0],out=[[0,-1],[-1,0],[0,1],[1,0]];
-const size=()=>{w=pin.clientWidth;h=pin.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,small()?1.6:1.75));R.setSize(w,h,false);cam.aspect=w/h;dirty=true};addEventListener('resize',size);size();
+const size=()=>{const a=pin.clientWidth,b=pin.clientHeight;if(a===w&&b===h)return;w=a;h=b;R.setPixelRatio(Math.min(devicePixelRatio||1,small()?1.5:1.75));R.setSize(w,h,false);cam.aspect=w/h;dirty=true};addEventListener('resize',size);size();
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];turn=null;vy=0;cv.setPointerCapture(e.pointerId);pin.classList.add('held')});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const d=-(e.clientX-drag[0])*.006;yaw+=d;vy=cl(d,-.035,.035);moved=performance.now();if(e.pointerType==='mouse')pitch=cl(pitch+(e.clientY-drag[1])*.003,-.25,.4);drag=[e.clientX,e.clientY];dirty=true});
 for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,()=>{if(performance.now()-moved>80)vy=0;drag=null;pin.classList.remove('held')});
@@ -232,11 +232,15 @@ function paint(now){
  bar.style.transform=`scaleX(${cl(s/5.7)})`;
 }
 const see=new IntersectionObserver(e=>live=e[e.length-1].isIntersecting,{rootMargin:'0px'});see.observe(sec);
+/* before anyone arrives: hand all materials to the graphics chip, then show it one piece per frame in a single
+   pixel, so nothing has to be prepared while the visitor scrolls */
+let warming=!calm;if(warming){items.forEach(it=>it.solid.visible=true);cam.position.set(7,8,7);cam.lookAt(0,0,0);R.setScissor(0,0,1,1);R.setScissorTest(true);R.compile(S,cam);let i=0;
+ const step=()=>{if(!warming)return;if(i>=items.length){warming=false;R.setScissorTest(false);dirty=true;return}items.forEach((it,j)=>it.solid.visible=j===i);i++;R.render(S,cam);setTimeout(step,24)};setTimeout(step,500)}
 (function loop(now){requestAnimationFrame(loop);if(!live)return;
  const r=sec.getBoundingClientRect(),t=calm?.96:cl(-r.top/(r.height-h)),o=p;p=p<0?t:Math.abs(t-p)<.0002?t:mix(p,t,.14);
  if(turn!==null){yaw=mix(yaw,turn,.1);if(Math.abs(turn-yaw)<.003)turn=null;dirty=true}else if(!drag&&Math.abs(vy)>.0004){yaw+=vy;vy*=.93;dirty=true}
- const m=calm?0:tx;mx=mix(mx,m,.05);if(Math.abs(mx-m)>.003)dirty=true;
+ const m=calm?0:tx;mx=mix(mx,m,.05);if(warming){warming=false;R.setScissorTest(false);dirty=true}if(Math.abs(mx-m)>.003)dirty=true;
  goal.forEach((c,m)=>{m.color.lerp(c,.1);dirty=true;if(Math.abs(m.color.r-c.r)+Math.abs(m.color.g-c.g)+Math.abs(m.color.b-c.b)<.002)goal.delete(m)});
- if(dirty||o!==p||(p>.44&&!calm)){dirty=false;paint(now||0)}})(0);
+ if(dirty||o!==p||(p>.44&&!calm)){R.shadowMap.autoUpdate=!small()||dirty||o!==p;dirty=false;paint(now||0)}})(0);
 sec.classList.add('ready');
 };

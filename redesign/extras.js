@@ -4,7 +4,9 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 document.documentElement.classList.add('js');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t)),mix=(a,b,t)=>a+(b-a)*t,seg=(p,a,b)=>cl((p-a)/(b-a)),sm=t=>t*t*(3-2*t);
 const near=(el,f,m='60% 0px')=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:m}).observe(el);
-const live=[];let H=innerHeight;addEventListener('resize',()=>H=innerHeight);
+const live=[];let H=innerHeight,W0=innerWidth;
+// the folding address bar on phones is not a new screen size
+addEventListener('resize',()=>{if(innerWidth!==W0||Math.abs(innerHeight-H)>140){W0=innerWidth;H=innerHeight}});
 // one loop for everything that follows the scroll; a section works only while it is on screen
 const follow=(el,f)=>{const o={el,f,on:false};new IntersectionObserver(e=>o.on=e[e.length-1].isIntersecting,{rootMargin:'10%'}).observe(el);live.push(o)};
 const loop=now=>{for(const o of live)if(o.on)o.f(o.el.getBoundingClientRect(),now);requestAnimationFrame(loop)};
@@ -62,7 +64,7 @@ const film=$('#film');if(film){
   const s=mix(s0,1,g),y0=-h*(ph?.13:.09);put(C,s,0,mix(y0,ph?0:h*.03,g),l[1],g);put(L,s0*mix(1,1.5,g),-gap-g*W*.7,y0*(1-g),l[0]*(1-g),g);put(R,s0*mix(1,1.5,g),gap+g*W*.7,y0*(1-g),l[2]*(1-g),g);
   if(ph){const q=mix(50,0,seg(g,.6,1)).toFixed(1),b=`${q}vw ${q}vw 0 0`;if(b!==rad)C.style.borderRadius=rad=b}
   const hv=1-seg(t,.05,.11);head.style.opacity=hv;head.style.visibility=hv?'visible':'hidden';const on=seg(t,.13,.17);name.style.opacity=on;list.style.opacity=on;list.style.visibility=on?'visible':'hidden'};
- if(calm){state(.0);name.hidden=true;list.hidden=true}else follow(film,r=>{const t=cl(-r.top/(r.height-H));const pre=r.top>0?-r.top/H*.06:0;if(t!==seen||pre){seen=t;state(t+pre)}
+ if(calm){state(.0);name.hidden=true;list.hidden=true}else follow(film,r=>{const t=cl(-r.top/(r.height-pin.offsetHeight));const pre=r.top>0?-r.top/H*.06:0;if(t!==seen||pre){seen=t;state(t+pre)}
   const want=seg(t,A-.02,B)*END;cur=Math.abs(want-cur)<.004?want:mix(cur,want,.2);show(t>.12?cut.findLastIndex(c=>cur>=c-.01):-1);if(ready&&!v.seeking&&Math.abs(v.currentTime-cur)>.02)v.currentTime=cur});
  bs.forEach((b,i)=>b.onclick=()=>{const y=film.getBoundingClientRect().top+scrollY,t=mix(A-.02,B,(cut[i]+.12)/END);scrollTo({top:y+t*(film.offsetHeight-H),behavior:'auto'})});
  const box=$('#reel'),bv=$('video',box);$('[data-watch]',film).onclick=()=>{if(!bv.src){bv.poster=bv.dataset.poster;bv.src=bv.dataset.src}box.showModal();bv.play().catch(()=>{})};const shut=()=>box.close();$('button',box).onclick=shut;box.addEventListener('close',()=>bv.pause());box.addEventListener('click',e=>{if(e.target===box)shut()})}

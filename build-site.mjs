@@ -98,6 +98,10 @@ const FONT = face('Host Grotesk', 'host', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB
   + face('Host Grotesk', 'host-ext', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF');
 const LOCAL = { gu: ['Anek Gujarati', 'anek-gu', 'U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839'], hi: ['Anek Devanagari', 'anek-hi', 'U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF'] };
 const CSS = { 'site.css': relink(read('site.css'), 'site.css'), 'extras.css': relink(read('extras.css'), 'extras.css') };
+/* On phones the address bar folds away while scrolling and changes the screen height. Everything measured from that
+   height would be worked out again in the middle of a scroll, so it is measured once and kept until the phone is turned.
+   Only the pinned scenes may grow, once, if the browser later shows a taller screen. */
+const LOCK = `<style>:root{--vv:1vh;--sv:1vh;--lv:1vh}@supports(height:1svh){:root{--sv:1svh;--lv:1lvh}}</style><script>matchMedia('(hover:none) and (pointer:coarse)').matches&&(()=>{let w=0,top=0;const r=document.documentElement,read=u=>{const i=document.createElement('i');i.style.cssText='position:fixed;visibility:hidden;width:0;height:100vh;height:100'+u;r.append(i);const h=i.offsetHeight;i.remove();return h},f=()=>{const n=innerWidth!==w,h=read('lvh');if(n){w=innerWidth;top=0;r.style.setProperty('--vv',h/100+'px');r.style.setProperty('--sv',Math.min(read('svh'),h)/100+'px')}if(h>top){top=h;r.style.setProperty('--lv',h/100+'px')}};f();addEventListener('resize',f)})()</script>`;
 function finish(s, robots = ROBOTS) {
   const l = LOCAL[s.match(/<html lang="(\w+)/)[1]];
   s = studioLd(s).replace(/<link rel="stylesheet" href="((?:site|extras)\.css)">/g, (m, f) => `<style>${CSS[f]}</style>`)
@@ -107,6 +111,9 @@ function finish(s, robots = ROBOTS) {
   // a page whose first section has only small headings gets a hidden one between, for screen readers
   const top = s.match(/<h1[\s\S]*?<\/h1>/)[0], after = s.slice(s.indexOf(top) + top.length), next = after.match(/<h([23])/);
   if (next && next[1] === '3') s = s.replace(/(<\/section>\s*(?:<section[^>]*>))(?=(?:(?!<h2|<section)[\s\S])*?<h3)/, (m) => `${m}<h2 class="vh">${top.replace(/<[^>]+>/g, '').trim()}</h2>`);
+  // every screen-height unit goes through a variable, so phones can hold it still (see LOCK)
+  s = s.replace(/<style>[\s\S]*?<\/style>/g, (css) => css.replace(/(@supports\([^)]*\))|(?<![\w-])(\d*\.?\d+)(vh|svh|lvh)\b/g, (m, keep, n, u) => keep || `calc(var(--${{ vh: 'vv', svh: 'sv', lvh: 'lv' }[u]})*${n})`));
+  s = s.replace('<style>', () => LOCK + '<style>');
   return s.replace('</head>', () => `<style>${FONT}${l ? face(...l, '100 800') : ''}</style>\n${robots}\n${HEAD}\n</head>`);
 }
 

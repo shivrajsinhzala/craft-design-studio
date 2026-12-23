@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t)),mix=(a,b,t)=>a+(b-a)*t;
-let lenis=null;if(window.Lenis&&!calm)lenis=new Lenis({lerp:.09});
+let lenis=null;if(window.Lenis&&!calm&&!matchMedia('(hover:none) and (pointer:coarse)').matches)lenis=new Lenis({lerp:.09});
 const menu=$('#menu'),nav=$('#nav');
 menu.onclick=()=>{const on=nav.classList.toggle('on');menu.setAttribute('aria-expanded',on);menu.textContent=on?menu.dataset.shut:menu.dataset.open};
 
@@ -39,11 +39,12 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 $$('.up').forEach(x=>seen.observe(x));$$('.ph').forEach(x=>seen.observe(x.parentElement));
 const sides=$$('.strip button');sides.forEach(b=>b.onclick=()=>sides.forEach(x=>x.setAttribute('aria-pressed',x===b)));
 const shots=$$('.ph img'),bar=$('#bar'),copy=$('.hero .say');let last=0;
-const tick=now=>{lenis&&lenis.raf(now);const y=scrollY,H=innerHeight,hh=hero.offsetHeight;
+let H=innerHeight,W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0||Math.abs(innerHeight-H)>140){W0=innerWidth;H=innerHeight}});
+const tick=now=>{lenis&&lenis.raf(now);const y=scrollY,hh=hero.offsetHeight;
  mx=mix(mx,calm?0:tx,.05);my=mix(my,calm?0:ty,.05);
  if(draw&&y<hh&&(dirty||y!==last||Math.abs(mx-tx)+Math.abs(my-ty)>.002)){dirty=false;draw(now)}
  if(!calm&&y<hh)copy.style.transform=`translateY(${y*.22}px)`;
  bar.classList.toggle('day',y>hh-70);if(Math.abs(y-last)>4)bar.classList.toggle('away',y>last&&y>hh-70);last=y;
- if(!calm)for(const i of shots){const q=i.parentElement.getBoundingClientRect();if(q.bottom>0&&q.top<H)i.style.transform=`translateY(${-13.8*cl((H-q.top)/(H+q.height))}%)`}
+ if(!calm){const rs=shots.map(i=>i.parentElement.getBoundingClientRect());shots.forEach((i,n)=>{const q=rs[n];if(q.bottom>0&&q.top<H)i.style.transform=`translateY(${-13.8*cl((H-q.top)/(H+q.height))}%)`})}
  requestAnimationFrame(tick)};requestAnimationFrame(tick);
 }

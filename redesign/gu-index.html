@@ -278,13 +278,15 @@ wake(start);
 addEventListener('load',()=>setTimeout(()=>{if(!asked)rooms.slice(1).forEach(r=>{const i=new Image();i.fetchPriority='low';i.src=pic(r)})},3500));
 
 let W,H,A,dirty=true,p=-1,mx=0,my=0,tx=0,ty=0,shown=-1;
-function size(){W=pin.clientWidth;H=pin.clientHeight;A=W/H;const d=Math.min(devicePixelRatio||1,1.75);cv.width=W*d;cv.height=H*d;
+// Safari's address bar fires "resize" in the middle of a scroll; rebuild only when the size really changed
+let was='';
+function size(){const w=pin.clientWidth,h=pin.clientHeight,d=Math.min(devicePixelRatio||1,w<861?1.5:1.75);if(was===(was=[w,h,d].join()))return;W=w;H=h;A=W/H;cv.width=W*d;cv.height=H*d;sg&&sg.fit();
  for(const r of rooms){r.k=Math.min(r.w/(2*A),r.h/2)*.95;const hx=r.k*A,hy=r.k;const c=[cl(r.at[0],hx+8,r.w-hx-8),cl(r.at[1],hy+8,r.h-hy-8)];r.q=[c[0]-r.vp[0],c[1]-r.vp[1]];
   r.hw=(r.door[2]-r.door[0])/2-4;r.hh=(r.door[3]-r.door[1])/2-4;if(r.kind==2){r.hw*=.7;r.hh*=.7}if(r.kind==1)r.hh-=r.hw*.5;
   r.c=[(r.door[0]+r.door[2])/2-r.vp[0],(r.door[1]+r.door[3])/2-r.vp[1]-(r.kind==1?r.hw*.5:0)];
   r.end=Math.max(hx/r.hw,hy/r.hh)*1.03}
  dirty=true}
-addEventListener('resize',size);size();
+addEventListener('resize',size);
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1}});
 const shift=r=>[mx*r.k*.09,my*r.k*.05];
 // where the opening sits on screen, and how large the next room is drawn inside it
@@ -318,6 +320,46 @@ function door(g){
  room.style.transform=`translate(${cx-W/2}px,${cy-H/2}px) scale(${Math.pow(S/top,.42)})`;
  const v=room.firstElementChild;v._put&&v._put(calm?1:seg(g,1.5,2.4));wt.style.transform=`translateY(${(calm?0:1-out(seg(g,2.2,2.6)))*115}%)`;
 }
+/* On phones the sign, its door and the drawn room are painted on one canvas. As page graphics, the browser had to
+   redraw a picture ten times the screen on every frame of the zoom. */
+const touch=matchMedia('(hover:none) and (pointer:coarse)').matches,lite=touch||innerWidth<861;let sg=null;
+if(lite){
+ sign.classList.add('lite');const cs=document.createElement('canvas'),c=cs.getContext('2d');cs.setAttribute('role','img');cs.setAttribute('aria-label','Craft Design Studio');way.after(cs);
+ const INK='#17120e',strokes=paths.map(x=>({d:new Path2D(x.getAttribute('d')),l:x.getTotalLength(),w:+(x.getAttribute('stroke-width')||21)})),
+  lines=[...way.querySelectorAll('path')].map(x=>({d:new Path2D(x.getAttribute('d')),l:x.getTotalLength(),k:x.getAttribute('class')||''}));
+ let D=1,m,rm,letters=0;
+ const fit=()=>{D=Math.min(devicePixelRatio||1,2);cs.width=W*D;cs.height=H*D;const b=pin.getBoundingClientRect(),a=mark.getBoundingClientRect(),v=way.querySelector('svg').getBoundingClientRect();
+  m={x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,s:a.width/630};rm={x:v.left-b.left+v.width/2-W/2,y:v.top-b.top+v.height/2-H/2,s:v.width/640};letters=0};
+ sg=g=>{
+  if(!m||cs.width!==Math.floor(W*D)||cs.height!==Math.floor(H*D))fit();
+  const a=g<1.25?0:calm?1:seg(g,1.25,2.35),o=calm?a:sm(seg(g,1.22,2.12)),s=m.s,dx=-252*s,dy=115*s,hw=63*s,hh=135*s,top=Math.max(W/2/hw,H/2/hh)*1.06,S=Math.exp(Math.log(top)*sm(a)),k=(1-1/S)/(1-1/top),
+   cx=mix(m.x+dx,W/2,k),cy=mix(m.y+dy,H/2,k),z=s*S;
+  c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+  if(o>0){ // the room behind the door
+   const lt=1-seg(a,.45,1),tone=`rgb(${mix(186,250,lt)|0},${mix(180,243,lt)|0},${mix(172,228,lt)|0})`,q=calm?1:seg(g,1.5,2.4),f=Math.pow(S/top,.42),n=lines.length;
+   c.save();c.beginPath();c.rect(cx-hw*S,cy-hh*S,2*hw*S,2*hh*S);c.clip();c.fillStyle=tone;c.fillRect(0,0,W,H);
+   if(q>0){c.translate(cx+rm.x*f,cy+rm.y*f);c.scale(rm.s*f,rm.s*f);c.translate(-320,-220);c.strokeStyle=INK;c.lineJoin='round';
+    lines.forEach((x,i)=>{const v=cl((q*(n+9)-i)/9);if(v<=0)return;const line=x.k==='n'||x.k==='t';if(!line&&v>.8){c.globalAlpha=(v-.8)*5;c.fillStyle=x.k==='y'?'#eac645':tone;c.fill(x.d);c.globalAlpha=1}
+     c.lineWidth=x.k==='t'?.8:1.5;c.setLineDash(v<1?[x.l*v,x.l+9]:[]);c.stroke(x.d)});c.setLineDash([])}
+   c.restore()}
+  if(a<1){
+   c.save();c.translate(cx,cy);c.scale(z,z);c.translate(-63,-430);
+   const sun0=calm?1:out(seg(g,.02,.62)),X=cx+184*z,Y=cy+z,big=Math.hypot(Math.max(X,W-X),Math.max(Y,H-Y))*1.05,rad=Math.exp(mix(Math.log(big),Math.log(39*z),sun0))/z;
+   const v=calm?1:out(seg(g,.5,.85)),th=o*2.15,px=126*Math.cos(th),pk=126*Math.sin(th)*.2,sh=.34*(1-seg(g,1.08,1.22));
+   const pen=(dy,add)=>{strokes.forEach((x,j)=>{const t=calm?1:sm(seg(g,.2+j*.05,.62+j*.05));if(t<=0)return;c.lineWidth=x.w+add;c.lineCap=j<2?'butt':'round';c.setLineDash(t<1?[x.l*t,x.l+60]:[]);c.stroke(x.d)});c.setLineDash([])};
+   c.lineJoin='miter';
+   if(sh>.01)for(const [n,e] of [[3,0],[7,4],[11,8]]){c.save();c.translate(n*.7,n*1.6);c.globalAlpha=sh*.3;c.strokeStyle=c.fillStyle='#1e140a';pen(0,e);if(v>0)c.fillRect((1-v)*63-e/2,295-e/2,126*v+e,270+e);c.restore()}
+   c.fillStyle='#eac645';c.beginPath();c.arc(247,431,rad,0,7);c.fill();
+   c.strokeStyle=INK;pen(0,0);
+   if(v>0){c.save();c.translate((1-v)*63,0);c.scale(v,1);c.fillStyle=`rgb(${mix(234,176,o)|0},${mix(198,140,o)|0},${mix(69,38,o)|0})`;c.beginPath();c.moveTo(0,295);c.lineTo(px,295-pk);c.lineTo(px,565+pk);c.lineTo(0,565);c.fill();
+    c.globalAlpha=1-seg(a,.2,.42);c.fillStyle='#fff';c.beginPath();c.arc(px*.857,425,10,0,7);c.fill();c.restore()}
+   const w=calm?1:seg(g,.85,1);if(w>0){c.globalAlpha=w;c.fillStyle=INK;c.font="500 50px 'Host Grotesk',sans-serif";letters=letters||c.measureText('DESIGN STUDIO').width;c.translate(256,566);c.scale(358/letters,1);c.fillText('DESIGN STUDIO',0,0)}
+   c.restore()}
+  way.style.visibility=g>2.15?'visible':'hidden';wt.style.transform=`translateY(${(calm?0:1-out(seg(g,2.2,2.6)))*115}%)`;
+  const l=calm?1:out(seg(g,.85,1.15));line.style.opacity=l*(1-seg(g,1.2,1.4));line.style.transform=`translateY(${(1-l)*40}px)`;
+ };
+ sg.fit=()=>m=null;document.fonts?.ready.then(()=>{letters=0;dirty=true})
+}
 function frame(now){
  const x=p*SPAN,i=Math.min(N-1,Math.floor(x)),t=cl(x-i),e=calm?0:sm(t);
  if(x<N+.02){if(U)rooms[0].t0&&draw(i,e,now);else if(asked)cv.style.display='none',pin.style.background=`linear-gradient(rgba(23,18,14,.45),rgba(23,18,14,.3) 40%,rgba(23,18,14,.72)),#17120e url(img/${rooms[i].src}.webp) center/cover`}
@@ -325,8 +367,8 @@ function frame(now){
  const near=Math.min(N-1,Math.round(x-.12));if(near!==shown){shown=near;idx.forEach((b,j)=>b.setAttribute('aria-current',j===near))}
  index.style.opacity=x>N-.6?0:1;index.style.visibility=x>N-.4?'hidden':'visible';
  const g=x-N;sign.style.visibility=g>=0?'visible':'hidden';
- door(g);
- if(g>=0){
+ if(sg){if(g>=0)sg(g);else if(way.style.visibility!=='hidden')way.style.visibility='hidden'}else door(g);
+ if(g>=0&&!sg){
   const a=calm?1:out(seg(g,.02,.62)),q=dot.getBoundingClientRect(),o=pin.getBoundingClientRect(),cx=q.left+q.width/2-o.left,cy=q.top+q.height/2-o.top;
   const big=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))/50*1.05,small=q.width/100;
   sun.style.transform=`translate(${cx}px,${cy}px) scale(${Math.exp(mix(Math.log(big),Math.log(small),a))})`;
@@ -337,8 +379,10 @@ function frame(now){
  $('#bar').classList.toggle('sunny',x>N-.25);
 }
 
-let lenis=null;if(window.Lenis&&!calm)lenis=new Lenis({lerp:.085});
-const go=y=>lenis?lenis.scrollTo(y,{duration:2.2}):scrollTo({top:y,behavior:'auto'});
+size();
+// phones keep their own scrolling: Lenis would make every touch wait for the page's scripts
+let lenis=null;if(window.Lenis&&!calm&&!touch)lenis=new Lenis({lerp:.085});
+const go=y=>lenis?lenis.scrollTo(y,{duration:2.2}):scrollTo({top:y,behavior:touch&&!calm?'smooth':'auto'});
 const len=()=>fly.offsetHeight-H,toRoom=j=>go(fly.offsetTop+(j+.01)/SPAN*len());
 idx.forEach((b,j)=>b.onclick=()=>toRoom(j));
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();$('#nav').classList.remove('on');$('#menu').setAttribute('aria-expanded',false);$('#menu').textContent='Menu';const t=$(a.getAttribute('href'));go(t.id==='top'?0:t.getBoundingClientRect().top+scrollY)}));
@@ -346,23 +390,26 @@ $('#menu').onclick=()=>{const on=$('#nav').classList.toggle('on');$('#menu').set
 
 const sides=$$('.strip button');sides.forEach(b=>b.onclick=()=>sides.forEach(x=>x.setAttribute('aria-pressed',x===b)));
 // the 3D library is 600 KB, so it loads only when someone is about to reach the model
-{const m=$('#model'),js=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=no;document.head.append(t)});
-new IntersectionObserver((e,o)=>{if(!e[e.length-1].isIntersecting)return;o.disconnect();js('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(()=>js('room3d.js')).then(()=>room3d(m)).catch(()=>m.hidden=true)},{rootMargin:'200% 0px'}).observe(m)}
+{const m=$('#model'),lib='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',js=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=no;document.head.append(t)});
+// building the model takes a moment, so on phones it is built while the page stands still, never mid-scroll
+let begun=false,built=null,y0=-1,still=0;const load=()=>{if(begun)return;begun=true;js(lib).then(()=>js('room3d.js')).then(()=>new Promise(ok=>{built=ok;if(!touch||due)ok()})).then(()=>room3d(m)).catch(()=>m.hidden=true)};let due=false;
+new IntersectionObserver((e,o)=>{if(!e[e.length-1].isIntersecting)return;o.disconnect();due=true;load();built&&built()},{rootMargin:'200% 0px'}).observe(m);
+if(touch)wake(()=>{const t=setInterval(()=>{still=scrollY===y0?still+1:0;y0=scrollY;if(due)return clearInterval(t);if(still>1){load();if(built){built();clearInterval(t)}}},180)})}
 const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');eye.unobserve(e.target)}}),{threshold:.12});
 // a clipped photo reports no visible area, so its parent is watched instead
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.ph').classList.add('on');seen.unobserve(e.target)}}),{threshold:.12});
 $$('.up').forEach(x=>eye.observe(x));$$('.ph').forEach(x=>seen.observe(x.parentElement));
 const shots=$$('.ph img'),ct=$('#contact'),ci=$('#contact>img'),bar=$('#bar');let last=0;
-function tick(now){
- lenis&&lenis.raf(now);
- const y=scrollY,q=cl((y-fly.offsetTop)/len()),pp=p;p=p<0||calm||lenis?q:mix(p,q,.2);
+let lt=0;function tick(now){
+ const dt=Math.min(60,now-lt);lt=now;lenis&&lenis.raf(now);
+ const y=scrollY,q=cl((y-fly.offsetTop)/len()),pp=p;p=p<0||calm||lenis||Math.abs(q-p)<2e-6?q:mix(p,q,1-Math.exp(-dt/55));
  mx=mix(mx,calm?0:tx,.05);my=mix(my,calm?0:ty,.05);
  const mv=Math.abs(mx-tx)+Math.abs(my-ty)>.002;
  if(y<fly.offsetTop+fly.offsetHeight&&(Math.abs(pp-p)>1e-6||mv||dirty)){frame(now);dirty=false}
  const day=y>fly.offsetTop+N/SPAN*len()&&ct.getBoundingClientRect().top>60;bar.classList.toggle('day',day);bar.style.backgroundColor=y<fly.offsetTop+len()+H*.5?'transparent':'';
  if(Math.abs(y-last)>4){bar.classList.toggle('away',y>last&&y>fly.offsetTop+len());last=y}
- if(!calm){for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<H)im.style.transform=`translateY(${-13.8*cl((H-r.top)/(H+r.height))}%)`}
-  const c=ct.getBoundingClientRect();if(c.top<H)ci.style.transform=`translateY(${(cl((H-c.top)/(H+c.height))-.5)*16}%)`}
+ if(!calm&&y>fly.offsetTop+len()){const c=ct.getBoundingClientRect(),rs=shots.map(im=>im.parentElement.getBoundingClientRect());shots.forEach((im,i)=>{const r=rs[i];if(r.bottom>0&&r.top<H)im.style.transform=`translateY(${-13.8*cl((H-r.top)/(H+r.height))}%)`});
+  if(c.top<H)ci.style.transform=`translateY(${(cl((H-c.top)/(H+c.height))-.5)*16}%)`}
  requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
