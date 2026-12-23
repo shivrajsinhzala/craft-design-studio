@@ -17,8 +17,8 @@ for (const f of files) {
   const n = f.slice(0, -5), c = read(f).match(/rel="canonical" href="https:\/\/craftdesignstudio\.in\/([^"]*)"/);
   url[n] = '/' + (c ? c[1] : { index: '', 'gu-index': 'gu/', 'hi-index': 'hi/' }[n]);
 }
-// a changed style or script gets a new address, so nobody sees new pages with old styles
-const ver = Object.fromEntries(['site.js', 'extras.js', 'room3d.js', 'lenis.js', 'walk.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
+// a changed script gets a new address, so nobody sees new pages with old scripts
+const ver = {};
 const slugs = new Set(posts.map((p) => p.slug));
 function relink(s, from) {
   return s
@@ -32,6 +32,10 @@ function relink(s, from) {
     .replace(/(?<=["'(`\s,])(\/(?:img|film)\/[\w/-]+)\.jpg/g, (m, f) => fs.existsSync(SRC + f.slice(1) + '.webp') ? f + '.webp' : m)
     .replace(/(["'(])((?:site|extras|room3d|lenis|walk)\.js)(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
 }
+
+// the hash is taken after links are filled in, and scripts that others load come first:
+// when walk.js changes, extras.js (which names it) gets a new address too
+for (const f of ['lenis.js', 'room3d.js', 'walk.js', 'site.js', 'extras.js']) ver[f] = createHash('sha1').update(relink(read(f), f)).digest('hex').slice(0, 8);
 
 /* ---------- things every page carries ---------- */
 const HEAD = `<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
