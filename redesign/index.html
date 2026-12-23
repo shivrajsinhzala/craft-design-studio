@@ -400,12 +400,14 @@ const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.ph').classList.add('on');seen.unobserve(e.target)}}),{threshold:.12});
 $$('.up').forEach(x=>eye.observe(x));$$('.ph').forEach(x=>seen.observe(x.parentElement));
 const shots=$$('.ph img'),ct=$('#contact'),ci=$('#contact>img'),bar=$('#bar');let last=0;
-let lt=0;function tick(now){
+let lt=0,was2=null;function tick(now){
  const dt=Math.min(60,now-lt);lt=now;lenis&&lenis.raf(now);
  const y=scrollY,q=cl((y-fly.offsetTop)/len()),pp=p;p=p<0||calm||lenis||Math.abs(q-p)<2e-6?q:mix(p,q,1-Math.exp(-dt/55));
  mx=mix(mx,calm?0:tx,.05);my=mix(my,calm?0:ty,.05);
  const mv=Math.abs(mx-tx)+Math.abs(my-ty)>.002;
  if(y<fly.offsetTop+fly.offsetHeight&&(Math.abs(pp-p)>1e-6||mv||dirty)){frame(now);dirty=false}
+ // Safari paints the area behind its address bar in the page colour: dark while in the rooms
+ const deep=y<fly.offsetTop+N/SPAN*len();if(deep!==was2){was2=deep;document.body.style.backgroundColor=deep?'#17120e':''}
  const day=y>fly.offsetTop+N/SPAN*len()&&ct.getBoundingClientRect().top>60;bar.classList.toggle('day',day);bar.style.backgroundColor=y<fly.offsetTop+len()+H*.5?'transparent':'';
  if(Math.abs(y-last)>4){bar.classList.toggle('away',y>last&&y>fly.offsetTop+len());last=y}
  if(!calm&&y>fly.offsetTop+len()){const c=ct.getBoundingClientRect(),rs=shots.map(im=>im.parentElement.getBoundingClientRect());shots.forEach((im,i)=>{const r=rs[i];if(r.bottom>0&&r.top<H)im.style.transform=`translateY(${-13.8*cl((H-r.top)/(H+r.height))}%)`});
