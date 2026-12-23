@@ -71,3 +71,11 @@ Open `index.html` in your browser to view the website.
 ---
 
 © 2025 Craft — The Design Studio. All rights reserved.
+
+## How the website is built (since 23 December 2026)
+
+- `npm run build` runs `build-site.mjs`, which writes the whole site into `dist/`. Cloudflare Pages does this on every push to `main`.
+- The designed pages, styles, scripts, pictures and films are in `redesign/`. `gu-*.html` and `hi-*.html` are the Gujarati and Hindi pages.
+- Articles come from `src/data/blogsData.json`. The weekly bot adds to that file and the page, journal list, feed and sitemap follow by themselves.
+- When a designed page changes, update the `EDITED` date in `build-site.mjs`.
+- The previous website (Astro and React, in `src/`) is kept on the branch `old-site`: https://old-site.craft-design-studio.pages.dev (hidden from search). To go back to it, revert the commit that launched the new site.

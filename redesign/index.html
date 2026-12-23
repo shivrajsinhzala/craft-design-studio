@@ -1,0 +1,365 @@
+<!doctype html><html lang="en-IN"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Craft Design Studio</title>
+<meta name="claude:search" content="Animated homepage redesign for Craft Design Studio, a 3D visualization and interior design studio in Morbi and Rajkot, in English, Gujarati and Hindi. One continuous camera move flies through six real interior renders. Then a bedroom that builds itself in 3D as you scroll, lifts apart into layers and can be seen by day, evening and night; a film of a finished apartment you walk through by scrolling; services with line drawings; clay to finished sliders on project pages; and a four-step guided brief that opens WhatsApp.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17120e;--soft:#3f3831;--wall:#bab4ac;--line:rgba(23,18,14,.32);--sun:#eac645;--white:#f6f4f1;--gx:max(2.6vw,18px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.5 'Host Grotesk','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,dl,dd{margin:0}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}img{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.g{padding-left:max(var(--gx),env(safe-area-inset-left,0px));padding-right:max(var(--gx),env(safe-area-inset-right,0px))}
+h2{font-weight:300;font-size:clamp(42px,7.4vw,128px);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+.soft{color:var(--soft)}.more{margin-top:26px}main{overflow-x:clip}
+.say h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;line-height:1.4;margin:0 0 14px .3em}a.svc{text-decoration:none}summary::after{flex:none}
+@view-transition{navigation:auto}.more{margin-top:26px}main{overflow-x:clip}
+.say h1 small{display:block;font-size:17px;font-weight:400;letter-spacing:0;line-height:1.4;margin:0 0 14px .3em}a.svc{text-decoration:none}summary::after{flex:none}
+@view-transition{navigation:auto}
+.go{display:inline-flex;align-items:center;gap:14px;min-height:48px;text-decoration:none;font-weight:500;color:inherit;background:none;border:0;padding:0;font-family:inherit;font-size:17px;cursor:pointer}
+.go::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--sun);transition:transform .5s var(--ease)}
+.go:hover::before{transform:scale(2)}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px;color:var(--white);transition:transform .6s var(--ease),background .3s,color .3s}
+header.day{color:var(--ink);background:var(--wall)}header.away{transform:translateY(-101%)}
+header svg{height:62px;width:auto;display:block}
+nav{display:flex;gap:clamp(18px,2.4vw,38px)}nav a,header .go{padding:10px 0}
+nav a{text-decoration:none;position:relative}nav a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}nav a:hover::after{transform:none;transform-origin:left}
+#menu{display:none}
+
+#fly{height:1572vh}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#17120e;color:var(--white)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.say{position:absolute;inset:auto 0 0;padding-bottom:clamp(26px,4.4vh,48px);display:grid;grid-template-columns:1fr auto;gap:18px 40px;align-items:end;visibility:hidden;will-change:transform,opacity;transform-origin:50% 40%}
+.say h1,.say h2{font-weight:300;letter-spacing:-.055em;line-height:.9;font-size:min(9vw,20vh);margin-left:-.05em}
+.say h2{font-size:min(13vw,27vh)}
+.say .side{max-width:290px;padding-bottom:.6vw}
+.say .side p{margin-bottom:6px}
+.ln{display:block;overflow:hidden;padding:0 .06em .13em 0;margin-bottom:-.13em}.ln>span{display:block}
+.in .ln>span{animation:rise 1.5s var(--ease) .35s both}.in .ln:nth-child(2)>span{animation-delay:.47s}
+@keyframes rise{from{transform:translateY(108%)}}
+#index{position:absolute;right:calc(var(--gx) - 14px);top:50%;transform:translateY(-50%);display:grid;transition:opacity .4s}
+#index button{font:inherit;font-weight:500;color:inherit;background:none;border:0;width:36px;height:32px;padding:0;cursor:pointer;display:grid;place-items:center;position:relative}
+#index button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--white);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:transform .5s var(--ease),background .3s}
+#index [aria-current=true]::before{background:var(--sun);transform:scale(2)}
+#index span{position:absolute;right:38px;white-space:nowrap;background:var(--white);color:var(--ink);padding:5px 12px;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .4s var(--ease);pointer-events:none}
+#index button:hover span,#index button:focus-visible span{opacity:1;transform:none}
+
+#sign{position:absolute;inset:0;background:var(--wall) url(img/plaster.jpg) center/cover;color:var(--ink);visibility:hidden}
+#sign svg{position:absolute;left:50%;top:42%;height:min(56vh,62vw);width:auto;aspect-ratio:630/590;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(3px 7px 5px rgba(30,20,10,.34))}
+#sun{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;background:var(--sun);will-change:transform}
+#sign p{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,64px);text-align:center;font-size:clamp(22px,2.5vw,42px);line-height:1.15;letter-spacing:-.03em;font-weight:300;padding-inline:var(--gx);text-wrap:balance}
+
+.sec{padding-top:clamp(110px,14vw,250px)}
+.up{overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.js .up>*{transform:translateY(112%);transition:transform 1.3s var(--ease)}.js .up.on>*{transform:none}
+
+.svc{display:grid;grid-template-columns:1.5fr 1fr;gap:6px 40px;align-items:baseline;padding-block:clamp(18px,2vw,32px);border-top:1px solid var(--line);position:relative;isolation:isolate;transition:color .35s,padding .6s var(--ease)}
+.svc::before{content:"";position:absolute;inset:0 calc(var(--gx)*-1);background:var(--ink);z-index:-1;clip-path:inset(50% 0);transition:clip-path .55s var(--ease)}
+.svc h3{font-weight:300;font-size:clamp(32px,5.6vw,96px);line-height:1;letter-spacing:-.05em}
+.svc p{max-width:44ch}
+@media(hover:hover){.svc:hover{color:var(--white);padding-left:1.6vw}.svc:hover::before{clip-path:inset(0)}}
+
+.ph{overflow:hidden;position:relative}.ph img{width:100%;height:116%;object-fit:cover;will-change:transform}
+.js .ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s var(--ease)}.js .ph.on{clip-path:inset(0)}
+
+#model{height:740vh;margin-top:clamp(110px,14vw,250px)}
+.pin3{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wall);color:var(--ink);transition:color .5s}.pin3.dark{color:var(--white)}
+.pin3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.pin3.held canvas{cursor:grabbing}
+.txt3{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding-block:96px clamp(26px,4.4vh,48px)}
+.top3{max-width:250px}.sts{display:grid;margin-top:auto}.st{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s,transform .9s var(--ease),visibility 0s .45s}.st.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.st h2{font-size:min(9vw,20vh);line-height:.9;letter-spacing:-.055em;margin-left:-.05em}.st p{max-width:330px;margin-top:16px}
+.pg{height:2px;width:min(330px,60vw);margin-top:22px;background:color-mix(in srgb,currentColor 25%,transparent)}.pg i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+.tool3{position:absolute;right:var(--gx);bottom:clamp(26px,4.4vh,48px);display:flex;gap:10px 30px;flex-wrap:wrap;justify-content:flex-end;opacity:0;visibility:hidden;transition:opacity .5s}.tools .tool3{opacity:1;visibility:visible}
+.sw{display:flex;align-items:center}.sw span{margin-right:8px}.sw button{width:40px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.sw [data-mat]::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(246,244,241,.55);transition:transform .4s var(--ease),box-shadow .3s}.sw [data-mat]:hover::before{transform:scale(1.12)}.sw [aria-pressed=true]::before{box-shadow:0 0 0 2px var(--wall),0 0 0 4px var(--sun)}.dark .sw [aria-pressed=true]::before{box-shadow:0 0 0 2px #17120e,0 0 0 4px var(--sun)}
+.ar svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.6}
+#sides .head{display:grid;grid-template-columns:7fr 4fr;gap:24px 40px;align-items:end;margin-bottom:clamp(36px,4vw,70px)}#sides .head p{max-width:44ch;margin-bottom:10px}
+.strip{display:flex;gap:6px;height:min(82vh,860px)}
+.strip button{flex:1 1 0;position:relative;overflow:hidden;border:0;padding:0;font:inherit;color:var(--ink);background:var(--ink);cursor:pointer;transition:flex-grow 1s var(--ease)}
+.strip button[aria-pressed=true]{flex-grow:6}
+.strip img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.strip span{position:absolute;left:0;bottom:0;background:var(--wall);padding:9px 16px;white-space:nowrap;transition:background .4s}.strip [aria-pressed=true] span{background:var(--sun)}
+.strip button:focus-visible{outline-offset:-6px;outline-color:var(--white)}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1fr 5fr 4fr;gap:6px 40px;align-items:baseline;border-top:1px solid var(--line);padding-block:clamp(16px,1.6vw,28px)}.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font-size:20px}
+.steps h3{font-weight:300;font-size:clamp(38px,6.2vw,110px);line-height:1;letter-spacing:-.055em}.steps p{max-width:44ch}
+
+.who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,28px);margin-top:clamp(40px,5vw,90px)}
+.who>div:last-child{margin-top:clamp(0px,9vw,170px)}
+.who .ph{aspect-ratio:4/4.7}.who h3{font-weight:300;font-size:clamp(26px,3.4vw,58px);line-height:1.05;letter-spacing:-.04em;margin:18px 0 4px}
+.who a{display:inline-block;padding:10px 0;font-size:20px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px clamp(32px,6vw,110px)}.two h2{font-size:clamp(34px,4vw,68px);margin-bottom:30px}
+details,.post{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:21px;line-height:1.3;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:30px;line-height:.9;font-weight:300;transition:transform .4s var(--ease)}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 48px 24px 0;max-width:58ch}
+.post{display:block;padding:20px 0;text-decoration:none;font-size:21px;line-height:1.3;letter-spacing:-.015em}.post span{display:block;font-size:16px;margin-top:4px;letter-spacing:0}.post:hover{text-decoration:underline}
+
+#contact{position:relative;margin-top:clamp(110px,14vw,250px);background:#17120e;color:var(--white);overflow:hidden;isolation:isolate}
+#contact>img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;z-index:-2;will-change:transform}
+#contact::before{content:"";position:absolute;inset:0;background:rgba(20,14,9,.68);z-index:-1}
+#contact .box{padding-block:clamp(90px,11vw,190px) 36px;display:grid;gap:clamp(48px,7vw,120px)}
+#contact h2{font-size:clamp(56px,12.6vw,232px);line-height:.86}
+#contact .row{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(32px,6vw,110px)}
+.addr{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;align-content:start}.addr b{font-weight:500}
+form{display:grid;gap:22px}label{display:grid;gap:2px}
+input,select,textarea{width:100%;font:inherit;font-size:20px;color:inherit;background:transparent;border:0;border-bottom:1px solid rgba(246,244,241,.7);border-radius:0;padding:10px 0;min-height:48px}
+select option{color:#17120e}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}footer svg{height:120px;width:auto}
+
+footer.foot{display:block;background:#17120e;color:var(--white);padding-block:clamp(48px,5vw,88px) 28px}.cols{display:grid;grid-template-columns:1.2fr 1.3fr 1fr 1fr 1.2fr;gap:36px 28px}.foot h2{font-size:17px;font-weight:500;letter-spacing:0;line-height:1.4;margin-bottom:8px}.foot .cols a{display:block;text-decoration:none;padding:6px 0}.foot .cols a:hover{text-decoration:underline}.foot .end{margin-top:56px}
+@media(max-width:860px){.cols{grid-template-columns:1fr 1fr!important}}
+@media(max-width:860px){
+ nav{position:fixed;inset:0;background:#17120e;color:var(--white);flex-direction:column;justify-content:center;gap:4px;padding:var(--gx);font-size:44px;font-weight:300;letter-spacing:-.04em;display:none;height:100vh;height:100svh}nav.on{display:flex}
+ #menu{display:block;font:inherit;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;position:relative;z-index:2;cursor:pointer}header .go{display:none}header:has(nav.on){transform:none;background:none;color:var(--white)}header>a{position:relative;z-index:2}
+ #index{display:none}
+ .say{grid-template-columns:1fr}.say h1{font-size:15.4vw}.say h2{font-size:18vw}.say .side{max-width:320px}
+ #sign svg{height:auto;width:74vw}
+ .svc,#sides .head,.two,#contact .row{grid-template-columns:minmax(0,1fr)}.strip{flex-direction:column;height:760px}.steps li{grid-template-columns:28px minmax(0,1fr)}.steps p{grid-column:2}
+ #contact h2{font-size:17vw}
+}
+@media(max-width:860px){#model{height:620vh}.txt3{padding-top:84px}.st h2{font-size:19vw}.st p{margin-top:10px;min-height:3em}.tool3{left:var(--gx);right:auto;bottom:auto;top:132px;justify-content:flex-start;gap:0 18px}.tools .top3{visibility:hidden}.tool3{top:80px}}
+@media(max-width:480px){.addr{grid-template-columns:1fr}.who a{font-size:16px}.who .soft{font-size:15px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){#model{height:100svh}*,*::before,*::after{animation:none!important;transition:none!important}.js .up>*{transform:none}.js .ph{clip-path:none}}
+</style>
+<link rel="stylesheet" href="extras.css">
+<link rel="alternate" hreflang="en-IN" href="https://craftdesignstudio.in/"><link rel="alternate" hreflang="gu-IN" href="https://craftdesignstudio.in/gu/"><link rel="alternate" hreflang="hi-IN" href="https://craftdesignstudio.in/hi/"><link rel="alternate" hreflang="x-default" href="https://craftdesignstudio.in/">
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mark" viewBox="0 20 630 590"><path d="M85 259H245V317M245 527V598H85" fill="none" stroke="currentColor" stroke-width="5"/><rect y="295" width="126" height="270" fill="#eac645"/><circle cx="108" cy="425" r="10" fill="#17120e"/><circle cx="247" cy="431" r="39" fill="#eac645"/><path d="M437 359H249A70 70 0 0 0 249 499H276M315 499V443A46 46 0 0 1 361 397M391 397H412A39 39 0 0 1 451 436V499H411A28 28 0 0 1 411 443H451M567 36V461A38 38 0 0 0 605 499M567 397H618M495 397H527M495 510V370A38 38 0 0 1 533 332H537" fill="none" stroke="currentColor" stroke-width="21" stroke-linecap="round"/><text x="256" y="566" textLength="358" font-size="50" font-weight="500" fill="currentColor">DESIGN STUDIO</text></symbol></defs></svg>
+
+<header class="g" id="bar"><a href="#top" aria-label="Craft Design Studio, home"><svg viewBox="0 20 630 590"><use href="#mark" y="20" width="630" height="590"/></svg></a>
+<nav id="nav" aria-label="Main"><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="about.html">Studio</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a><span class="lang" role="group" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="gu-index.html" lang="gu" hreflang="gu" aria-label="ગુજરાતી">ગુ</a><a href="hi-index.html" lang="hi" hreflang="hi" aria-label="हिन्दी">हि</a></span></nav><button id="menu" data-open="Menu" data-shut="Close" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>
+
+<main id="top">
+<section id="fly" aria-label="Six projects"><div id="pin">
+<canvas id="gl" role="img" aria-label="A camera moving through six interiors designed by Craft Design Studio"></canvas>
+<div id="rooms"></div>
+<div id="index" role="group" aria-label="Go to project"></div>
+<div id="sign"><div id="way"><div><svg class="draw" viewBox="0 0 640 440" role="img" aria-label="Line drawing of a living room in perspective"><path pathLength="1" d="M167.8 289.9L472.2 289.9L472.2 120.1L167.8 120.1Z"/><path pathLength="1" d="M167.8 289.9L-17.3 393.1"/><path pathLength="1" d="M167.8 120.1L-17.3 16.9"/><path pathLength="1" d="M472.2 289.9L657.3 393.1"/><path pathLength="1" d="M472.2 120.1L657.3 16.9"/><path pathLength="1" class="t" d="M176.6 289.9L176.6 120.1"/><path pathLength="1" class="t" d="M184.2 289.9L184.2 120.1"/><path pathLength="1" class="t" d="M191.8 289.9L191.8 120.1"/><path pathLength="1" class="t" d="M199.4 289.9L199.4 120.1"/><path pathLength="1" class="t" d="M207.0 289.9L207.0 120.1"/><path pathLength="1" class="t" d="M214.6 289.9L214.6 120.1"/><path pathLength="1" class="t" d="M222.2 289.9L222.2 120.1"/><path pathLength="1" class="t" d="M229.9 289.9L229.9 120.1"/><path pathLength="1" class="t" d="M237.5 289.9L237.5 120.1"/><path pathLength="1" class="t" d="M245.1 289.9L245.1 120.1"/><path pathLength="1" class="t" d="M252.7 289.9L252.7 120.1"/><path pathLength="1" class="t" d="M260.3 289.9L260.3 120.1"/><path pathLength="1" d="M346.3 210.9L422.4 210.9L422.4 155.2L346.3 155.2Z"/><path pathLength="1" class="t" d="M346.3 190.4L369.8 169.9L387.3 187.4L404.9 172.8L422.4 190.4"/><path pathLength="1" d="M493.3 301.7L560.0 338.8L560.0 117.3L493.3 141.7Z"/><path pathLength="1" class="t" d="M521.3 317.3L521.3 131.5"/><path pathLength="1" class="t" d="M200.0 296.6L440.0 296.6L510.0 350.0L130.0 350.0Z"/><path pathLength="1" d="M218.6 238.8L421.4 238.8L416.6 237.2L223.4 237.2Z"/><path pathLength="1" d="M218.6 303.0L421.4 303.0L421.4 238.8L218.6 238.8Z"/><path pathLength="1" d="M209.2 278.1L430.8 278.1L421.4 271.9L218.6 271.9Z"/><path pathLength="1" d="M209.2 303.2L430.8 303.2L430.8 278.1L209.2 278.1Z"/><path pathLength="1" class="n" d="M286.2 271.9L286.2 238.8"/><path pathLength="1" class="n" d="M283.1 303.2L283.1 278.1L286.2 271.9"/><path pathLength="1" class="n" d="M353.8 271.9L353.8 238.8"/><path pathLength="1" class="n" d="M356.9 303.2L356.9 278.1L353.8 271.9"/><path pathLength="1" d="M186.0 263.8L208.4 263.8L223.4 255.9L204.0 255.9Z"/><path pathLength="1" d="M208.4 312.9L223.4 298.4L223.4 255.9L208.4 263.8Z"/><path pathLength="1" d="M186.0 312.9L208.4 312.9L208.4 263.8L186.0 263.8Z"/><path pathLength="1" d="M431.6 263.8L454.0 263.8L436.0 255.9L416.6 255.9Z"/><path pathLength="1" d="M431.6 312.9L416.6 298.4L416.6 255.9L431.6 263.8Z"/><path pathLength="1" d="M431.6 312.9L454.0 312.9L454.0 263.8L431.6 263.8Z"/><path pathLength="1" d="M252.7 302.8L387.3 302.8L380.5 292.9L259.5 292.9Z"/><path pathLength="1" d="M252.7 310.0L387.3 310.0L387.3 302.8L252.7 302.8Z"/><path pathLength="1" class="n" d="M259.6 309.0L259.6 333.9"/><path pathLength="1" class="n" d="M380.4 309.0L380.4 333.9"/><path pathLength="1" class="y" d="M338.7 295.9L337.8 295.3L335.5 294.8L332.2 294.4L328.3 294.3L324.5 294.4L321.3 294.8L319.1 295.3L318.3 295.9L319.1 296.5L321.3 297.1L324.7 297.4L328.6 297.5L332.6 297.4L335.9 297.1L338.0 296.5Z"/><path pathLength="1" class="n" d="M173.3 301.7L173.3 198.3"/><path pathLength="1" class="y" d="M158.7 198.3L188.0 198.3L181.3 171.7L165.3 171.7Z"/><path pathLength="1" class="n" d="M320.0 85.0L320.0 138.8"/><path pathLength="1" class="y" d="M291.9 161.1L348.1 161.1L329.9 138.8L310.1 138.8Z"/></svg></div><h2><span class="ln"><span>What we do</span></span></h2></div><div id="sun"></div><svg viewBox="0 20 630 590" role="img" aria-label="Craft Design Studio"><g id="draw" fill="none" stroke="#17120e" stroke-linecap="round" stroke-width="21"><path pathLength="1" stroke-width="5" stroke-linecap="butt" d="M85 259H245V317"/><path pathLength="1" stroke-width="5" stroke-linecap="butt" d="M245 527V598H85"/><path pathLength="1" d="M437 359H249A70 70 0 0 0 249 499H276"/><path pathLength="1" d="M315 499V443A46 46 0 0 1 361 397"/><path pathLength="1" d="M391 397H412A39 39 0 0 1 451 436V499H411A28 28 0 0 1 411 443H451"/><path pathLength="1" d="M495 510V370A38 38 0 0 1 533 332H537"/><path pathLength="1" d="M495 397H527"/><path pathLength="1" d="M567 36V461A38 38 0 0 0 605 499"/><path pathLength="1" d="M567 397H618"/></g><g id="leaf"><rect y="295" width="126" height="270" fill="#eac645"/><circle cx="108" cy="425" r="10" fill="#fff"/></g><circle id="dot" cx="247" cy="431" r="39" fill="none"/><text id="word" x="256" y="566" textLength="358" font-size="50" font-weight="500" fill="#17120e">DESIGN STUDIO</text></svg>
+<p id="line">We draw your room in 3D and change it until it is right.</p></div>
+</div></section>
+
+<section id="services" class="g sec" aria-label="What we do">
+<a class="svc" href="service-3d-interiors.html"><h3>3D interiors</h3><p>Photorealistic renders of living rooms, bedrooms, kitchens, offices and hospitality spaces.</p></a>
+<a class="svc" href="service-3d-architecture.html"><h3>3D architecture</h3><p>Exterior, daylight, night and landscape renders for residential, commercial and mixed-use buildings.</p></a>
+<a class="svc" href="service-interior-design.html"><h3>Interior design</h3><p>Space planning, furniture layout, materials, colours and lighting for homes, offices and ceramic showrooms.</p></a>
+<a class="svc" href="service-walkthroughs.html"><h3>Walkthroughs</h3><p>Films that move through the interior, or fly around the building, before it exists.</p></a>
+<a class="svc" href="service-3d-floor-plans.html" style="border-bottom:1px solid var(--line)"><h3>3D floor plans</h3><p>Photorealistic plans that developers, architects and property marketers can put in front of buyers.</p></a></section>
+
+<section id="model" aria-label="A bedroom built in 3D as you scroll"><div class="pin3"><canvas role="img" aria-label="3D model of a bedroom that turns from a floor plan into a finished, lit room"></canvas>
+<div class="txt3 g"><p class="top3">From plan to picture. A simplified 3D model of our Sthapatya bedroom.</p><div class="sts"><div class="st on"><h2>Plan</h2><p>Every room starts as lines on paper.</p></div><div class="st"><h2>Walls</h2><p>The lines go up, and you can feel the height.</p></div><div class="st"><h2>Furniture</h2><p>Bed, wardrobe and lights go in as plain clay, to check the space first.</p></div><div class="st"><h2>Materials</h2><p>Plaster, walnut, marble and fabric. Try your own colours.</p></div><div class="st"><h2>Layers</h2><p>Floor, furniture, walls, ceiling and lights are drawn apart, so each can change alone.</p></div><div class="st"><h2>Light</h2><p>Back together. See the room by day, in the evening and at night.</p></div></div><div class="pg" aria-hidden="true"><i></i></div></div>
+<div class="lay" aria-hidden="true"><span>Floor</span><span>Furniture</span><span>Walls</span><span>Ceiling</span><span>Lights</span></div><div class="tool3"><div class="sw hr" role="group" aria-label="Time of day"><button type="button" data-hour="day" aria-pressed="false">Day</button><button type="button" data-hour="evening" aria-pressed="false">Evening</button><button type="button" data-hour="night" aria-pressed="true">Night</button></div><div class="sw" role="group" aria-label="Wall panel colour"><span>Wall</span><button type="button" data-mat="plaster" data-c="#a9a49e" aria-label="Grey plaster" title="Grey plaster" aria-pressed="true" style="--c:#a9a49e"></button><button type="button" data-mat="plaster" data-c="#6f7f63" aria-label="Olive" title="Olive" aria-pressed="false" style="--c:#6f7f63"></button><button type="button" data-mat="plaster" data-c="#b0694a" aria-label="Terracotta" title="Terracotta" aria-pressed="false" style="--c:#b0694a"></button><button type="button" data-mat="plaster" data-c="#5d7690" aria-label="Blue grey" title="Blue grey" aria-pressed="false" style="--c:#5d7690"></button></div><div class="sw" role="group" aria-label="Bed colour"><span>Bed</span><button type="button" data-mat="bed" data-c="#7d5c3a" aria-label="Tan" title="Tan" aria-pressed="true" style="--c:#7d5c3a"></button><button type="button" data-mat="bed" data-c="#6d2f33" aria-label="Wine" title="Wine" aria-pressed="false" style="--c:#6d2f33"></button><button type="button" data-mat="bed" data-c="#44524a" aria-label="Forest" title="Forest" aria-pressed="false" style="--c:#44524a"></button><button type="button" data-mat="bed" data-c="#cbbfae" aria-label="Sand" title="Sand" aria-pressed="false" style="--c:#cbbfae"></button></div><div class="sw" role="group" aria-label="Turn the room"><span>Drag to turn</span><button type="button" class="ar" data-turn=".785" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button><button type="button" class="ar" data-turn="-.785" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button></div></div></div></section>
+
+<section class="g sec" id="sides"><div class="head"><div class="up"><h2>One room, every side</h2></div><div><p>You see each wall and the ceiling in 3D, with the materials, furniture and lights in place. This bedroom is from Sthapatya.</p><a class="go" href="project-sthapatya.html">View project</a></div></div>
+<div class="strip" role="group" aria-label="Sides of the bedroom"><button type="button" aria-pressed="true"><img src="img/bed.jpg" alt="Bed wall: grey plaster panel, cove light and a tan upholstered bed" style="object-position:50% 62%"><span>Bed wall</span></button><button type="button" aria-pressed="false"><img src="img/wardrobe.jpg" alt="Wardrobe wall: lit glass wardrobes beside walnut slats" style="object-position:28% 60%"><span>Wardrobe wall</span></button><button type="button" aria-pressed="false"><img src="img/desk.jpg" alt="Desk wall: desk, bookshelf and television" style="object-position:50% 62%"><span>Desk wall</span></button><button type="button" aria-pressed="false"><img src="img/ceiling.jpg" alt="Ceiling: fan, spotlights and strip lights" style="object-position:50% 40%"><span>Ceiling</span></button></div></section>
+
+<section id="film" class="film" aria-label="Walk through a finished apartment"><div class="fpin"><canvas aria-hidden="true"></canvas>
+<figure class="nw" style="--x:-34vw;--s:.6"><img src="film/living.jpg" alt="Living room with three lit arches behind the sofa" loading="lazy"></figure><figure class="nw" style="--s:.6"><video muted playsinline preload="none" poster="film/door.jpg" data-src="film/walk.mp4" aria-label="Silent film moving from the front door through the apartment"></video></figure><figure class="nw" style="--x:34vw;--s:.6"><img src="film/tv.jpg" alt="Television wall inside a lit arch" loading="lazy"></figure>
+<div class="fhead g"><h2>Then it was built</h2><p>A finished apartment, filmed on site. Scroll to walk from the front door to the last bedroom.</p></div><p class="fname" aria-hidden="true"><span><b></b></span></p>
+<div class="frooms" role="group" aria-label="Go to a room"><button type="button" data-t="0">Front door</button><button type="button" data-t="2.37">Living room</button><button type="button" data-t="4.52">Dining</button><button type="button" data-t="6.72">Kitchen</button><button type="button" data-t="8.62">Bedroom</button><button type="button" data-t="11.25">Wardrobe</button><button type="button" data-t="13.42">Dressing table</button><button type="button" data-t="14.54">Second bedroom</button></div><button type="button" class="go fwatch" data-watch>Watch with sound</button></div>
+<dialog id="reel" aria-label="Apartment film"><video controls playsinline preload="none" poster="film/tv.jpg" data-src="film/apartment.mp4"></video><button type="button">Close</button></dialog></section>
+
+<section id="process" class="g sec"><div class="up" style="margin-bottom:clamp(40px,5vw,90px)"><h2>How it works</h2></div>
+<ol class="steps"><li><h3>Brief</h3><p class="soft">You tell us how you live or work, what you like and what the space needs.</p></li><li><h3>Concept</h3><p class="soft">We bring mood boards, space plans and more than one direction.</p></li><li><h3>3D render</h3><p class="soft">We model the room and show it as it will look when finished.</p></li><li><h3>Changes</h3><p class="soft">We adjust materials, lights and proportions until you approve.</p></li><li><h3>Delivery</h3><p class="soft">You get the final renders, walkthroughs, floor plans and drawings.</p></li></ol><a class="go more" href="services.html">All services</a></section>
+
+<section id="studio" class="g sec"><div class="up"><h2>Call either founder directly</h2></div><a class="go more" href="about.html">About the studio</a><div class="who">
+<div><div class="ph"><img src="img/vishvarajsinh.jpg" alt="Vishvarajsinh Zala, seated, in a black shirt and sunglasses"></div><h3>Vishvarajsinh Zala</h3><p class="soft">Co-founder and design director</p><a href="tel:+918758395671">+91 87583 95671</a></div>
+<div><div class="ph"><img src="img/yash.jpg" alt="Yash Gharvaliya, seated in profile, in a black shirt and sunglasses"></div><h3>Yash Gharvaliya</h3><p class="soft">Co-founder and visualization lead</p><a href="tel:+918320695380">+91 83206 95380</a></div></div></section>
+
+<section id="journal" class="g sec two"><div><h2>Asked first</h2>
+<details open><summary>How long does 3D visualization take?</summary><p class="soft">Usually 7 to 14 days.</p></details>
+<details><summary>What do I get at the end?</summary><p class="soft">Final renders, walkthroughs, floor plans and drawings, depending on what your project needs.</p></details>
+<details><summary>Do you design tile and sanitaryware showrooms?</summary><p class="soft">Yes. We design ceramic showrooms, galleries for slabs up to 3200 x 1600 mm and sanitaryware centres, with lighting, mock-up displays and space for client meetings.</p></details></div>
+<div><h2>Journal</h2>
+<a class="post" href="blog-false-ceiling-design-and-ambient-lighting-rajkot.html">False ceilings and ambient lighting for low Rajkot apartments<span class="soft">21 December 2026</span></a>
+<a class="post" href="blog-spa-like-bathrooms-water-resistant-substrates-hidden-drains-ambient-lighting.html">Spa-like bathrooms: substrates, hidden drains and light<span class="soft">14 December 2026</span></a>
+<a class="post" href="blog-3d-architectural-walkthrough-rajkot-developers.html">Pre-selling Rajkot buildings with 3D walkthroughs<span class="soft">7 December 2026</span></a><a class="go more" href="blog.html">All articles</a></div></section>
+
+<section id="contact"><img src="img/desk.jpg" alt=""><div class="box g"><div class="up"><h2>Show us your space</h2></div>
+<div class="row"><div class="addr"><p><b>Morbi studio</b><br>1st Floor, Shreeji Arcade, opposite VI Store, Sanala Road, Morbi 363641<br>Every day, 10 am to 9 pm</p><p><b>Rajkot studio</b><br>Kataria Chowkdi, near Housing, Rajkot</p></div>
+<form id="form" class="brief" data-hi="Hi Craft Design Studio" data-me="this is {name}"><div class="bprog"><span class="bnum" aria-live="polite">1 / 4</span><i></i></div>
+<fieldset class="on" data-n="room" data-k="Space"><legend>Which space is it?</legend><div class="opts"><label for="b-room0"><input type="radio" id="b-room0" name="room" value="Living room"><span>Living room</span></label><label for="b-room1"><input type="radio" id="b-room1" name="room" value="Bedroom"><span>Bedroom</span></label><label for="b-room2"><input type="radio" id="b-room2" name="room" value="Kitchen"><span>Kitchen</span></label><label for="b-room3"><input type="radio" id="b-room3" name="room" value="Whole home"><span>Whole home</span></label><label for="b-room4"><input type="radio" id="b-room4" name="room" value="Office"><span>Office</span></label><label for="b-room5"><input type="radio" id="b-room5" name="room" value="Showroom"><span>Showroom</span></label><label for="b-room6"><input type="radio" id="b-room6" name="room" value="Building exterior"><span>Building exterior</span></label><label for="b-room7"><input type="radio" id="b-room7" name="room" value="Something else"><span>Something else</span></label></div></fieldset>
+<fieldset data-n="size" data-k="Size"><legend>How big is it?</legend><div class="size"><div class="opts"><label for="b-size0"><input type="radio" id="b-size0" name="size" value="Under 200 sq ft"><span>Under 200 sq ft</span></label><label for="b-size1"><input type="radio" id="b-size1" name="size" value="200 to 600 sq ft"><span>200 to 600 sq ft</span></label><label for="b-size2"><input type="radio" id="b-size2" name="size" value="600 to 1,500 sq ft"><span>600 to 1,500 sq ft</span></label><label for="b-size3"><input type="radio" id="b-size3" name="size" value="Over 1,500 sq ft"><span>Over 1,500 sq ft</span></label><label for="b-size4"><input type="radio" id="b-size4" name="size" value="Not sure yet"><span>Not sure yet</span></label></div><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0V200H200" stroke-dasharray="3 6"/><g><path d="M0 0H200V200H0Z"/><path class="fill" d="M22 128H102V178H22Z"/><path d="M22 128H102V178H22ZM22 140H102M130 0V60M130 96V200M130 60A36 36 0 0 0 94 96H130M150 22H182V60H150Z"/></g></svg></div></fieldset>
+<fieldset data-n="look" data-k="Style"><legend>Which feels closest?</legend><div class="looks"><label for="b-look0"><input type="radio" id="b-look0" name="look" value="Warm wood and leather"><img src="img/s/flora.jpg" alt="" width="620" height="620" loading="lazy"><span>Warm wood and leather</span></label><label for="b-look1"><input type="radio" id="b-look1" name="look" value="Grey plaster and walnut"><img src="img/s/bed.jpg" alt="" width="620" height="620" loading="lazy"><span>Grey plaster and walnut</span></label><label for="b-look2"><input type="radio" id="b-look2" name="look" value="Soft curves and panels"><img src="img/s/golden.jpg" alt="" width="620" height="620" loading="lazy"><span>Soft curves and panels</span></label><label for="b-look3"><input type="radio" id="b-look3" name="look" value="White and quiet"><img src="img/s/office.jpg" alt="" width="620" height="620" loading="lazy"><span>White and quiet</span></label><label for="b-look4"><input type="radio" id="b-look4" name="look" value="Beige and simple"><img src="img/s/silver3.jpg" alt="" width="620" height="620" loading="lazy"><span>Beige and simple</span></label><label for="b-look5"><input type="radio" id="b-look5" name="look" value="Show me options"><img src="img/s/ceiling.jpg" alt="" width="620" height="620" loading="lazy"><span>Show me options</span></label></div></fieldset>
+<fieldset data-n="name" data-k="Name"><legend>Ready to send</legend><div class="fields"><label for="b-name">Your name<input id="b-name" name="name" autocomplete="name"></label><label for="b-note">Anything else we should know?<textarea id="b-note" name="note" rows="2"></textarea></label><p class="bmsg" aria-label="Your message"></p><a class="go" id="send" href="https://wa.me/918758395671" target="_blank" rel="noopener">Send on WhatsApp</a></div></fieldset>
+<div class="bnav"><button type="button" class="bk" disabled>Back</button><button type="submit" class="go nx">Next</button></div></form></div>
+</div></section>
+</main>
+<!--foot--><footer class="foot g"><div class="cols"><div><svg viewBox="0 20 630 590" role="img" aria-label="Craft Design Studio"><use href="#mark" y="20" width="630" height="590"/></svg></div>
+<div><h2>Services</h2><a href="service-3d-interiors.html">3D interior visualization</a><a href="service-3d-architecture.html">Architectural visualization</a><a href="service-interior-design.html">Interior design</a><a href="service-walkthroughs.html">3D walkthrough animation</a><a href="service-3d-floor-plans.html">3D floor plans</a></div>
+<div><h2>Projects</h2><a href="project-sthapatya.html">Sthapatya</a><a href="project-twin-tower.html">Twin Tower</a><a href="project-flora-11.html">Flora 11</a><a href="project-office-design.html">Office Design</a><a href="project-golden-heights.html">Golden Heights</a><a href="project-silver-heights.html">Silver Heights</a></div>
+<div><h2>Studio</h2><a href="about.html">About</a><a href="rajkot.html">Rajkot</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a><a href="https://instagram.com/craft_design_studio1">Instagram</a></div>
+<div><h2>Morbi</h2><p>1st Floor, Shreeji Arcade, Sanala Road, Morbi 363641</p><a href="tel:+918758395671">+91 87583 95671</a></div></div>
+<p class="end">© 2026 Craft Design Studio. Website by <a href="https://shivrajsinh.in">shivrajsinh.in</a></p></footer><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "ProfessionalService"], "@id": "https://craftdesignstudio.in/#studio", "name": "Craft Design Studio", "url": "https://craftdesignstudio.in/", "logo": "https://craftdesignstudio.in/Logo.png", "telephone": "+91-87583-95671", "description": "3D visualization and interior design studio in Morbi and Rajkot.", "foundingDate": "2023", "address": {"@type": "PostalAddress", "streetAddress": "1st Floor, Shreeji Arcade, opposite VI Store, Sanala Road", "addressLocality": "Morbi", "addressRegion": "Gujarat", "postalCode": "363641", "addressCountry": "IN"}, "areaServed": ["Morbi", "Rajkot"], "openingHours": "Mo-Su 10:00-21:00", "sameAs": ["https://instagram.com/craft_design_studio1"]}, {"@type": "WebSite", "name": "Craft Design Studio", "url": "https://craftdesignstudio.in/"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=(a,b,t)=>a+(b-a)*t,cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t)),seg=(p,a,b)=>cl((p-a)/(b-a)),sm=t=>t*t*t*(t*(t*6-15)+10),out=t=>1-Math.pow(1-t,4);
+
+/* Each room is one flat render. "back" is its far wall in pixels and "vp" its vanishing point; with those two the
+   shader rebuilds floor, ceiling and side walls, so the camera can really move forward. "door" is where it leaves. */
+const rooms=[
+ {n:'Sthapatya',slug:'sthapatya',d:'Bedroom in grey plaster and walnut',src:'bed',w:1200,h:1500,vp:[603,800],back:[45,441,1059,1087],door:[624,583,766,764],kind:0,frame:[.07,.06,.05],at:[640,790]},
+ {n:'Twin Tower',slug:'twin-tower',d:'Living room with a backlit curved wall',src:'twin',w:1976,h:1111,vp:[988,548],back:[165,223,2080,880],door:[1073,273,1255,547],kind:0,frame:[.05,.05,.05],at:[1120,560]},
+ {n:'Flora 11',slug:'flora-11',d:'Living room in walnut slats and tan leather',src:'flora',w:1200,h:1500,vp:[614,703],back:[95,88,1230,1177],door:[833,382,1075,715],kind:0,frame:[.42,.33,.2],at:[800,625]},
+ {n:'Office Design',slug:'office-design',d:'Meeting room in white and slats',src:'office',w:1200,h:1500,vp:[597,740],back:[27,267,1290,1170],door:[487,420,727,720],kind:0,frame:[.09,.08,.07],at:[605,690]},
+ {n:'Golden Heights',slug:'golden-heights',d:'Bedroom in mauve panels and curved light',src:'golden',w:1200,h:1500,vp:[565,760],back:[105,358,1290,1165],door:[140,358,305,838],kind:1,frame:[.1,.09,.08],at:[540,760]},
+ {n:'Silver Heights',slug:'silver-heights',d:'Living room with inlaid wood and brass discs',src:'silver',w:1482,h:1482,vp:[741,743],back:[122,132,1600,1210],door:[454,445,632,621],kind:2,frame:[0,0,0],at:[700,690]}];
+const N=rooms.length,pin=$('#pin'),fly=$('#fly'),cv=$('#gl');
+$('#rooms').innerHTML=rooms.map((r,i)=>`<div class="say g${i?'':' in'}">${i?`<h2>${r.n}</h2>`:'<h1><small>Interior designers and 3D visualization studio in Morbi and Rajkot</small><span class="ln"><span>See the room</span></span><span class="ln"><span>before you build it</span></span></h1>'}<div class="side"><p>${i?r.d:'Scroll to walk through six of our projects.'}</p><a class="go" href="${i?`project-${r.slug}.html`:'#contact'}">${i?'View project':'Start a project'}</a></div></div>`).join('');
+$('#index').innerHTML=rooms.map(r=>`<button type="button" aria-label="${r.n}"><span>${r.n}</span></button>`).join('');
+const says=$$('.say'),idx=$$('#index button');
+
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const FS=`#version 300 es
+precision highp float;
+uniform sampler2D t0,t1,t2,t3;uniform vec2 res;uniform float asp;
+uniform vec2 sz[4],vp[4],qc[4];uniform vec4 bk[4],dr[4];uniform vec3 fr[4];uniform float k[4],kd[4],ok[4];
+uniform vec3 cam;uniform vec2 m1,m2,m3,sc1,sc2,sc3;uniform float s1,s2,s3,b0,b1,b2,sun;
+out vec4 o;
+vec3 pick(int j,vec2 uv,float l){uv=clamp(uv,.001,.999);return j==0?textureLod(t0,uv,l).rgb:j==1?textureLod(t1,uv,l).rgb:j==2?textureLod(t2,uv,l).rgb:textureLod(t3,uv,l).rgb;}
+// s: screen point. m: how much of this pixel is the opening to the next room
+vec3 room(int j,vec2 s,vec3 C,float zoom,out float m){
+ vec2 q=qc[j]+s*k[j];vec4 b=bk[j]-vp[j].xyxy;
+ float px=k[j]/(zoom*res.y*.5),tz=1.-C.z;
+ vec2 tx=((mix(b.xy,b.zw,step(0.,q)))-C.xy)/(abs(q)+1e-4)*sign(q+1e-5);
+ float t=min(tz,min(tx.x,tx.y));vec3 P=C+t*vec3(q,1.);
+ vec2 uv=(P.xy/max(P.z,.02)+vp[j])/sz[j];
+ float l=log2(max(px*max(P.z>.99?tz:t,.05),1e-3));
+ vec3 c=pick(j,uv,max(l,0.));c=mix(vec3(.17,.145,.12),c,ok[j]);
+ m=0.;
+ if(t>=tz-1e-4){vec2 p=P.xy+vp[j],h=(dr[j].zw-dr[j].xy)*.5,d=p-(dr[j].xy+dr[j].zw)*.5;float w=max(px*tz,.0001),e;
+  if(kd[j]>1.5)e=length(d*vec2(1.,h.x/h.y))-h.x;
+  else if(kd[j]>.5){vec2 g=abs(d)-h;e=max(g.x,g.y);vec2 a=d-vec2(0.,h.y-h.x);if(a.y>0.)e=length(a)-h.x;}
+  else{vec2 g=abs(d)-h;e=max(g.x,g.y);}
+  float fw=kd[j]>1.5?0.:kd[j]>.5?1.5:4.;
+  m=1.-smoothstep(-w,w,e+fw);
+  c=mix(c,fr[j],(1.-smoothstep(-w,w,e))*step(.1,fw)*(1.-m));
+ }
+ return c;}
+void main(){
+ vec2 s=(gl_FragCoord.xy/res*2.-1.)*vec2(asp,-1.);float m,n,z,y;
+ vec3 c=room(0,s,cam,1.,m)*b0;
+ if(m>0.){
+  if(kd[0]>1.5)c=mix(c,mix(c,vec3(.918,.776,.271),sun),m);
+  else{vec2 a=(s-sc1)/s1;vec3 d=room(1,a,vec3(m1,0.),s1,n)*b1;
+   if(n>0.&&kd[1]<1.5){vec2 e=(a-sc2)/s2;vec3 f=room(2,e,vec3(m2,0.),s1*s2,z);
+    if(z>0.&&kd[2]<1.5)f=mix(f,room(3,(e-sc3)/s3,vec3(m3,0.),s1*s2*s3,y),z);
+    d=mix(d,f*b2,n);}
+   c=mix(c,d,m);}
+ }
+ float g=smoothstep(-.1,1.,s.y);c*=1.-.5*g*g*(1.-sun);c*=1.-.32*smoothstep(-.62,-1.,s.y)*(1.-sun);
+ o=vec4(c,1.);}`;
+let U=null,tex=[];
+if(gl){
+ const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+ void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());U=n=>U[n]??=gl.getUniformLocation(pr,n);['t0','t1','t2','t3'].forEach((n,i)=>gl.uniform1i(U(n),i))}
+}
+rooms.forEach((r,i)=>{r.im=new Image();if(U){r.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([60,50,42,255]))}
+ r.im.onload=()=>{if(U){gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,r.im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+  r.t0=performance.now();dirty=true};
+ r.im.src='img/'+r.src+'.jpg'});
+
+let W,H,A,dirty=true,p=-1,mx=0,my=0,tx=0,ty=0,shown=-1;
+function size(){W=pin.clientWidth;H=pin.clientHeight;A=W/H;const d=Math.min(devicePixelRatio||1,1.75);cv.width=W*d;cv.height=H*d;
+ for(const r of rooms){r.k=Math.min(r.w/(2*A),r.h/2)*.95;const hx=r.k*A,hy=r.k;const c=[cl(r.at[0],hx+8,r.w-hx-8),cl(r.at[1],hy+8,r.h-hy-8)];r.q=[c[0]-r.vp[0],c[1]-r.vp[1]];
+  r.hw=(r.door[2]-r.door[0])/2-4;r.hh=(r.door[3]-r.door[1])/2-4;if(r.kind==2){r.hw*=.7;r.hh*=.7}if(r.kind==1)r.hh-=r.hw*.5;
+  r.c=[(r.door[0]+r.door[2])/2-r.vp[0],(r.door[1]+r.door[3])/2-r.vp[1]-(r.kind==1?r.hw*.5:0)];
+  r.end=Math.max(hx/r.hw,hy/r.hh)*1.03}
+ dirty=true}
+addEventListener('resize',size);size();
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1}});
+const shift=r=>[mx*r.k*.09,my*r.k*.05];
+// where the opening sits on screen, and how large the next room is drawn inside it
+function hole(r,C){const z=1-C[2];return{c:[((r.c[0]-C[0])/z-r.q[0])/r.k,((r.c[1]-C[1])/z-r.q[1])/r.k],s:Math.min(1,Math.max(r.hw/z/(r.k*A),r.hh/z/r.k))}}
+function draw(i,e,now){
+ const r=rooms[i],a=rooms[Math.min(i+1,N-1)],b=rooms[Math.min(i+2,N-1)],c4=rooms[Math.min(i+3,N-1)];
+ const z=Math.pow(r.end,e),cz=1-1/z,f=sm(cl(e*1.15)),m=shift(r),fade=1-f;
+ const C=[(r.c[0]-r.q[0]/z)*f+m[0]*fade,(r.c[1]-r.q[1]/z)*f+m[1]*fade,cz];
+ const h=hole(r,C),ma=shift(a),h2=hole(a,[...ma,0]),mb=shift(b),mc=shift(c4),h3=hole(b,[...mb,0]),bell=Math.sin(Math.PI*cl(e))**.8;
+ const intro=i||calm?1:out(cl((now-(r.t0??now))/2200));
+ gl.viewport(0,0,cv.width,cv.height);
+ [r,a,b,c4].forEach((x,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,x.t);gl.uniform2f(U(`sz[${j}]`),x.w,x.h);gl.uniform2f(U(`vp[${j}]`),...x.vp);gl.uniform2f(U(`qc[${j}]`),...x.q);gl.uniform4f(U(`bk[${j}]`),...x.back);gl.uniform4f(U(`dr[${j}]`),...x.door);gl.uniform3f(U(`fr[${j}]`),...x.frame);gl.uniform1f(U(`k[${j}]`),x.k);gl.uniform1f(U(`kd[${j}]`),x.kind);gl.uniform1f(U(`ok[${j}]`),x.t0?1:0)});
+ gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform1f(U('asp'),A);gl.uniform3f(U('cam'),...C);gl.uniform2f(U('m1'),...ma);gl.uniform2f(U('m2'),...mb);gl.uniform2f(U('m3'),...mc);gl.uniform2f(U('sc3'),...h3.c);gl.uniform1f(U('s3'),h3.s);gl.uniform1f(U('b2'),1.08*intro);
+ gl.uniform2f(U('sc1'),...h.c);gl.uniform1f(U('s1'),h.s);gl.uniform2f(U('sc2'),...h2.c);gl.uniform1f(U('s2'),h2.s);
+ gl.uniform1f(U('b0'),mix(.84,1.02,bell)*intro);gl.uniform1f(U('b1'),mix(1.08,.84,sm(cl(e)))*intro);gl.uniform1f(U('sun'),i===N-1?seg(e,.3,.96):0);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+const sign=$('#sign'),sun=$('#sun'),dot=$('#dot'),paths=$$('#draw path'),leaf=$('#leaf'),word=$('#word'),line=$('#line'),index=$('#index');
+const SPAN=N+3.1; // six rooms, then the sign
+/* the door in the logo swings open and the camera goes through it into a drawn room, where the services begin */
+const way=$('#way'),room=$('#way>div'),wt=$('#way .ln>span'),mark=$('#sign>svg'),slab=leaf.querySelector('rect'),knob=leaf.querySelector('circle'),panel=document.createElementNS('http://www.w3.org/2000/svg','polygon');slab.replaceWith(panel);
+function door(g){
+ const a=g<1.25?0:calm?1:seg(g,1.25,2.35),o=calm?a:sm(seg(g,1.22,2.12)),th=o*2.15,x=126*Math.cos(th),k=126*Math.sin(th)*.2;
+ panel.setAttribute('points',`0,295 ${x},${295-k} ${x},${565+k} 0,565`);panel.setAttribute('fill',`rgb(${mix(234,176,o)|0},${mix(198,140,o)|0},${mix(69,38,o)|0})`);knob.setAttribute('cx',x*.857);knob.style.opacity=1-seg(a,.2,.42);const lt=1-seg(a,.45,1),tone=`rgb(${mix(186,250,lt)|0},${mix(180,243,lt)|0},${mix(172,228,lt)|0})`;way.style.background=tone;way.style.setProperty('--tone',tone);
+ way.style.visibility=o>0?'visible':'hidden';mark.classList.toggle('flat',o>0);mark.style.setProperty('--sh',.34*(1-seg(g,1.08,1.22)));
+ if(o<=0){mark.style.transform='';return}
+ const q=mark.clientWidth||mark.getBoundingClientRect().width,s=q/630,dx=-252*s,dy=115*s,hw=63*s,hh=135*s,top=Math.max(W/2/hw,H/2/hh)*1.06,S=Math.exp(Math.log(top)*sm(a)),m=(1-1/S)/(1-1/top),cx=mix(W/2+dx,W/2,m),cy=mix(H*.42+dy,H/2,m);
+ mark.style.transform=`translate(-50%,-50%) translate(${cx-S*dx-W/2}px,${cy-S*dy-H*.42}px) scale(${S})`;mark.style.visibility=a>=1?'hidden':'';sun.style.visibility=a>.6?'hidden':'';
+ const e=n=>Math.max(0,n).toFixed(1)+'px';way.style.clipPath=`inset(${e(cy-hh*S)} ${e(W-cx-hw*S)} ${e(H-cy-hh*S)} ${e(cx-hw*S)})`;
+ room.style.transform=`translate(${cx-W/2}px,${cy-H/2}px) scale(${Math.pow(S/top,.42)})`;
+ const v=room.firstElementChild;v._put&&v._put(calm?1:seg(g,1.5,2.4));wt.style.transform=`translateY(${(calm?0:1-out(seg(g,2.2,2.6)))*115}%)`;
+}
+function frame(now){
+ const x=p*SPAN,i=Math.min(N-1,Math.floor(x)),t=cl(x-i),e=calm?0:sm(t);
+ if(x<N+.02){if(U)draw(i,e,now);else pin.style.background=`linear-gradient(rgba(23,18,14,.45),rgba(23,18,14,.3) 40%,rgba(23,18,14,.72)),#17120e url(img/${rooms[i].src}.jpg) center/cover`}
+ says.forEach((el,j)=>{const u=x-j,inn=j?seg(u,-.13,-.02):1,off=calm?(u>=1?1:0):seg(u,.12,.34),o=(calm&&u<0?0:inn)*(1-off);el.style.visibility=o>.01?'visible':'hidden';if(o>.01){el.style.opacity=o;el.style.transform=`translateY(${(1-inn)*5}vh) scale(${1+off*off*.5})`}});
+ const near=Math.min(N-1,Math.round(x-.12));if(near!==shown){shown=near;idx.forEach((b,j)=>b.setAttribute('aria-current',j===near))}
+ index.style.opacity=x>N-.6?0:1;index.style.visibility=x>N-.4?'hidden':'visible';
+ const g=x-N;sign.style.visibility=g>=0?'visible':'hidden';
+ door(g);
+ if(g>=0){
+  const a=calm?1:out(seg(g,.02,.62)),q=dot.getBoundingClientRect(),o=pin.getBoundingClientRect(),cx=q.left+q.width/2-o.left,cy=q.top+q.height/2-o.top;
+  const big=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))/50*1.05,small=q.width/100;
+  sun.style.transform=`translate(${cx}px,${cy}px) scale(${Math.exp(mix(Math.log(big),Math.log(small),a))})`;
+  paths.forEach((s,j)=>{const v=calm?1:sm(seg(g,.2+j*.05,.62+j*.05));s.style.strokeDasharray='1 1';s.style.strokeDashoffset=1-v;s.style.opacity=v>0?1:0});
+  const v=calm?1:out(seg(g,.5,.85));leaf.style.transform=`translateX(${(1-v)*63}px) scaleX(${v})`;
+  word.style.opacity=calm?1:seg(g,.85,1);const l=calm?1:out(seg(g,.85,1.15));line.style.opacity=l*(1-seg(g,1.2,1.4));line.style.transform=`translateY(${(1-l)*40}px)`;
+ }
+ $('#bar').classList.toggle('sunny',x>N-.25);
+}
+
+let lenis=null;if(window.Lenis&&!calm)lenis=new Lenis({lerp:.085});
+const go=y=>lenis?lenis.scrollTo(y,{duration:2.2}):scrollTo({top:y,behavior:'auto'});
+const len=()=>fly.offsetHeight-H,toRoom=j=>go(fly.offsetTop+(j+.01)/SPAN*len());
+idx.forEach((b,j)=>b.onclick=()=>toRoom(j));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();$('#nav').classList.remove('on');$('#menu').setAttribute('aria-expanded',false);$('#menu').textContent='Menu';const t=$(a.getAttribute('href'));go(t.id==='top'?0:t.getBoundingClientRect().top+scrollY)}));
+$('#menu').onclick=()=>{const on=$('#nav').classList.toggle('on');$('#menu').setAttribute('aria-expanded',on);$('#menu').textContent=on?$('#menu').dataset.shut:$('#menu').dataset.open};
+
+const sides=$$('.strip button');sides.forEach(b=>b.onclick=()=>sides.forEach(x=>x.setAttribute('aria-pressed',x===b)));
+// the 3D library is 600 KB, so it loads only when someone is about to reach the model
+{const m=$('#model'),js=u=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=no;document.head.append(t)});
+new IntersectionObserver((e,o)=>{if(!e[e.length-1].isIntersecting)return;o.disconnect();js('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(()=>js('room3d.js')).then(()=>room3d(m)).catch(()=>m.hidden=true)},{rootMargin:'200% 0px'}).observe(m)}
+const eye=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');eye.unobserve(e.target)}}),{threshold:.12});
+// a clipped photo reports no visible area, so its parent is watched instead
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.ph').classList.add('on');seen.unobserve(e.target)}}),{threshold:.12});
+$$('.up').forEach(x=>eye.observe(x));$$('.ph').forEach(x=>seen.observe(x.parentElement));
+const shots=$$('.ph img'),ct=$('#contact'),ci=$('#contact>img'),bar=$('#bar');let last=0;
+function tick(now){
+ lenis&&lenis.raf(now);
+ const y=scrollY,q=cl((y-fly.offsetTop)/len()),pp=p;p=p<0||calm||lenis?q:mix(p,q,.2);
+ mx=mix(mx,calm?0:tx,.05);my=mix(my,calm?0:ty,.05);
+ const mv=Math.abs(mx-tx)+Math.abs(my-ty)>.002,early=rooms[0].t0&&now-rooms[0].t0<2400;
+ if(y<fly.offsetTop+fly.offsetHeight&&(Math.abs(pp-p)>1e-6||mv||dirty||early)){frame(now);dirty=false}
+ const day=y>fly.offsetTop+N/SPAN*len()&&ct.getBoundingClientRect().top>60;bar.classList.toggle('day',day);bar.style.backgroundColor=y<fly.offsetTop+len()+H*.5?'transparent':'';
+ if(Math.abs(y-last)>4){bar.classList.toggle('away',y>last&&y>fly.offsetTop+len());last=y}
+ if(!calm){for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<H)im.style.transform=`translateY(${-13.8*cl((H-r.top)/(H+r.height))}%)`}
+  const c=ct.getBoundingClientRect();if(c.top<H)ci.style.transform=`translateY(${(cl((H-c.top)/(H+c.height))-.5)*16}%)`}
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+}</script>
+
+<a id="wa" href="https://wa.me/918758395671" data-msg="Hi Craft Design Studio, I would like to talk about my space." target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.7 11.7 0 0 0 5.9 21.8L4.4 27.6l6-1.5A11.7 11.7 0 1 0 16 4.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.1 10.2c-.3-.6-.5-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.4l-2.5-1.2c-.4-.1-.6-.2-.9.2l-1.1 1.4c-.2.3-.4.3-.8.1-2.3-1-3.8-2.3-4.9-4.4-.2-.4 0-.6.2-.8l.9-1c.2-.3.2-.5.1-.8l-1.6-2.8Z" fill="currentColor"/></svg></a>
+<button type="button" id="cue" tabindex="-1" aria-hidden="true"><span>Keep scrolling</span><i></i></button>
+<script src="extras.js"></script>
+</body></html>

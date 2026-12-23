@@ -1,0 +1,11 @@
+https://craft-design-studio.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.craft-design-studio.pages.dev/*
+  X-Robots-Tag: noindex
+
+/img/*
+  Cache-Control: public, max-age=604800
+
+/film/*
+  Cache-Control: public, max-age=604800
