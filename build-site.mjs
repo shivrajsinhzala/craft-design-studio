@@ -18,7 +18,7 @@ for (const f of files) {
   url[n] = '/' + (c ? c[1] : { index: '', 'gu-index': 'gu/', 'hi-index': 'hi/' }[n]);
 }
 // a changed style or script gets a new address, so nobody sees new pages with old styles
-const ver = Object.fromEntries(['site.js', 'extras.js', 'room3d.js', 'lenis.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
+const ver = Object.fromEntries(['site.js', 'extras.js', 'room3d.js', 'lenis.js', 'walk.js'].map((f) => [f, createHash('sha1').update(read(f)).digest('hex').slice(0, 8)]));
 const slugs = new Set(posts.map((p) => p.slug));
 function relink(s, from) {
   return s
@@ -30,7 +30,7 @@ function relink(s, from) {
     })
     .replace(/(["'(`\s,])(img|film)\//g, '$1/$2/')
     .replace(/(?<=["'(`\s,])(\/(?:img|film)\/[\w/-]+)\.jpg/g, (m, f) => fs.existsSync(SRC + f.slice(1) + '.webp') ? f + '.webp' : m)
-    .replace(/(["'(])((?:site|extras|room3d|lenis)\.js)(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
+    .replace(/(["'(])((?:site|extras|room3d|lenis|walk)\.js)(["')])/g, (m, a, f, b) => `${a}/${f}?v=${ver[f]}${b}`);
 }
 
 /* ---------- things every page carries ---------- */
@@ -87,7 +87,7 @@ const link = (p) => `/blog/${p.slug}/`;
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
 fs.cpSync(SRC, OUT, { recursive: true, filter: (f) => !/\.(html|css)$|\.DS_Store$/.test(f) });
-for (const f of ['site.js', 'extras.js', 'room3d.js']) write(f, relink(read(f), f));
+for (const f of ['site.js', 'extras.js', 'room3d.js', 'walk.js']) write(f, relink(read(f), f));
 /* styles and the main font travel inside the page, so the first paint waits for nothing else */
 const face = (name, file, range, w = '300 800') => `@font-face{font-family:'${name}';font-style:normal;font-weight:${w};font-display:swap;src:url(/font/${file}.woff2) format('woff2');unicode-range:${range}}`;
 const FONT = face('Host Grotesk', 'host', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD')
