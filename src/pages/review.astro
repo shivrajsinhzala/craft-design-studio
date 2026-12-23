@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ReviewGenerator from '../components/ReviewGenerator.jsx';
+import ReviewForm from '../components/ReviewForm.jsx';
 ---
 
 <Layout 
@@ -10,6 +10,6 @@ import ReviewGenerator from '../components/ReviewGenerator.jsx';
 	hideWhatsApp={true}
 >
 	<main id="review-main-content">
-		<ReviewGenerator client:load />
+		<ReviewForm client:load />
 	</main>
 </Layout>

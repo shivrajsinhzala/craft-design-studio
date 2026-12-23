@@ -1,224 +1,152 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  BUSINESS_CONFIG, 
-  generateRandomReview 
-} from '../data/reviewPhrases.js';
-import { 
-  Star, 
-  MapPin, 
-  Copy, 
-  Check, 
-  ExternalLink, 
-  RefreshCw, 
-  Sparkles,
-  ClipboardCheck
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, Check, ExternalLink, PenLine, Sparkles } from 'lucide-react';
 
-export default function ReviewGenerator() {
-  // Generate on client mount to avoid SSR hydration mismatch
+const GOOGLE_REVIEW_URL = 'https://g.page/r/CadGQKc8Z3nsEAE/review';
+
+const PROMPTS = [
+  'What did we design or visualise for you?',
+  'How was it working with our team?',
+  'What do you like most about the result?',
+  'Is there anything we could have done better?'
+];
+
+// Copies inside the click itself, because the new Google tab takes focus right after.
+async function copyText(text) {
+  const previousFocus = document.activeElement;
+  const helper = document.createElement('textarea');
+  helper.value = text;
+  helper.setAttribute('readonly', '');
+  helper.style.position = 'fixed';
+  helper.style.opacity = '0';
+  document.body.appendChild(helper);
+  helper.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+  helper.remove();
+  previousFocus?.focus?.({ preventScroll: true });
+  if (copied) return true;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export default function ReviewForm() {
   const [reviewText, setReviewText] = useState('');
-  const [isCopied, setIsCopied] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
-  const timeoutRef = useRef(null);
+  const [copyStatus, setCopyStatus] = useState('idle'); // idle | copied | failed
 
-  useEffect(() => {
-    setReviewText(generateRandomReview());
-  }, []);
-
-  const handleShuffle = () => {
-    setIsGenerating(true);
-    setTimeout(() => {
-      setReviewText(generateRandomReview());
-      setIsGenerating(false);
-    }, 150);
+  const handleChange = (event) => {
+    setReviewText(event.target.value);
+    setCopyStatus('idle');
   };
 
-  // Robust clipboard copy with mobile fallback
-  const copyToClipboard = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch (err) {
-        console.warn('Navigator clipboard write failed, trying fallback execCommand', err);
-      }
-    }
-
-    try {
-      const textArea = document.createElement('textarea');
-      textArea.value = text;
-      textArea.style.position = 'fixed';
-      textArea.style.left = '-999999px';
-      textArea.style.top = '-999999px';
-      textArea.setAttribute('readonly', '');
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      const successful = document.execCommand('copy');
-      textArea.remove();
-      return successful;
-    } catch (e) {
-      console.error('All copy methods failed', e);
-      return false;
-    }
+  // The link itself opens Google; this only copies what the customer wrote.
+  const handleOpenGoogle = async () => {
+    const text = reviewText.trim();
+    if (!text) return;
+    setCopyStatus((await copyText(text)) ? 'copied' : 'failed');
   };
 
-  const handleLeaveReview = async () => {
-    // 1. Copy review text to clipboard
-    const success = await copyToClipboard(reviewText);
-    if (success) {
-      setIsCopied(true);
-      setCopyFailed(false);
-    } else {
-      setCopyFailed(true);
-    }
-
-    // 2. Open Google Review URL
-    // Some mobile browsers restrict popup windows if executed inside an async callback.
-    // Try window.open first, fall back to window.location.href after brief confirmation.
-    const reviewUrl = BUSINESS_CONFIG.googleReviewUrl;
-    
-    // Attempt window.open
-    const newWindow = window.open(reviewUrl, '_blank', 'noopener,noreferrer');
-    
-    if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-      // Popup was blocked or mobile device preferred direct navigation
-      setTimeout(() => {
-        window.location.href = reviewUrl;
-      }, 700);
-    }
-
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => {
-      setIsCopied(false);
-    }, 4000);
-  };
+  const isCopied = copyStatus === 'copied';
 
   return (
     <div className="review-page-wrapper">
       <div className="review-container">
-        
-        {/* Main Card */}
         <div className="review-card">
-          
-          {/* Business & Location Badge */}
           <div className="review-badge-group">
             <div className="review-location-badge">
               <MapPin className="review-badge-icon" />
-              <span>{BUSINESS_CONFIG.verifiedBadge}</span>
+              <span>Morbi • Rajkot, Gujarat</span>
             </div>
           </div>
 
-          <h2 className="review-business-name">
-            {BUSINESS_CONFIG.name}
-          </h2>
+          <h2 className="review-business-name">Craft Design Studio</h2>
 
-          {/* 5 Big Glowing Gold Stars */}
-          <div className="review-stars-wrapper" aria-label="5 out of 5 stars">
-            {[1, 2, 3, 4, 5].map((starIndex) => (
-              <Star
-                key={starIndex}
-                className="review-star-icon"
-                fill="#E8B84B"
-                stroke="#C69226"
-                strokeWidth={1.5}
-              />
-            ))}
-          </div>
-
-          {/* Friendly Title & Subtitle */}
-          <h1 className="review-title">
-            How was our service?
-          </h1>
+          <h1 className="review-title">How was our service?</h1>
           <p className="review-subtitle">
-            We prepared a quick 5-star review for you. Just tap the button below and paste it on Google!
+            Tell us in your own words, good or bad. A line or two is enough, in any language.
           </p>
 
-          {/* Generated Review Box */}
           <div className="review-box-container">
             <div className="review-box-header">
               <div className="review-box-label">
-                <ClipboardCheck className="review-label-icon" />
-                <span>Auto-copies to your phone</span>
+                <PenLine className="review-label-icon" />
+                <span>A few things you could mention</span>
               </div>
-              <button 
-                type="button" 
-                onClick={handleShuffle}
-                className="review-shuffle-btn"
-                title="Generate another variation"
-                aria-label="Generate another review variation"
-              >
-                <RefreshCw className={`review-shuffle-icon ${isGenerating ? 'spin' : ''}`} />
-                <span>Shuffle</span>
-              </button>
             </div>
 
-            <div className="review-text-bubble">
-              <div className="quote-mark open">“</div>
-              <p className="review-generated-text">
-                {reviewText || "Outstanding experience with Craft Design Studio! Their 3D elevation renders gave us total clarity. Highly recommended for interior design!"}
-              </p>
-              <div className="quote-mark close">”</div>
-            </div>
+            <ul className="review-prompts" id="review-prompts">
+              {PROMPTS.map((prompt) => (
+                <li key={prompt}>{prompt}</li>
+              ))}
+            </ul>
+
+            <label className="review-input-label" htmlFor="review-text">Your review</label>
+            <textarea
+              id="review-text"
+              className="review-input"
+              rows={6}
+              value={reviewText}
+              onChange={handleChange}
+              aria-describedby="review-prompts"
+            />
           </div>
 
-          {/* Single Prominent Action Button */}
-          <button
-            type="button"
-            onClick={handleLeaveReview}
+          <a
+            href={GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleOpenGoogle}
             className={`review-cta-button ${isCopied ? 'copied-state' : ''}`}
             id="google-review-cta"
           >
-            {isCopied ? (
-              <span className="btn-content">
-                <Check className="btn-icon check-icon" />
-                <span>Copied! Opening Google... ✓</span>
-              </span>
-            ) : (
-              <span className="btn-content">
-                <span className="star-lead">⭐</span>
-                <span>Leave 5-Star Review on Google</span>
-                <ExternalLink className="btn-icon ext-icon" />
-              </span>
+            <span className="btn-content">
+              {isCopied && <Check className="btn-icon check-icon" />}
+              <span>{isCopied ? 'Copied. Open Google again' : reviewText.trim() ? 'Copy and open Google' : 'Open Google reviews'}</span>
+              <ExternalLink className="btn-icon ext-icon" />
+            </span>
+          </a>
+
+          <div role="status">
+            {copyStatus === 'failed' && (
+              <p className="copy-fallback-note">
+                Your browser blocked the copy. Select your text above, copy it, then paste it on Google.
+              </p>
             )}
-          </button>
+          </div>
 
-          {copyFailed && (
-            <p className="copy-fallback-note">
-              Note: If auto-copy was blocked by your browser, long-press the text above to copy, then paste on Google!
-            </p>
-          )}
-
-          {/* Simple 2-Step Visual Guidance */}
           <div className="review-steps-box">
             <div className="step-item">
               <div className="step-number">1</div>
               <div className="step-text">
-                <strong>Tap button above</strong>
-                <span>(copies your review automatically)</span>
+                <strong>Write your review and tap the button</strong>
+                <span>Your text is copied and Google opens.</span>
               </div>
             </div>
-            
+
             <div className="step-divider" />
 
             <div className="step-item">
               <div className="step-number">2</div>
               <div className="step-text">
-                <strong>Select 5 stars ⭐ on Google</strong>
-                <span>&amp; <strong>Paste</strong> into the review box!</span>
+                <strong>Choose your rating on Google</strong>
+                <span>Then paste your text and post it.</span>
               </div>
             </div>
           </div>
 
-          {/* Small Trust Micro-Footer */}
           <div className="review-card-footer">
             <Sparkles className="footer-sparkle" />
             <span>Thank you for supporting Morbi &amp; Rajkot's local creative studio!</span>
           </div>
-
         </div>
-
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -289,32 +217,6 @@ export default function ReviewGenerator() {
           line-height: 1.2;
         }
 
-        .review-stars-wrapper {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 1.25rem;
-        }
-
-        .review-star-icon {
-          width: 34px;
-          height: 34px;
-          filter: drop-shadow(0 3px 6px rgba(232, 184, 75, 0.45));
-          animation: starGlow 2.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes starGlow {
-          0% {
-            transform: scale(1);
-            filter: drop-shadow(0 2px 4px rgba(232, 184, 75, 0.35));
-          }
-          100% {
-            transform: scale(1.06);
-            filter: drop-shadow(0 4px 10px rgba(232, 184, 75, 0.65));
-          }
-        }
-
         .review-title {
           font-family: var(--ff-display, 'Cormorant Garamond', Georgia, serif);
           font-size: 2.15rem;
@@ -368,68 +270,47 @@ export default function ReviewGenerator() {
           color: #E8B84B;
         }
 
-        .review-shuffle-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 5px;
-          font-size: 0.78rem;
-          font-weight: 500;
-          color: #7D7061;
-          background: #FFFFFF;
-          border: 1px solid rgba(20, 18, 16, 0.12);
-          padding: 4px 10px;
-          border-radius: 8px;
-          cursor: pointer;
-          transition: all 0.2s ease;
-        }
-
-        .review-shuffle-btn:hover {
-          color: #141210;
-          border-color: #E8B84B;
-          background: #FFFDF9;
-        }
-
-        .review-shuffle-icon {
-          width: 12px;
-          height: 12px;
-          transition: transform 0.3s ease;
-        }
-
-        .review-shuffle-icon.spin {
-          animation: spinOnce 0.4s linear infinite;
-        }
-
-        @keyframes spinOnce {
-          100% { transform: rotate(360deg); }
-        }
-
-        .review-text-bubble {
-          position: relative;
-          padding: 0 4px;
-        }
-
-        .quote-mark {
-          font-family: Georgia, serif;
-          font-size: 1.6rem;
-          color: #E8B84B;
-          line-height: 0;
-          user-select: none;
-        }
-        .quote-mark.open {
-          margin-bottom: 6px;
-        }
-        .quote-mark.close {
-          text-align: right;
-          margin-top: 8px;
-        }
-
-        .review-generated-text {
-          font-size: 0.975rem;
+        .review-prompts {
+          margin: 0 0 1rem 0;
+          padding-left: 1.15rem;
+          list-style: disc;
+          font-size: 0.925rem;
           line-height: 1.6;
           color: #2A2520;
-          font-style: italic;
-          margin: 0;
-          word-break: break-word;
+        }
+
+        .review-prompts li::marker {
+          color: #B2831E;
+        }
+
+        .review-input-label {
+          display: block;
+          margin-bottom: 0.4rem;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #141210;
+        }
+
+        .review-input {
+          display: block;
+          width: 100%;
+          min-height: 150px;
+          box-sizing: border-box;
+          padding: 0.85rem 1rem;
+          background: #FFFFFF;
+          border: 1px solid rgba(20, 18, 16, 0.45);
+          border-radius: 12px;
+          font-family: inherit;
+          font-size: 1rem;
+          line-height: 1.6;
+          color: #2A2520;
+          resize: vertical;
+        }
+
+        .review-input:focus-visible,
+        .review-cta-button:focus-visible {
+          outline: 3px solid #B2831E;
+          outline-offset: 2px;
         }
 
         .review-cta-button {
@@ -447,6 +328,7 @@ export default function ReviewGenerator() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
+          text-decoration: none;
           transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           box-shadow: 0 10px 24px -6px rgba(20, 18, 16, 0.25);
           position: relative;
@@ -476,11 +358,6 @@ export default function ReviewGenerator() {
           justify-content: center;
           gap: 10px;
           width: 100%;
-        }
-
-        .star-lead {
-          font-size: 1.25rem;
-          line-height: 1;
         }
 
         .btn-icon {
@@ -598,12 +475,6 @@ export default function ReviewGenerator() {
             font-size: 1.85rem;
           }
 
-          .review-star-icon {
-            width: 30px;
-            height: 30px;
-            gap: 6px;
-          }
-
           .review-cta-button {
             font-size: 0.95rem;
             min-height: 54px;
@@ -612,10 +483,6 @@ export default function ReviewGenerator() {
 
           .review-box-container {
             padding: 0.9rem;
-          }
-
-          .review-generated-text {
-            font-size: 0.925rem;
           }
         }
       `}} />
