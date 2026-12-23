@@ -100,6 +100,9 @@ function finish(s, robots = ROBOTS) {
     // phones get a smaller copy of the first picture
     .replace(/<img ([^>]*?)src="\/img\/([\w-]+)\.webp"([^>]*fetchpriority="high"[^>]*)>/, (m, a, n, b) => `<img ${a}src="/img/${n}.webp" srcset="/img/${n}-m.webp ${n.startsWith('journal') ? 840 : n === 'twin' ? 1500 : 1000}w, /img/${n}.webp ${b.match(/width="(\d+)"/)[1]}w" sizes="(max-width:860px) 50vw, 100vw"${b}>`)
     .replace('<title>', () => `<link rel="preload" as="font" type="font/woff2" href="/font/host.woff2" crossorigin>\n<title>`);
+  // a page whose first section has only small headings gets a hidden one between, for screen readers
+  const top = s.match(/<h1[\s\S]*?<\/h1>/)[0], after = s.slice(s.indexOf(top) + top.length), next = after.match(/<h([23])/);
+  if (next && next[1] === '3') s = s.replace(/(<\/section>\s*(?:<section[^>]*>))(?=(?:(?!<h2|<section)[\s\S])*?<h3)/, (m) => `${m}<h2 class="vh">${top.replace(/<[^>]+>/g, '').trim()}</h2>`);
   return s.replace('</head>', () => `<style>${FONT}${l ? face(...l, '100 800') : ''}</style>\n${robots}\n${HEAD}\n</head>`);
 }
 

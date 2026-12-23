@@ -266,8 +266,9 @@ function start(){
  void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
   if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());const u={};U=n=>u[n]??=gl.getUniformLocation(pr,n);['t0','t1','t2','t3'].forEach((n,i)=>gl.uniform1i(U(n),i))}
  }
+ let turn=Promise.resolve(); // one picture per moment, so the first scroll stays smooth
  rooms.forEach((r,i)=>{const im=new Image();if(U){r.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([60,50,42,255]))}
-  im.src=pic(r);im.decode().catch(()=>{}).then(()=>{if(U&&im.naturalWidth){gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+  im.src=pic(r);const ready=im.decode().catch(()=>{});turn=turn.then(()=>ready).then(()=>new Promise(f=>setTimeout(f,i?90:0))).then(()=>{if(U&&im.naturalWidth){gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
    r.t0=performance.now();dirty=true;if(!i&&U)cv.style.opacity=1})});
 }
 const pic=r=>'img/'+r.src+(innerWidth<861?'-m':'')+'.webp';
