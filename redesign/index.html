@@ -221,13 +221,14 @@ const wake=f=>{const E=['pointermove','pointerdown','touchstart','wheel','scroll
 let gl=null,asked=false;
 const FS=`#version 300 es
 precision highp float;
-uniform sampler2D t0,t1,t2,t3;uniform vec2 res;uniform float asp;
-uniform vec2 sz[4],vp[4],qc[4];uniform vec4 bk[4],dr[4];uniform vec3 fr[4];uniform float k[4],kd[4],ok[4];
-uniform vec3 cam;uniform vec2 m1,m2,m3,sc1,sc2,sc3;uniform float s1,s2,s3,b0,b1,b2,sun;
+uniform sampler2D t0,t1;uniform vec2 res;uniform float asp;
+uniform vec2 sz[2],vp[2],qc[2];uniform vec4 bk[2],dr[2];uniform vec3 fr[2];uniform float k[2],kd[2],ok[2];
+uniform vec3 cam;uniform vec2 m1,sc1;uniform float s1,b0,b1,sun,seen;
 out vec4 o;
-vec3 pick(int j,vec2 uv,float l){uv=clamp(uv,.001,.999);return j==0?textureLod(t0,uv,l).rgb:j==1?textureLod(t1,uv,l).rgb:j==2?textureLod(t2,uv,l).rgb:textureLod(t3,uv,l).rgb;}
-// s: screen point. m: how much of this pixel is the opening to the next room
-vec3 room(int j,vec2 s,vec3 C,float zoom,out float m){
+vec3 pick(int j,vec2 uv,float l){uv=clamp(uv,.001,.999);return j==0?textureLod(t0,uv,l).rgb:textureLod(t1,uv,l).rgb;}
+// s: screen point. m: how much of this pixel is the opening to the next room.
+// open: 0 leaves the photo as it is, with its own painting in the frame; 1 turns the painting into the opening
+vec3 room(int j,vec2 s,vec3 C,float zoom,float open,out float m){
  vec2 q=qc[j]+s*k[j];vec4 b=bk[j]-vp[j].xyxy;
  float px=k[j]/(zoom*res.y*.5),tz=1.-C.z;
  vec2 tx=((mix(b.xy,b.zw,step(0.,q)))-C.xy)/(abs(q)+1e-4)*sign(q+1e-5);
@@ -242,19 +243,15 @@ vec3 room(int j,vec2 s,vec3 C,float zoom,out float m){
   else{vec2 g=abs(d)-h;e=max(g.x,g.y);}
   float fw=kd[j]>1.5?0.:kd[j]>.5?1.5:4.;
   m=1.-smoothstep(-w,w,e+fw);
-  c=mix(c,fr[j],(1.-smoothstep(-w,w,e))*step(.1,fw)*(1.-m));
+  c=mix(c,fr[j],(1.-smoothstep(-w,w,e))*step(.1,fw)*(1.-m)*open);m*=open;
  }
  return c;}
 void main(){
- vec2 s=(gl_FragCoord.xy/res*2.-1.)*vec2(asp,-1.);float m,n,z,y;
- vec3 c=room(0,s,cam,1.,m)*b0;
+ vec2 s=(gl_FragCoord.xy/res*2.-1.)*vec2(asp,-1.);float m,n;
+ vec3 c=room(0,s,cam,1.,seen,m)*b0;
  if(m>0.){
   if(kd[0]>1.5)c=mix(c,mix(c,vec3(.918,.776,.271),sun),m);
-  else{vec2 a=(s-sc1)/s1;vec3 d=room(1,a,vec3(m1,0.),s1,n)*b1;
-   if(n>0.&&kd[1]<1.5){vec2 e=(a-sc2)/s2;vec3 f=room(2,e,vec3(m2,0.),s1*s2,z);
-    if(z>0.&&kd[2]<1.5)f=mix(f,room(3,(e-sc3)/s3,vec3(m3,0.),s1*s2*s3,y),z);
-    d=mix(d,f*b2,n);}
-   c=mix(c,d,m);}
+  else c=mix(c,room(1,(s-sc1)/s1,vec3(m1,0.),s1,0.,n)*b1,m);
  }
  float g=smoothstep(-.1,1.,s.y);c*=1.-.5*g*g*(1.-sun);c*=1.-.32*smoothstep(-.62,-1.,s.y)*(1.-sun);
  o=vec4(c,1.);}`;
@@ -265,7 +262,7 @@ function start(){
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
  void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
-  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());const u={};U=n=>u[n]??=gl.getUniformLocation(pr,n);['t0','t1','t2','t3'].forEach((n,i)=>gl.uniform1i(U(n),i))}
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindVertexArray(gl.createVertexArray());const u={};U=n=>u[n]??=gl.getUniformLocation(pr,n);['t0','t1'].forEach((n,i)=>gl.uniform1i(U(n),i))}
  }
  let turn=Promise.resolve(); // one picture per moment, so the first scroll stays smooth
  rooms.forEach((r,i)=>{const im=new Image();if(U){r.t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,r.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([60,50,42,255]))}
@@ -292,16 +289,17 @@ const shift=r=>[mx*r.k*.09,my*r.k*.05];
 // where the opening sits on screen, and how large the next room is drawn inside it
 function hole(r,C){const z=1-C[2];return{c:[((r.c[0]-C[0])/z-r.q[0])/r.k,((r.c[1]-C[1])/z-r.q[1])/r.k],s:Math.min(1,Math.max(r.hw/z/(r.k*A),r.hh/z/r.k))}}
 function draw(i,e,now){
- const r=rooms[i],a=rooms[Math.min(i+1,N-1)],b=rooms[Math.min(i+2,N-1)],c4=rooms[Math.min(i+3,N-1)];
+ const r=rooms[i],a=rooms[Math.min(i+1,N-1)];
  const z=Math.pow(r.end,e),cz=1-1/z,f=sm(cl(e*1.15)),m=shift(r),fade=1-f;
  const C=[(r.c[0]-r.q[0]/z)*f+m[0]*fade,(r.c[1]-r.q[1]/z)*f+m[1]*fade,cz];
- const h=hole(r,C),ma=shift(a),h2=hole(a,[...ma,0]),mb=shift(b),mc=shift(c4),h3=hole(b,[...mb,0]),bell=Math.sin(Math.PI*cl(e))**.8;
- const intro=1;
+ const h=hole(r,C),ma=shift(a),bell=Math.sin(Math.PI*cl(e))**.8;
+ // the painting stays in its frame, then dissolves into the next room as we come near (never before that room has loaded)
+ const got=a.t0?cl((now-a.t0)/500):0,seen=r.kind==2?1:sm(seg(e,.2,.78))*got;if(got<1&&a.t0)dirty=true;
  gl.viewport(0,0,cv.width,cv.height);
- [r,a,b,c4].forEach((x,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,x.t);gl.uniform2f(U(`sz[${j}]`),x.w,x.h);gl.uniform2f(U(`vp[${j}]`),...x.vp);gl.uniform2f(U(`qc[${j}]`),...x.q);gl.uniform4f(U(`bk[${j}]`),...x.back);gl.uniform4f(U(`dr[${j}]`),...x.door);gl.uniform3f(U(`fr[${j}]`),...x.frame);gl.uniform1f(U(`k[${j}]`),x.k);gl.uniform1f(U(`kd[${j}]`),x.kind);gl.uniform1f(U(`ok[${j}]`),x.t0?1:0)});
- gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform1f(U('asp'),A);gl.uniform3f(U('cam'),...C);gl.uniform2f(U('m1'),...ma);gl.uniform2f(U('m2'),...mb);gl.uniform2f(U('m3'),...mc);gl.uniform2f(U('sc3'),...h3.c);gl.uniform1f(U('s3'),h3.s);gl.uniform1f(U('b2'),1.08*intro);
- gl.uniform2f(U('sc1'),...h.c);gl.uniform1f(U('s1'),h.s);gl.uniform2f(U('sc2'),...h2.c);gl.uniform1f(U('s2'),h2.s);
- gl.uniform1f(U('b0'),mix(.84,1.02,bell)*intro);gl.uniform1f(U('b1'),mix(1.08,.84,sm(cl(e)))*intro);gl.uniform1f(U('sun'),i===N-1?seg(e,.3,.96):0);
+ [r,a].forEach((x,j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,x.t);gl.uniform2f(U(`sz[${j}]`),x.w,x.h);gl.uniform2f(U(`vp[${j}]`),...x.vp);gl.uniform2f(U(`qc[${j}]`),...x.q);gl.uniform4f(U(`bk[${j}]`),...x.back);gl.uniform4f(U(`dr[${j}]`),...x.door);gl.uniform3f(U(`fr[${j}]`),...x.frame);gl.uniform1f(U(`k[${j}]`),x.k);gl.uniform1f(U(`kd[${j}]`),x.kind);gl.uniform1f(U(`ok[${j}]`),x.t0?1:0)});
+ gl.uniform2f(U('res'),cv.width,cv.height);gl.uniform1f(U('asp'),A);gl.uniform3f(U('cam'),...C);gl.uniform2f(U('m1'),...ma);gl.uniform1f(U('seen'),seen);
+ gl.uniform2f(U('sc1'),...h.c);gl.uniform1f(U('s1'),h.s);
+ gl.uniform1f(U('b0'),mix(.84,1.02,bell));gl.uniform1f(U('b1'),mix(1.08,.84,sm(cl(e))));gl.uniform1f(U('sun'),i===N-1?seg(e,.3,.96):0);
  gl.drawArrays(gl.TRIANGLES,0,3);
 }
 
@@ -405,7 +403,7 @@ let lt=0,was2=null;function tick(now){
  const y=scrollY,q=cl((y-fly.offsetTop)/len()),pp=p;p=p<0||calm||lenis||Math.abs(q-p)<2e-6?q:mix(p,q,1-Math.exp(-dt/55));
  mx=mix(mx,calm?0:tx,.05);my=mix(my,calm?0:ty,.05);
  const mv=Math.abs(mx-tx)+Math.abs(my-ty)>.002;
- if(y<fly.offsetTop+fly.offsetHeight&&(Math.abs(pp-p)>1e-6||mv||dirty)){frame(now);dirty=false}
+ if(y<fly.offsetTop+fly.offsetHeight&&(Math.abs(pp-p)>1e-6||mv||dirty)){dirty=false;frame(now)}
  // Safari paints the area behind its address bar in the page colour: dark while in the rooms
  const deep=y<fly.offsetTop+N/SPAN*len();if(deep!==was2){was2=deep;document.body.style.backgroundColor=deep?'#17120e':''}
  const day=y>fly.offsetTop+N/SPAN*len()&&ct.getBoundingClientRect().top>60;bar.classList.toggle('day',day);bar.style.backgroundColor=y<fly.offsetTop+len()+H*.5?'transparent':'';
