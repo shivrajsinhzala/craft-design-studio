@@ -126,7 +126,7 @@ header:not(.day){background-image:linear-gradient(rgba(16,11,7,.5),rgba(16,11,7,
 .in .ln>span{animation-delay:.08s}.in .ln:nth-child(2)>span{animation-delay:.18s}.say.in .side>*,.hero .meta{animation-delay:.3s}.say.in .side>*+*{animation-delay:.4s}.say.in .crumb{animation-delay:.05s}
 
 /* footer */
-.foot .walk{--H:clamp(250px,27vw,440px);--u:calc(var(--H)/400);height:var(--H);margin:clamp(40px,5vw,80px) calc(var(--gx)*-1) 0;overflow:hidden;contain:strict;background:#0d0a08}
+.foot .walk{--H:clamp(250px,27vw,440px);--u:calc(var(--H)/400);height:var(--H);margin:clamp(40px,5vw,80px) calc(var(--gx)*-1) 0;overflow:hidden;contain:strict}
 .track{display:flex;width:max-content;height:100%;animation:stroll 130s linear infinite;will-change:transform}@keyframes stroll{to{transform:translateX(-50%)}}
 .wr{position:relative;flex:none;width:calc(var(--w)*var(--u));height:100%;overflow:hidden}.walk svg{display:block;width:100%;height:100%}
 .wr>div{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
@@ -137,9 +137,14 @@ header:not(.day){background-image:linear-gradient(rgba(16,11,7,.5),rgba(16,11,7,
 .wsteam i{position:absolute;inset:0;opacity:0;animation:wsteam 3.6s linear infinite}@keyframes wsteam{0%{opacity:0;transform:translateY(22%) scaleX(.7)}35%{opacity:.75}to{opacity:0;transform:translateY(-26%) scaleX(1.25)}}
 .wscreen{overflow:hidden}.wscreen>div{position:absolute;inset:0;animation:wreveal 10s cubic-bezier(.6,0,.3,1) infinite}@keyframes wreveal{0%,10%{clip-path:inset(0 100% 0 0)}45%,80%{clip-path:inset(0)}96%,to{clip-path:inset(0 100% 0 0)}}
 .wscreen b{position:absolute;inset:0;border-left:2px solid #eac645;animation:wbar 10s cubic-bezier(.6,0,.3,1) infinite}@keyframes wbar{0%,10%{transform:none}45%,80%{transform:translateX(100%)}96%,to{transform:none}}
-.wclock i{position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;border-radius:2px;background:#17120e;transform-origin:50% 100%;height:24%;animation:turn 43200s linear var(--hd) infinite}.wclock .m{height:33%;width:2px;margin-left:-1px;animation-duration:3600s;animation-delay:var(--md)}.wclock .s{height:36%;width:1px;margin-left:-.5px;background:#c9572f;animation-duration:60s;animation-delay:var(--sd)}
+.wclock i{position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;border-radius:2px;background:#f6f4f1;transform-origin:50% 100%;height:24%;animation:turn 43200s linear var(--hd) infinite}.wclock .m{height:33%;width:2px;margin-left:-1px;animation-duration:3600s;animation-delay:var(--md)}.wclock .s{height:36%;width:1px;margin-left:-.5px;background:#eac645;animation-duration:60s;animation-delay:var(--sd)}
+.walk .m,.walk .l,.walk .n{fill:#17120e;stroke:#f6f4f1;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.walk .l,.walk .n{fill:none}.walk .t{fill:none;stroke:#f6f4f1;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.5}.walk .y{fill:#eac645;stroke:#eac645;stroke-width:1.5;stroke-linejoin:round}
+.walk .w{fill:#f6f4f1}.walk .ink *{stroke:#17120e}.walk .ink .y{stroke-width:2}
+.sketch .wr>svg :is(.m,.l,.n,.t){stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt}.sketch .wr>svg :is(.y,.late),.sketch .wr>div{opacity:0}
+.drawn .wr>svg :is(.m,.l,.n,.t){animation:wdraw 2.1s cubic-bezier(.5,0,.2,1) forwards}.drawn .wr>svg :is(.y,.late),.drawn .wr>div{animation-name:wshow;animation-duration:.7s;animation-delay:1.7s!important;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:forwards}@keyframes wdraw{to{stroke-dashoffset:0}}@keyframes wshow{to{opacity:1}}
 .walk:not(.go3) *{animation-play-state:paused!important}
 .foot .end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 40px;margin-top:0;padding-top:clamp(24px,2.4vw,38px)}.foot .by{font-size:clamp(22px,2.3vw,36px);line-height:1.2;letter-spacing:-.025em;color:var(--white)}.foot .by a{color:var(--sun);text-underline-offset:.2em}
 @media(max-width:860px){.foot .end{padding-bottom:64px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
 @media(min-width:861px){#cue[data-at=model]{right:auto;left:var(--gx);bottom:46%}}
+@media(min-width:861px) and (max-width:1180px){.foot .cols{grid-template-columns:1fr 1fr 1fr}}@media(min-width:1181px){.foot .cols{grid-template-columns:.9fr 1.3fr 1fr .8fr 1.3fr 1.2fr}}.foot .cols a[href^=tel]{white-space:nowrap}
