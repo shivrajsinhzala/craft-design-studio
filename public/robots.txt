@@ -27,5 +27,3 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
-Sitemap: https://craftdesignstudio.in/sitemap.xml
-Sitemap: https://craftdesignstudio.in/rss.xml
