@@ -11,3 +11,21 @@
 /blog/craft-design-studio-morbi-rajkot-engineering-turnkey-luxury-interiors-high-fidelity-3d-visualization/ / 301
 /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details-1 /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details/ 301
 /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details-1/ /blog/luxury-interior-design-morbi-sintered-slabs-hidden-details/ 301
+
+# Addresses that only existed in the redesign of 23-24 December 2026 (branch new-site); temporary, so it can come back
+/gu / 302
+/gu/services/* /#services 302
+/gu/services /#services 302
+/gu/projects /#projects 302
+/gu/projects/ /#projects 302
+/gu/* /:splat 302
+/hi / 302
+/hi/services/* /#services 302
+/hi/services /#services 302
+/hi/projects /#projects 302
+/hi/projects/ /#projects 302
+/hi/* /:splat 302
+/services /#services 302
+/services/* /#services 302
+/projects /#projects 302
+/projects/ /#projects 302

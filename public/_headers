@@ -3,15 +3,3 @@ https://craft-design-studio.pages.dev/*
 
 https://:version.craft-design-studio.pages.dev/*
   X-Robots-Tag: noindex
-
-/img/*
-  Cache-Control: public, max-age=604800
-
-/film/*
-  Cache-Control: public, max-age=604800
-
-/font/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
